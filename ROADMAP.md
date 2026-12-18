@@ -8,7 +8,7 @@
 
 ## 1. Mandat i granice produktu
 
-AI GAME FACTORY jest jedną platformą produkcyjną, która prowadzi od researchu i ideacji do grywalnego projektu, cinematiców, testów i rzeczywistych artefaktów. Android jest mobilnym Control Center; ciężkie zadania wykonują lokalne lub zdalne workery zależnie od capability, licencji, kosztu i dostępnych zasobów.
+AI GAME FACTORY jest jedną platformą produkcyjną, która prowadzi od researchu i ideacji do grywalnego projektu, cinematiców, testów i rzeczywistych artefaktów. Jej nadrzędnym serwerem katalogowania, wiedzy, integracji i orkiestracji jest **Game Mind Server**: globalny, rozszerzalny rejestr silników, narzędzi, aplikacji, wtyczek, modeli, SDK, API, bibliotek, usług i historycznych technologii tworzenia gier oraz aplikacji. Zakres obejmuje ChatGPT/Codex i światowe ekosystemy poza nimi. Android jest mobilnym Control Center; ciężkie zadania wykonują lokalne lub zdalne workery zależnie od capability, licencji, kosztu i dostępnych zasobów.
 
 Produkt ma trzy współpracujące powierzchnie:
 1. **Factory Core** — projekty, Game DNA, kontrakty, zadania, artefakty, audyt, polityki.
@@ -30,6 +30,7 @@ Nie budujemy kopii Unity, Unreal, Godot, Ludo, Rosebud, Fable, Quantic Dream ani
 - `MONSTRUM_GAME_V22_RECONSTRUCTED.md` — opis ograniczonego, formalnego zestawu operatorów teorii gier i dowodów testowych.
 - `PICSART WAN 3.0 GAME WORLDS CHALLENGE_ OFFICIAL CONTEST RULES - Picsart.mht` — regulamin konkursu i przykładowe wymagania praw/IP.
 
+- `docs/GAME_MIND_SERVER_GLOBAL_UNIVERSE.md` — nadrzędny mandat Game Mind Server: globalny rejestr silników, narzędzi, aplikacji, pluginów ChatGPT/Codex, repozytoriów, SDK, API, modeli, archiwów i historycznych technologii; model GTR, discovery connectors, adapter fabric, evidence gates i metryki pokrycia.
 - `01_OMEGA_Game_Builder_Android_v1.1.pdf` — 28 stron, natywny Android Game Builder, UGDL, Pro/No/Hybrid, silniki i lokalny Build Factory.
 - `02_OMEGA_Cinematic_Game_Builder_Android_v1.1.pdf` — 35 stron, CNDL, Narrative Causality Engine, cinematic runtime, mocap, dubbing i CineMatrix.
 - `OMEGA_02_GAME_STUDIO_GLS_GQP.pdf` — 594 strony, 16 dokumentów archiwalnych; deklaracje GLS/GQP wymagają niezależnej reprodukcji.
@@ -340,3 +341,13 @@ Wnioski produktowe:
 - Nie rozpoczynać równolegle kolejnych etapów.
 - Nowe materiały dopisywać do rejestru źródeł i macierzy wymagań przed rozszerzeniem zakresu.
 - Przed kodowaniem sprawdzać tę roadmapę i AGENTS.md; nie usuwać istniejących plików, nie omijać testów i nie deklarować statusów bez dowodów.
+## 9. Game Mind Server — nadrzędny zakres globalny
+
+- Game Mind Server jest centralnym rejestrem i warstwą integracyjną całego światowego ekosystemu tworzenia gier i aplikacji, nie tylko MCP i nie tylko naszych repozytoriów.
+- Obejmuje komercyjne, open-source, darmowe, płatne, archiwalne, porzucone, historyczne, badawcze i eksperymentalne technologie, jeśli można ustalić ich źródło i warunki legalnego dostępu.
+- Obejmuje silniki, frameworki, IDE, DCC, narzędzia assetów, audio/wideo, animację, VFX, worldbuilding, AI, backend, multiplayer, QA, build, dystrybucję, LiveOps, edukację i tworzenie aplikacji.
+- Obejmuje katalog ChatGPT/Codex Apps, Plugins, Skills, MCP, templates i community integrations. Stan katalogu jest zmienny i zależny od planu/workspace; snapshot musi zawierać datę i dostępność, a nie być traktowany jako kompletna lista wieczna.
+- Kanoniczny rekord GTR oraz statusy DISCOVERED → VERIFIED_SOURCE → LICENSE_REVIEWED → INSTALL_VERIFIED → EXECUTION_VERIFIED → CONTRACT_TESTED → INTEGRATED → PRODUCTION_QUALIFIED są obowiązkowe. Wpis katalogowy nie oznacza działającej integracji.
+- MCP jest jednym z adapterów obok API, SDK, CLI, IPC, pluginów, formatów plików i automatyzacji GUI.
+- Zakres, katalog domen, seed list, ChatGPT plugin snapshot, schemat GTR, architektura i testy opisano w `docs/GAME_MIND_SERVER_GLOBAL_UNIVERSE.md`.
+- GF-001 musi objąć audytem cały powyższy zakres. Nie przechodzić do GF-002 przed zmapowaniem wymagań i istniejącego stanu repozytorium.
