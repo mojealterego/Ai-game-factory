@@ -30,6 +30,15 @@ Nie budujemy kopii Unity, Unreal, Godot, Ludo, Rosebud, Fable, Quantic Dream ani
 - `MONSTRUM_GAME_V22_RECONSTRUCTED.md` — opis ograniczonego, formalnego zestawu operatorów teorii gier i dowodów testowych.
 - `PICSART WAN 3.0 GAME WORLDS CHALLENGE_ OFFICIAL CONTEST RULES - Picsart.mht` — regulamin konkursu i przykładowe wymagania praw/IP.
 
+- `01_OMEGA_Game_Builder_Android_v1.1.pdf` — 28 stron, natywny Android Game Builder, UGDL, Pro/No/Hybrid, silniki i lokalny Build Factory.
+- `02_OMEGA_Cinematic_Game_Builder_Android_v1.1.pdf` — 35 stron, CNDL, Narrative Causality Engine, cinematic runtime, mocap, dubbing i CineMatrix.
+- `OMEGA_02_GAME_STUDIO_GLS_GQP.pdf` — 594 strony, 16 dokumentów archiwalnych; deklaracje GLS/GQP wymagają niezależnej reprodukcji.
+- `MONSTRUM_GAME_V22_RECONSTRUCTED.md` — jawny, ograniczony model skończonych gier; status rekonstrukcji i granice testów zachowane.
+- `IMANDRAX_FINITE_GAMES_20261126.md` — checker Nash, enumerator czystych równowag i solver zero-sum 2×2; COMPUTED_EXACT / NOT_FORMALLY_PROVED.
+- `MakingGames.pdf` — Al Sweigart, Python/Pygame; CC BY-NC-SA 3.0 US, nie używać kodu/przykładów w komercyjnych pochodnych bez odrębnej zgody/licencji.
+- Cztery warianty `Poszukiwanie Najlepszego Game Buildera AI*.pdf` — różne SHA-256 i długości; raporty rynkowe do deduplikacji semantycznej i weryfikacji dostawców, nie jako źródło potwierdzonych API/cen/statystyk.
+- Szczegółowa ekstrakcja wymagań i macierz identyfikatorów tej partii: `docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md`.
+
 ### 2.2 Klasy dowodów
 
 - **SOURCE_REQUIREMENT** — wymaganie zapisane w materiale.
