@@ -40,6 +40,9 @@ Nie budujemy kopii Unity, Unreal, Godot, Ludo, Rosebud, Fable, Quantic Dream ani
 - Cztery warianty `Poszukiwanie Najlepszego Game Buildera AI*.pdf` — różne SHA-256 i długości; raporty rynkowe do deduplikacji semantycznej i weryfikacji dostawców, nie jako źródło potwierdzonych API/cen/statystyk.
 - Szczegółowa ekstrakcja wymagań i macierz identyfikatorów tej partii: `docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md`.
 - `Przełomowy Game Builder 2027.pdf` — 21 stron; OMEGA-GENESIS 2027 / NS-WGC, ECS/PCG, formalne QA, model .oxg, Edge-first, modele multimodalne, wieloagentowe studio, mobile IDE, WebGPU/WASI, CI/CD, D2C i compliance; liczby, benchmarki i deklaracje prawne traktować jako twierdzenia źródłowe wymagające osobnej weryfikacji.
+- `Architektura Nowego Silnika AI 2027.pdf` — analiza silników i kierunków 2027 oraz propozycja Aetheris Engine (Rust/ECS/transaction log/RQL/wgpu/3DGS/MCP/agents/editor); deklaracje rynkowe i wersje wymagają weryfikacji, a kod z PDF nie jest dowodem implementacji.
+- `Struktura Game Builder Studio PRO (1).pdf` — modułowa aplikacja Android, hybrydowy on-device/companion-cloud, wieloagentowe studio, flowchart/cinematic/audio/dubbing/viewport/exporter, wzorce Quantic Dream, Android native i testy bezpieczeństwa.
+- `Analiza autorskich technologii Quantic Dream i uni...PDF` — analiza MCP/CLI/headless/CI-CD i udokumentowanych wzorców narracji, performance capture, kamery oraz renderingu; nie stanowi licencji na zamknięte technologie ani dane.
 
 ### 2.2 Klasy dowodów
 
@@ -88,6 +91,11 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Dodać statusy: SPECIFIED, IMPLEMENTED, TESTED, INTEGRATED, BLOCKED, DEFERRED.
 - Nie oznaczać żadnej funkcji jako gotowej wyłącznie na podstawie dokumentacji.
 
+- Rozszerzyć traceability o źródła: „Architektura Nowego Silnika AI 2027.pdf”, „Struktura Game Builder Studio PRO (1).pdf” i „Analiza autorskich technologii Quantic Dream i uni...PDF”. Każdy wymóg przypisać do istniejącego GF, modułu, kontraktu, pliku, testu i dowodu; wymagania Aetheris/Studio nie tworzą osobnego etapu.
+- Zweryfikować obecność lub brak: czterech warstw Aetheris (core/render/agent/editor), Game IR round-trip, transaction log, RQL, MCP stdio, mobilnego Studio, flowchart DAG, cinematic timeline, dubbing/lip-sync, audio, viewport i eksporterów.
+- Sprawdzić adaptery silników oraz rzeczywiste narzędzia headless/CLI/MCP; deklaracja adaptera nie wystarcza bez wykonania procesu i artefaktu.
+- W macierzy dowodów oddzielić deklaracje PDF, propozycje architektury, kod, uruchomione testy, integrację i gotowość produkcyjną.
+
 **Odbiór:** kompletna macierz wymagań, audyt drzewa repozytorium i raport różnic; testy walidatora macierzy.
 
 ### GF-002 — Factory Core i kontrakty
@@ -97,6 +105,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - JSON Schema 2020-12 lub Protobuf; testy kompatybilności wstecznej.
 - Zasada, że GDD jest dokumentem redakcyjnym, a Game DNA maszynowo walidowanym manifestem.
 
+- Game IR pozostaje jedynym kanonicznym modelem projektu; rozszerzyć go o typowane encje ECS, sceny, komponenty, materiały, splaty, animacje, zdarzenia, narracyjne zmienne stanu, timeline, shot/camera tracks i manifesty eksportu.
+- Dodać wersjonowane kontrakty `SceneManifest`, `NarrativeGraph`, `PerformanceManifest`, `CameraTimeline`, `AudioTrackManifest`, `ModelPackManifest` i `EngineCapabilityManifest`; zachować identyfikatory oraz semantykę w round-trip serializacji.
+- Rejestr zasobów przechowuje hash kryptograficzny, źródło, licencję, zgodę, wersję, parametry i lineage; FNV-1a z projektu Aetheris może być wyłącznie szybkim kluczem/cache, nigdy zabezpieczeniem integralności.
+
 **Odbiór:** contract tests, migracje, deterministyczne round-trip serialization.
 
 ### GF-003 — Job Runtime i orkiestracja
@@ -104,6 +116,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Idempotencja, retry, pause/resume, cancellation, checkpoint/recovery i DLQ.
 - Budżety czasu, tokenów, CPU/RAM/GPU i kosztu zewnętrznego.
 - Symulacje awarii workera, opóźnień, duplikacji, reorder i utraty komunikatów.
+
+- Dziennik transakcji Aetheris dla edycji sceny/undo-redo jest lokalnym mechanizmem edytora, a nie zamiennikiem durable queue, outbox, lease/fencing, checkpointów i recovery Factory Core.
+- Operacje lokalne i Companion/Cloud Bridge używają idempotency key, wersji artefaktu, konflikt detection, retry z jitterem, checkpointu, cancellation i jawnego statusu offline/queued/running/failed/recovered.
+- Symulować rozłączenie telefonu, restart workera, przerwanie transferu modelu/assetu, brak miejsca, duplikat joba, konflikt edycji i powrót sieci; nie wolno zgubić zaakceptowanych zmian.
 
 **Odbiór:** testy crash/restart, exactly-once effect przy at-least-once delivery, brak utraty zaakceptowanych jobów.
 
@@ -114,6 +130,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Pause/resume, approvals, wersjonowanie grafu, replay i inspekcja dowodów.
 - Role agentów: Director, Planner, Research, Narrative, Systems, Code, Art, Audio, Engine, QA, Security, Repair i Release.
 - Żaden agent nie może sam nadać sobie uprawnień, zatwierdzić publikacji ani ominąć policy engine.
+
+- Włączyć role z materiałów Studio/Aetheris jako profile agentów w jednym Agent OS: Planner, SceneArchitect, ShaderEngineer, QaAuditor, Narrative & Flowchart, Camera/Cutscene, Dubbing/Lip-Sync, Audio/SFX, Asset, Export i Policy. Role nie tworzą osobnego orkiestratora ani niezależnego systemu uprawnień.
+- Narzędzia agentów mają typowane schematy, allowlist, capability scopes, limity kontekstu/pamięci/kosztu, timeout, retry, idempotency key, audyt i approval gate. Zakaz `eval`, arbitralnych poleceń powłoki oraz automatycznego przyznawania uprawnień.
+- MCP JSON-RPC 2.0 jest adapterem narzędziowym: walidacja request/response, limity wiadomości, błędy protokołu, izolacja stdout/stderr, timeouty, kontrola pochodzenia i brak sekretów w logach.
 
 **Odbiór:** contract, policy, concurrency, prompt-injection i adversarial tests.
 
@@ -134,6 +154,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Deterministyczny silnik stanu; LLM może tworzyć tekst w granicach kanonu, ale nie jest źródłem prawdy o stanie gry.
 - Reachability, dead-end, continuity, replay i localization validation.
 
+- Rozszerzyć NarrativeGraph o duże DAG-i rozgałęzień, zmienne stanu, wybory jawne/ukryte, konsekwencje odroczone, warunki QTE i wiele zakończeń; wartości liczbowe z materiałów są przykładami referencyjnymi, nie twardym limitem ani kryterium ukończenia.
+- Narrative Agent wykonuje reachability, wykrywanie ślepych uliczek, nieosiągalnych zakończeń, cykli, sprzeczności kanonu i regresji ścieżek; `UNKNOWN`/timeout nie jest PASS.
+
 **Odbiór:** seed + event log daje ten sam state hash; wymagane zakończenia osiągalne; brak niezamierzonych soft-locków.
 
 ### GF-007 — Cinematic Interactive Drama Framework
@@ -142,6 +165,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Camera Director, shot list, sequencer, environmental storytelling i cinematic replay.
 - Performance manifest wiążący dialog, emocje, voice, facial/body animation.
 - Adaptery do Sequencer/Timeline w silnikach, bez kopiowania zamkniętych rozwiązań.
+
+- Włączyć neutralny workflow cinematic: shot list, wirtualna kamera, lens metadata, focus/depth-of-field, timeline, sequencer, montaż, continuity oraz eksport ścieżek kamery do docelowych formatów/adapters.
+- Performance capture łączy timecode, voice/dialogue, body/face animation, emocje i retargeting przez wersjonowany `scene_perf_manifest`; mapowanie ARKit 52 blendshapes jest adapterem, nie wymogiem dla wszystkich rigów.
+- QTE obsługuje profile wejścia (wieloprzyciskowe, pojedynczy przycisk, gest/tilt), accessibility, fail-forward i testy ścieżek; nie kopiować zamkniętych narzędzi ani danych Quantic Dream.
 
 **Odbiór:** testy ścieżek, kamer, synchronizacji i continuity; demonstrator interaktywnego dramatu.
 
@@ -152,6 +179,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Kompilacja tylko dla zadeklarowanych capability; brak udawanego eksportu.
 - Reproducible project snapshots i możliwość odzyskania projektu.
 
+- Game Builder Studio PRO jest mobilnym i desktopowym authoring experience nad Factory Core: Project Hub/Game Wizard, profile Indie/AA/AAA, no-code/hybrid authoring, Flowchart Editor, Scene Viewport, Agent Studio i Exporter.
+- Pipeline: brief → GDD/Game DNA → kanoniczny Game IR → narrative/scene/audio/assets → walidacja → preview → QA → adapter eksportu. Zmiany są patch-based, wersjonowane i odwracalne.
+- Profile Indie/AA/AAA wybierają jawne budżety zasobów, agentów, jakości i testów; nie deklarują produkcyjnego AAA bez rzeczywistego toolchainu, rendererów, audio, licencji i build farm.
+
 **Odbiór:** E2E od opisu do uruchamialnego prototypu w jednym wspieranym silniku.
 
 ### GF-009 — Engine Adapter Fabric
@@ -160,6 +191,11 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Następnie Unity, Unreal, Cocos i Custom, każdy z osobnym toolchain i testami.
 - Deklaracje wersji, targetów, formatów, headless support, narzędzi, wymagań sprzętowych i licencji.
 - MCP/API adaptery do usług zewnętrznych (np. Ludo) tylko po sprawdzeniu dostępności i kontraktów.
+
+- Aetheris Engine (Rust workspace: `aetheris-core`, `aetheris-render`, `aetheris-agent`, `aetheris-editor`) jest kandydatem na eksperymentalny adapter/backend, a nie nowym Factory Core ani konkurencyjnym Game IR.
+- Kontrakt adaptera obejmuje capability discovery, walidację, import/export Game IR, scene patch, uruchomienie testów i build. Każdy silnik (Godot, Unity, Unreal, Aetheris i pozostałe) ma osobne wersjonowane narzędzia, licencje i contract suite.
+- Integracje MCP/CLI/headless muszą wykonać rzeczywistą operację w izolowanym workspace i zwrócić artefakt/raport; nie wolno raportować sukcesu na podstawie samego wywołania adaptera.
+- 3D Gaussian Splatting jest formatem/ścieżką prezentacji, a nie zamiennikiem geometrii kolizyjnej, NavMesh, rigów czy materiałów fizycznych. Renderer demonstracyjny nie jest pełnym PBR/ray-tracing AAA.
 
 **Odbiór:** contract suite per adapter, brak fałszywego PASS dla nieobsługiwanej capability.
 
@@ -178,6 +214,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Round-trip test: materiały, UV, tekstury, animacje, kolizje i transformacje.
 - Confidence/quality metrics; nie obiecywać geometrii bez ground truth.
 
+- Rozszerzyć pipeline o glTF 2.0/GLB, OpenUSD i formaty wymiany silników; kontrolować PBR metallic-roughness, ORM (R=AO, G=Roughness, B=Metallic), UV, rig, blendshapes, LOD, collision i VRAM.
+- Historyczne budżety tekstur/VRAM cytowane w źródłach są profilami referencyjnymi, nie współczesnymi limitami sprzętowymi; obowiązują pomiary na targetach i konfigurowalne budżety.
+
 **Odbiór:** referencyjne assety, raporty metryk, testy importu/eksportu i profili Android/PC.
 
 ### GF-012 — World & Environment Production
@@ -187,6 +226,8 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Historical reconstruction i Sci-Fi procedural environments jako rozszerzenia.
 - Confidence maps i walidacja wobec ground truth.
 
+- Scene Viewport i pipeline środowiskowy obsługują hierarchię scen, inspektor, kamerę, oświetlenie fotometryczne, materiały PBR, streaming i profile jakości; splaty 3DGS pozostają osobnym typem zasobu z własną walidacją.
+
 **Odbiór:** powtarzalne sceny testowe, raport błędu rekonstrukcji i budżetów.
 
 ### GF-013 — Audio, Voice, Dubbing & Localization
@@ -195,6 +236,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Provider routing według capability, licencji, consent, kosztu i latency.
 - Audio timeline i synchronizacja z animacją/cutscenką.
 - Prawa do głosu, zgody aktorów, voice-cloning policy i provenance.
+
+- Studio dostarcza SFX/Audio Studio, niskolatencyjny preview, miks/dialogue buses, routing zdarzeń do middleware i ścieżki lokalizacji.
+- Dubbing/Lip-Sync wiąże dialog, timecode, phoneme timing, akcent, voice track i facial blendshapes; consent, prawa do głosu i provenance są obowiązkowe.
 
 **Odbiór:** synchronizacja timecode, poprawne licencje/zgody i testy jakości audio.
 
@@ -206,6 +250,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - GGUF dla kompatybilnych modeli językowych; nie traktować GGUF jako uniwersalnego formatu image/video/audio.
 - Provider router: policy/licensing/privacy/capability/quality przed cost/latency; circuit breaker i fallback.
 
+- Local model runtime (np. llama.cpp/LiteRT-LM) i remote providers są wybierane przez capability router według RAM/VRAM, ABI, platformy, licencji, prywatności, jakości i budżetu; konkretne modele/kwantyzacje z PDF są przykładami, nie domyślną gwarancją wsparcia.
+- Pakiety wag modeli są oddzielone od wykonywalnych bibliotek natywnych; GGUF/ONNX i inne pliki modeli traktować jako niezaufane wejście, z checksum, limitami, kwarantanną i walidacją.
+
 **Odbiór:** testy integralności, licencji, routingu, timeoutów i awarii providerów.
 
 ### GF-015 — Game Knowledge Hub & Git Workspace
@@ -214,6 +261,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Git snapshots, commits, patch/diff, PR, issue, release tags i synchronizacja.
 - Generated code/assets zawsze powiązane z wejściem, modelem/providerem i wersją.
 - Nie wykonywać force-push ani automatycznego merge do chronionej gałęzi bez polityki.
+
+- Knowledge Base dla wzorców narracyjnych/cinematic/engine przechowuje źródło, datę, wersję, confidence, licencję i zakres praw. Dane o Quantic Dream służą wyłącznie jako udokumentowane wzorce funkcjonalne; nie kopiować zamkniętego kodu, narzędzi, assetów ani danych aktorów.
+- Wersjonowane pipeline templates dla Unity/Unreal/Godot, Interchange/OpenUSD/glTF i audio middleware wymagają pinowania wersji oraz weryfikacji licencji i zgodności przy każdym buildzie.
 
 **Odbiór:** odtworzenie projektu ze snapshotu, audyt proweniencji i testy konfliktów synchronizacji.
 
@@ -233,6 +283,8 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Integracja z Unreal/Unity i formatami wymiany.
 - Consent, rights, actor data security i retention.
 
+- Rozszerzyć capture o wspólny timecode dla obrazu, dźwięku, body/face, kalibrację, cleanup, retargeting i mapowanie blendshapes; dane aktorów mają consent, role-based access, retencję i audit trail.
+
 **Odbiór:** testowy pipeline od capture/recording do zsynchronizowanej sceny silnika.
 
 ### GF-018 — Cinematic Postproduction & Delivery
@@ -240,6 +292,8 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Wersjonowanie cutów, review comments, approvals, media relinking i proxy/original workflow.
 - Interchange formats i kontrola metadanych/timecode.
 - Różne targety: cutscene realtime, pre-rendered cinematic, film/serial i social promo.
+
+- Timeline i sekwencer wspierają wersjonowanie cutów, shot/camera tracks, audio/dialogue, napisy, dubbing, review i eksport metadanych/timecode do docelowego pipeline.
 
 **Odbiór:** kompletna próbna sekwencja z obrazem, dźwiękiem, napisami, metadanymi i raportem QC.
 
@@ -259,6 +313,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Self-healing tworzy patch w izolowanym workspace, generuje test reprodukujący błąd i uruchamia pełną regresję.
 - Ograniczona liczba prób; rollback do znanego artefaktu; brak samodzielnego merge/publish.
 
+- Dodać testy round-trip Game IR, ECS determinism, transaction recovery, RQL parser/fuzz, MCP JSON-RPC, DAG reachability, QTE paths, cinematic continuity, audio/lip-sync timing, PBR/ORM validation i rzeczywistego eksportu silnika.
+- Renderer/engine testy obejmują budżety frame time/RAM/VRAM, device loss, shader compile, awarie GPU, deterministyczne seedy i fault injection; symulacje muszą mieć twarde asercje i raporty.
+
 **Odbiór:** raporty z dowodami, brak regresji w holdout suite, replay i fault-injection tests.
 
 ### GF-021 — Security, IP, Consent & Governance
@@ -268,6 +325,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Consent i prawa do wizerunku/głosu/performance capture; PII minimization i retention.
 - Approval gates dla uploadu zewnętrznego, kosztów, licencji niepewnych, merge i publikacji.
 - Nie deklarować „100% bezpieczne komercyjnie”; raportować ryzyko, źródła i status praw.
+
+- Dla RQL/MCP/agent tools: parser bez eval, schema validation, limity wejść/wyjść, allowlist, sandbox, scopes, egress policy, redakcja logów, secret scanning i testy prompt injection/command injection/path traversal/zip bomb/TOCTOU/race.
+- Dla materiałów Quantic Dream i performance capture: tylko legalnie dostępne informacje i własne/udostępnione za zgodą dane; prawa do wizerunku/głosu, consent, retencja, dostęp i audyt muszą być jawne.
 
 **Odbiór:** negative tests, secret scans, license gate tests, tenant isolation i audit evidence.
 
@@ -279,6 +339,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Ciężkie 3D, wideo i buildy kierowane do workerów; DeX/tablet/desktop layouts.
 - Web workspace jako pełna powierzchnia produkcyjna.
 
+- Włączyć Game Builder Studio PRO jako modularną aplikację Android (Project Hub, Agent Studio, Flowchart Editor, Cinematic Studio, Dubbing/Lip-Sync, SFX/Audio, Scene Viewport, Exporter, Policy & Safety, Knowledge Base) korzystającą ze wspólnych kontraktów Factory Core.
+- Warstwa natywna C/C++: kontrola 16 KB ELF/ZIP alignment, dynamicznego page size, ABI, JNI lifetime/threading i bezpiecznego ładowania modeli; NDK/AGP/SDK dobierać jako przetestowany zestaw, nie kopiować bezwarunkowo numerów wersji z PDF.
+- Stany UI Idle/Loading/Success/Empty/Error, trwały autosave, offline-first, wznowienie pobrań przez WorkManager/UIDT, obsługa braku miejsca/RAM, thermal throttling i conflict resolution.
+
 **Odbiór:** testy offline/reconnect, lifecycle, conflict resolution, thermal/memory simulation i accessibility.
 
 ### GF-023 — Cloud Workers & Build Farm
@@ -288,6 +352,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Cache, retry, idempotency, artifact store, signing integration i cost estimates.
 - Android APK/AAB, Web, Windows, Linux i inne platformy tylko dla adapterów z potwierdzonym wsparciem.
 
+- Ciężkie zadania (np. zaawansowane facial animation, bake oświetlenia, duże buildy) kierować przez Companion Bridge/Cloud Worker; telefon pozostaje lokalnym centrum sterowania, a routing uwzględnia capability, licencję, koszt, prywatność i dostępność.
+- Eksportery korzystają z kontraktowych paczek OpenUSD/glTF/Interchange i pinned toolchains; BYOL i izolowane workery nie mogą przechowywać długowiecznych sekretów w logach ani artefaktach.
+
 **Odbiór:** build rzeczywistego projektu, instalacja/test urządzenia, worker fault tests i provenance artefaktu.
 
 ### GF-024 — Release, Store Compliance & Final APK/AAB **OSTATNI ETAP**
@@ -296,6 +363,8 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Install/update/uninstall/rollback, staged rollout, canary i release health gates.
 - Sekrety podpisywania poza repozytorium i logami.
 - APK/AAB dopiero po ukończeniu wymaganych etapów i bramek.
+
+- Finalny APK/AAB oraz produkcyjne paczki eksportowe przechodzą testy 16 KB, podpisy, SBOM, licencje, model/asset provenance, instalację/aktualizację/rollback i test offline.
 
 **Odbiór:** odtwarzalny podpisany artefakt, potwierdzona instalacja/aktualizacja i sprawdzony rollback.
 
@@ -712,91 +781,3 @@ Nie dodawać równoległego etapu mobilnego, który omija istniejące GF. Wymaga
 7. Przejść testy awarii: brak sieci, brak miejsca, brak RAM, throttling, crash w trakcie zapisu/builda, niedostępny provider, błędny asset i konflikt synchronizacji.
 
 Każde kryterium ma status SPECIFIED, dopóki nie istnieje kod, uruchomiony test i zachowany dowód. Cele FPS, czasy generacji, rozmiary APK, koszty API i procentowe przyspieszenia z PDF pozostają targetami do pomiaru, nie gwarancjami.
-
-
-## 14. Aetheris Engine + Game Builder Studio PRO — rozszerzenie architektury
-
-**Źródła:** `Architektura Nowego Silnika AI 2027.pdf` (65 stron), `Struktura Game Builder Studio PRO (1).pdf` (13 stron) oraz uzupełniające wnioski z `Analiza autorskich technologii Quantic Dream i uni...PDF`.  
-**Status:** SOURCE_REQUIREMENT / ARCHITECTURE_PROPOSAL. Żaden kod z PDF nie jest dowodem implementacji w tym repozytorium.  
-**Zasada:** Aetheris jest kandydatem na eksperymentalny backend/adapter silnika, a Game Builder Studio PRO jest mobilną powierzchnią produktu nad istniejącym Factory Core. Nie tworzyć równoległego systemu projektów, kolejki, pamięci, agentów ani rejestru zasobów.
-
-### 14.1. Aetheris Engine — granice modułów
-
-Proponowany workspace Rust ma cztery crate'y:
-- `aetheris-core`: deterministyczne typy matematyczne, ECS, identyfikacja zasobów, transakcyjny dziennik zmian, snapshoty, undo/redo i RQL.
-- `aetheris-render`: kamera, render scene graph, backend `wgpu`, 3D Gaussian Splatting jako osobna ścieżka prezentacji, telemetria GPU/NTC i shader pipeline WGSL.
-- `aetheris-agent`: typowane kontrakty narzędzi, Planner/SceneArchitect/ShaderEngineer/QaAuditor, bezpieczny router LLM oraz serwer MCP JSON-RPC 2.0 przez stdio.
-- `aetheris-editor`: natywna aplikacja edytora, viewport, hierarchia sceny, inspector, transakcje, diagnostyka i chat.
-
-**Integracja z GF:**
-- GF-002: typy sceny, ECS i serializowane kontrakty muszą mapować się na kanoniczny Game IR; nie ustanawiać konkurencyjnego formatu projektu.
-- GF-003: transaction log może dostarczać lokalny undo/redo, ale nie zastępuje durable job queue, outbox, lease ani recovery.
-- GF-004: orkiestrator Aetheris jest adapterem wykonawczym Agent OS, nie osobnym systemem uprawnień.
-- GF-009: Aetheris trafia do Engine Adapter Fabric jako eksperymentalny target dopiero po przejściu contract suite.
-- GF-020: renderer, ECS, RQL i MCP wymagają testów deterministycznych, fuzzingu parserów, fault injection i testów wydajności.
-
-### 14.2. Aetheris — korekty inżynieryjne wymagane przed uznaniem projektu za silnik
-
-1. FNV-1a może służyć do szybkich hashy identyfikacyjnych/cache, ale nie do integralności, podpisu ani ochrony przed kolizjami przeciwnika. Artefakty i manifesty wymagają kryptograficznego SHA-256 lub zatwierdzonego następcy.
-2. Transakcyjny dziennik musi definiować atomowość, izolację, konflikty, kolejność commitów, crash recovery, ograniczenia rozmiaru, wersję schematu i testy współbieżności. Samo undo/redo nie jest dowodem STM.
-3. RQL musi mieć gramatykę, parser bez eval, limity głębokości/liczby wyników, typowanie, kontrolę zakresów i testy injection/fuzz.
-4. MCP stdio musi oddzielać stdout protokołu od logów, walidować JSON-RPC, ograniczać rozmiary komunikatów, egzekwować allowlist narzędzi i capability scopes oraz nie przyjmować arbitralnych poleceń powłoki.
-5. Agent Planner nie może wykonywać dowolnego kodu ani przyznawać sobie uprawnień. Każde narzędzie ma schemat wejścia/wyjścia, timeout, budżet, idempotency key i politykę zatwierdzeń.
-6. Renderer z prostymi prymitywami/3DGS nie jest pełnym rendererem produkcyjnym PBR/RT. Należy rozdzielić demonstrator viewportu, renderer referencyjny i docelowy backend produkcyjny.
-7. Gaussian Splatting nie zastępuje automatycznie geometrii kolizyjnej, NavMesh, animowalnych meshów ani materiałów fizycznych. Wymaga osobnego importu/konwersji i walidacji.
-8. Nie przyjmować wersji wgpu, egui, tokio, rmcp ani dat premier z PDF bez pinowania rzeczywiście dostępnych wersji i uruchomienia build/test na repozytorium.
-
-### 14.3. Game Builder Studio PRO — moduły produktu Android
-
-Warstwa aplikacji ma być podzielona na funkcjonalne moduły, ale korzystać z jednego Factory Core:
-- Project Hub / Game Wizard / profile Indie, AA Narrative i AAA Cinematic.
-- Agent Studio: czat, statusy agentów, approvals, MCP tools i historia decyzji.
-- Flowchart Editor: typowany DAG wyborów, zmienne stanu, warunki, QTE, zakończenia i walidator osiągalności.
-- Cinematic Studio: timeline, Popcorn-style virtual camera, shot list, sequencer i preview.
-- Dubbing & Lip-Sync: dialog tracks, lokalizacja, phoneme timing, voice consent i blendshape mapping.
-- SFX/Audio Studio: bank efektów, routing audio, miks, spatial audio i podgląd o niskiej latencji.
-- Scene Viewport: glTF 2.0/GLB, PBR preview, selekcja, inspektor i budżety zasobów.
-- Exporter: Godot/Unity/Unreal przez oddzielne, wersjonowane adaptery i legal gates.
-- Policy & Safety: licencje, provenance, AI content reporting, review i approvals.
-- Knowledge Base: referencyjne materiały narracyjne/techniczne, z pochodzeniem i kontrolą wersji.
-
-Wybór profilu Indie/AA/AAA steruje budżetem pamięci, liczbą agentów, jakością assetów, pipeline audio, targetami platform, zakresem testów i wymogami build farm. Profil nie może automatycznie kupować licencji ani włączać płatnych usług.
-
-### 14.4. Referencje Quantic Dream — zakres bez kopiowania technologii
-
-Wzorce z materiału mają być przełożone na neutralne funkcje:
-- branching narrative: DAG, persistent state, widoczne i niewidoczne wybory, konsekwencje i testy ścieżek;
-- performance capture: synchronizacja audio/wideo/body/face, cleanup danych, retargeting i mapowanie blendshape;
-- cinematic camera: shot grammar, virtual camera, timeline, lens metadata i continuity;
-- rendering: PBR metallic-roughness/ORM, fotometryczne jednostki światła, profile VRAM i skalowanie jakości;
-- QTE: warianty wejść, fail-forward i testy osiągalności;
-- lokalizacja: dialogi, akcenty, napisy, dubbing i synchronizacja lip-sync.
-
-To są wzorce funkcjonalne, nie dostęp do zamkniętego silnika Quantic Dream, jego kodu, narzędzi, danych aktorów ani materiałów chronionych. Wszystkie dane performance capture wymagają zgód, ograniczeń dostępu, retencji i audytu.
-
-### 14.5. Android, modele i bezpieczeństwo dostawy
-
-- Natywne moduły C/C++ muszą mieć testy 16 KB ELF/ZIP alignment i sprawdzanie dynamicznego rozmiaru strony; nie hardkodować 4096.
-- Długie pobieranie modeli/assetów realizować przez WorkManager/UIDT z obsługą przerwania, wznowienia, braku miejsca i ograniczeń czasu usług.
-- Sekrety i dane wrażliwe przechowywać przez Android Keystore + zatwierdzoną bibliotekę kryptograficzną; nie dodawać nowych zależności wyłącznie na podstawie wersji podanych w PDF.
-- AI packs muszą rozdzielać wagi modeli od wykonywalnego kodu i bibliotek natywnych zgodnie z regułami aktualnej platformy.
-- GGUF traktować jako niezaufane wejście: limit rozmiaru, walidacja metadanych, checksum, allowlist źródeł, izolacja parsera i zakaz wykonywania szablonów/treści jako kodu.
-- Raporty bezpieczeństwa AI obejmują testy promptów, filtry wejścia/wyjścia, raportowanie treści, testowe konta recenzenckie i audyt logów z redakcją danych.
-- Target API, AGP, NDK, Google Play policies, foreground-service limits, limity asset packs oraz status bibliotek Android muszą być sprawdzone w oficjalnych źródłach w chwili wdrożenia.
-
-### 14.6. Kryteria akceptacji rozszerzenia
-
-1. Aetheris workspace kompiluje się w trybie release i przechodzi testy jednostkowe/integracyjne dla ECS, transakcji, RQL, MCP i narzędzi agentów.
-2. Testy deterministyczne potwierdzają identyczny hash stanu dla identycznego wejścia/seed w zdefiniowanym środowisku.
-3. Fault injection obejmuje przerwanie procesu podczas transakcji, uszkodzony snapshot, duplikat żądania, konflikt zapisu, timeout agenta i błędny komunikat MCP.
-4. MCP przechodzi testy zgodności JSON-RPC, limitów, błędów, izolacji stdout/stderr i odmowy nieautoryzowanych narzędzi.
-5. Aetheris może zaimportować/wyeksportować kanoniczny Game IR bez utraty ID, typów i semantyki; niezgodność jest raportowana, nie ignorowana.
-6. Game Builder Studio PRO przeprowadza pełny przepływ projektu: utworzenie → graf narracji → scena → assety → preview → QA → eksport przez rzeczywisty adapter.
-7. Android ma kompletne stany Idle/Loading/Success/Empty/Error, trwały autosave, wznowienie zadań, kontrolę pamięci i obsługę offline.
-8. Profile Indie/AA/AAA mają osobne budżety i testy; nie deklarują wsparcia AAA bez działającego toolchainu, rendererów, audio i build farm.
-9. Każdy model, asset, głos, plugin i zależność ma licencję, checksum, provenance oraz status dopuszczenia do komercyjnego wydania.
-10. Wszystkie testy krytyczne uruchamia CI lokalnie; roadmapa może otrzymać status TESTED dopiero po zapisaniu raportu, komendy, wersji środowiska i wyniku.
-
-### 14.7. Zasada kolejności
-
-Wymagania AET i GBS są przypisane do GF-001–GF-024. Nie tworzą etapu równoległego i nie zmieniają kolejności. GF-001 ma najpierw sprawdzić, które kontrakty, moduły Android, narzędzia agentowe, adaptery i testy już istnieją. Żadna funkcja z tej sekcji nie otrzymuje statusu IMPLEMENTED/TESTED/INTEGRATED bez dowodów. GF-024 pozostaje ostatnim etapem dostawy APK/AAB.
