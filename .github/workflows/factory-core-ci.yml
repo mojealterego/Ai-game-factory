@@ -9,7 +9,6 @@ on:
       - "tsconfig.factory-core.json"
       - "package.json"
       - "scripts/**/*.mjs"
-      - "scripts/**/*.mjs"
       - ".github/workflows/factory-core-ci.yml"
   pull_request:
     paths:
@@ -21,7 +20,7 @@ on:
       - ".github/workflows/factory-core-ci.yml"
 
 jobs:
-  typecheck:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
