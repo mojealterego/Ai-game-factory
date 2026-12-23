@@ -8,6 +8,8 @@ const MANIFEST_PATH = path.join(REPOSITORY_ROOT, "config", "gf001-traceability.j
 const VALID_STATUSES = new Set(["SPECIFIED", "IMPLEMENTED", "TESTED", "INTEGRATED", "BLOCKED", "DEFERRED"]);
 const VALID_COVERAGE = new Set(["NONE", "PARTIAL", "COMPLETE"]);
 const VALID_TEST_EXECUTION = new Set(["NOT_AVAILABLE", "NOT_EXECUTED", "EXECUTED"]);
+const VALID_LEGACY_AUDIT_STATUSES = new Set(["PENDING_IMPLEMENTATION_EVIDENCE", "AUDITED_WITH_EVIDENCE"]);
+const VALID_GF_STAGE = /^GF-(00[1-9]|01[0-9]|02[0-4])$/;
 
 function isRecord(value) {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -39,9 +41,155 @@ function expandRanges(ranges, pageCount, label, errors) {
 }
 
 function isSafeRepositoryPath(candidate) {
-  if (typeof candidate !== "string" || candidate.length === 0 || candidate.includes("\\") || candidate.startsWith("/")) return false;
+  if (typeof candidate !== "string" || candidate.length === 0 || candidate.includes("\\\\") || candidate.startsWith("/")) return false;
   const segments = candidate.split("/");
   return segments.every(segment => segment && segment !== "." && segment !== "..");
+}
+
+function parseRegisterRow(line) {
+  if (typeof line !== "string" || !/^\|\s*[A-Z][A-Z0-9-]*-\d{3}\s*\|/.test(line)) return null;
+  const cells = line.split("|").slice(1, -1).map(cell => cell.trim());
+  if (cells.length !== 4 && cells.length !== 5) return null;
+  return {
+    id: cells[0],
+    requirement: cells[1],
+    stageText: cells[2],
+    sourceLocator: cells.length === 5 ? cells[3] : null,
+    sourceStatus: cells.length === 5 ? cells[4] : cells[3]
+  };
+}
+
+function resolveLegacyStages(stageText) {
+  const stages = new Set();
+  const rangePattern = /GF-(\d{3})\s*[–-]\s*GF-(\d{3})/g;
+  let match;
+  while ((match = rangePattern.exec(stageText)) !== null) {
+    const start = Number(match[1]);
+    const end = Number(match[2]);
+    for (let stage = Math.min(start, end); stage <= Math.max(start, end); stage += 1) {
+      stages.add("GF-" + String(stage).padStart(3, "0"));
+    }
+  }
+  for (const stage of stageText.match(/GF-\d{3}/g) ?? []) stages.add(stage);
+  return [...stages].sort();
+}
+
+function validateLegacyRegister(manifest, requirementIds, options, errors) {
+  const section = manifest.legacySourceRegister;
+  if (!isRecord(section)) {
+    addError(errors, "legacySourceRegister must be an object.");
+    return { count: 0, pending: 0, sourceLocatorCount: 0, sourceLocatorMissing: 0 };
+  }
+  if (!isSafeRepositoryPath(section.path)) {
+    addError(errors, "legacySourceRegister.path is unsafe.");
+    return { count: 0, pending: 0, sourceLocatorCount: 0, sourceLocatorMissing: 0 };
+  }
+  const exists = options.exists ?? (candidate => existsSync(path.resolve(options.root ?? REPOSITORY_ROOT, candidate)));
+  if (!exists(section.path)) addError(errors, "legacySourceRegister file does not exist: " + section.path + ".");
+  const readText = options.readText ?? (candidate => readFileSync(path.resolve(options.root ?? REPOSITORY_ROOT, candidate), "utf8"));
+  let registerText = "";
+  try {
+    registerText = readText(section.path);
+  } catch (error) {
+    addError(errors, "Unable to read legacy source register " + section.path + ": " + String(error));
+  }
+
+  if (!Number.isInteger(section.expectedCount) || section.expectedCount < 1) {
+    addError(errors, "legacySourceRegister.expectedCount must be a positive integer.");
+  }
+  if (!Array.isArray(section.entries)) {
+    addError(errors, "legacySourceRegister.entries must be an array.");
+    return { count: 0, pending: 0, sourceLocatorCount: 0, sourceLocatorMissing: 0 };
+  }
+  if (section.entries.length !== section.expectedCount) {
+    addError(errors, "legacySourceRegister entry count " + section.entries.length + " does not match expectedCount " + section.expectedCount + ".");
+  }
+
+  const registerLines = registerText.split(/\r?\n/);
+  const registerRows = new Map();
+  for (let index = 0; index < registerLines.length; index += 1) {
+    const row = parseRegisterRow(registerLines[index]);
+    if (row) {
+      if (registerRows.has(row.id)) addError(errors, "Source register contains duplicate ID: " + row.id + ".");
+      else registerRows.set(row.id, { ...row, line: index + 1 });
+    }
+  }
+
+  const seen = new Set();
+  let pending = 0;
+  let sourceLocatorCount = 0;
+  let sourceLocatorMissing = 0;
+  for (const entry of section.entries) {
+    if (!isRecord(entry)) {
+      addError(errors, "Each legacy source register entry must be an object.");
+      continue;
+    }
+    const id = entry.id;
+    if (typeof id !== "string" || !id.trim()) {
+      addError(errors, "Each legacy entry requires a non-empty ID.");
+      continue;
+    }
+    if (seen.has(id)) addError(errors, "Duplicate legacy requirement ID: " + id + ".");
+    seen.add(id);
+    if (requirementIds.has(id)) addError(errors, "Legacy requirement ID collides with primary requirement ID: " + id + ".");
+    const sourceRow = registerRows.get(id);
+    if (!sourceRow) {
+      addError(errors, id + ": ID is not present in the source register.");
+    } else {
+      if (entry.registerLine !== sourceRow.line) addError(errors, id + ": registerLine does not match source register line " + sourceRow.line + ".");
+      if (entry.requirement !== sourceRow.requirement) addError(errors, id + ": requirement text differs from source register.");
+      if (entry.sourceRegisterStageText !== sourceRow.stageText) addError(errors, id + ": sourceRegisterStageText differs from source register.");
+      if (entry.sourceLocator !== sourceRow.sourceLocator) addError(errors, id + ": sourceLocator differs from source register.");
+      if (entry.sourceStatus !== sourceRow.sourceStatus) addError(errors, id + ": sourceStatus differs from source register.");
+    }
+
+    if (!Array.isArray(entry.sourceBundle) || entry.sourceBundle.length === 0 ||
+        entry.sourceBundle.some(item => typeof item !== "string" || !item.trim())) {
+      addError(errors, id + ": sourceBundle must contain at least one source name.");
+    }
+    if (typeof entry.sourceRegisterStageText !== "string" || !entry.sourceRegisterStageText.trim()) {
+      addError(errors, id + ": sourceRegisterStageText is required.");
+    }
+    const expectedStages = resolveLegacyStages(entry.sourceRegisterStageText ?? "");
+    if (!Array.isArray(entry.mappedStages) || entry.mappedStages.length === 0 ||
+        entry.mappedStages.some(stage => !VALID_GF_STAGE.test(stage)) ||
+        JSON.stringify([...entry.mappedStages].sort()) !== JSON.stringify(expectedStages)) {
+      addError(errors, id + ": mappedStages do not exactly match the GF stages encoded in the source register.");
+    }
+    if (!Number.isInteger(entry.registerLine) || entry.registerLine < 1) addError(errors, id + ": registerLine must be a positive integer.");
+    if (!VALID_LEGACY_AUDIT_STATUSES.has(entry.auditStatus)) addError(errors, id + ": invalid legacy auditStatus.");
+    if (!Array.isArray(entry.relatedRequirementIds)) addError(errors, id + ": relatedRequirementIds must be an array.");
+    else {
+      for (const relatedId of entry.relatedRequirementIds) {
+        if (!requirementIds.has(relatedId)) addError(errors, id + ": relatedRequirementId does not exist: " + relatedId + ".");
+      }
+    }
+    if (typeof entry.evidence !== "string" || !entry.evidence.trim()) addError(errors, id + ": evidence note is required.");
+    if (entry.sourceLocator === null) sourceLocatorMissing += 1;
+    else sourceLocatorCount += 1;
+    if (entry.sourcePageLocatorStatus === "PRESERVED_IN_REGISTER" && entry.sourceLocator === null) {
+      addError(errors, id + ": claims preserved source locator but locator is null.");
+    }
+    if (entry.sourcePageLocatorStatus === "NOT_PRESERVED_IN_REGISTER" && entry.sourceLocator !== null) {
+      addError(errors, id + ": source locator exists but status says it was not preserved.");
+    }
+    if (entry.auditStatus === "PENDING_IMPLEMENTATION_EVIDENCE") {
+      pending += 1;
+    } else {
+      if (!Array.isArray(entry.files) || entry.files.length === 0) addError(errors, id + ": audited legacy entry requires implementation file references.");
+      if (!Array.isArray(entry.tests) || entry.tests.length === 0) addError(errors, id + ": audited legacy entry requires test file references.");
+      if (entry.testExecutionStatus !== "EXECUTED") addError(errors, id + ": audited legacy entry requires executed test evidence.");
+      for (const candidate of [...(entry.files ?? []), ...(entry.tests ?? [])]) {
+        if (!isSafeRepositoryPath(candidate)) addError(errors, id + ": unsafe audited evidence path " + String(candidate) + ".");
+        else if (!exists(candidate)) addError(errors, id + ": audited evidence file does not exist: " + candidate + ".");
+      }
+    }
+  }
+
+  for (const [id, row] of registerRows) {
+    if (!seen.has(id)) addError(errors, id + ": source register requirement is missing from legacySourceRegister.");
+  }
+  return { count: seen.size, pending, sourceLocatorCount, sourceLocatorMissing };
 }
 
 export function validateTraceability(manifest, options = {}) {
@@ -119,7 +267,7 @@ export function validateTraceability(manifest, options = {}) {
 
     if (typeof requirement.requirement !== "string" || !requirement.requirement.trim()) addError(errors, (id ?? "requirement") + ": requirement description is required.");
     if (!Array.isArray(requirement.mappedStages) || requirement.mappedStages.length === 0 ||
-        requirement.mappedStages.some(stage => !/^GF-(00[1-9]|01[0-9]|02[0-4])$/.test(stage))) {
+        requirement.mappedStages.some(stage => !VALID_GF_STAGE.test(stage))) {
       addError(errors, (id ?? "requirement") + ": mappedStages must contain valid GF-001..GF-024 identifiers.");
     }
     if (!VALID_STATUSES.has(requirement.status)) addError(errors, (id ?? "requirement") + ": invalid status " + String(requirement.status) + ".");
@@ -176,6 +324,7 @@ export function validateTraceability(manifest, options = {}) {
     if (missing.length) addError(errors, source.id + ": pages absent from requirement/source-claim matrix: " + missing.join(", ") + ".");
   }
 
+  const legacyStats = validateLegacyRegister(manifest, requirementIds, { ...options, exists }, errors);
   return {
     errors,
     stats: {
@@ -184,7 +333,11 @@ export function validateTraceability(manifest, options = {}) {
       statusCounts,
       perSourceCounts,
       fileReferences: fileReferenceCount,
-      testReferences: testReferenceCount
+      testReferences: testReferenceCount,
+      legacyRequirements: legacyStats.count,
+      legacyPending: legacyStats.pending,
+      legacySourceLocators: legacyStats.sourceLocatorCount,
+      legacySourceLocatorsMissing: legacyStats.sourceLocatorMissing
     }
   };
 }
@@ -203,7 +356,7 @@ export function runTraceabilityValidation() {
     for (const error of result.errors) console.error("ERROR " + error);
     return false;
   }
-  console.log("PASS: structure, source-page coverage and repository references are valid.");
+  console.log("PASS: structured matrix and legacy source-register traceability are valid.");
   return true;
 }
 
