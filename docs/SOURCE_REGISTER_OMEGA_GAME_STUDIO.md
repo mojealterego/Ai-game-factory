@@ -442,3 +442,62 @@ SHA3-256 i C2PA v2.4 są propozycją źródła. Trzeba sprawdzić oficjalne wers
 ### 13.16. Zasada integracji z główną roadmapą
 
 Wszystkie OGX IDs należą do istniejących etapów GF-002–GF-024. Nie tworzą nowego Factory Core i nie zmieniają kolejności etapów. GF-001 ma najpierw sprawdzić obecne pliki, testy i kontrakty wobec tych identyfikatorów. Każdy status IMPLEMENTED/TESTED/INTEGRATED wymaga konkretnego pliku, uruchomionego testu i dowodu. GF-024 pozostaje ostatnim etapem dostawy APK/AAB oraz produkcyjnego .oxg.
+
+
+## 10. Mobilny No-Code Studio i OMEGA-X Mobile Runtime
+
+### 10.1. Źródła i status
+
+| Źródło | Zakres | Status |
+|---|---|---|
+| `Mobilny Silnik No-Code na Androida.pdf` | 16 stron; Android-first no-code, Game Wizard, Mind Map, Smart Assets, JSON IR, Sandbox, Unity/Unreal export, BYOL, AI, monetyzacja i multiplayer | SOURCE_REQUIREMENT / ARCHITECTURE_PROPOSAL |
+| `Mobilny Kreator Gier OMEGA-X.pdf` | 19 stron; OMEGA-X Mobile Studio, C++23, Vulkan, pamięć 16 KB, ADPF, AI runtime, asset pipeline, on-device build i remote workstation | SOURCE_REQUIREMENT / ARCHITECTURE_PROPOSAL |
+
+Oba dokumenty opisują jeden spójny kierunek produktu. Pierwszy definiuje warstwę authoringową No-Code i model dystrybucji; drugi rozwija natywny runtime, obliczenia, grafikę i profilowanie. Nie są podstawą do utworzenia dwóch niezależnych Factory Core.
+
+### 10.2. Macierz traceability
+
+| ID | Wymaganie | Etap GF | Status dowodowy |
+|---|---|---|---|
+| MOB-001 | Natywne Android Creator Studio Kotlin/Compose, profile phone/tablet/desktop | GF-022 | SPECIFIED |
+| MOB-002 | Game Wizard i archetypy startowe | GF-008, GF-022 | SPECIFIED |
+| MOB-003 | Mind Map 2.0, node graph z typowanymi portami i walidacją | GF-004, GF-008 | SPECIFIED |
+| MOB-004 | Smart Assets z bezpiecznym przypisywaniem komponentów i patch/undo | GF-008, GF-010, GF-011 | SPECIFIED |
+| MOB-005 | Wspólny, wersjonowany JSON/Game IR dla No-Code/Pro/Hybrid | GF-002, GF-008 | SPECIFIED |
+| MOB-006 | Izolowany, prekompilowany Sandbox Preview Runtime | GF-009, GF-021 | SPECIFIED |
+| MOB-007 | Offline-first, autosave, snapshot, sync queue i konflikt resolution | GF-002, GF-003, GF-015 | SPECIFIED |
+| MOB-008 | Edytowalny eksport do Unity 6 i Unreal Engine 5.9 przez BYOL | GF-009, GF-023 | SPECIFIED |
+| MOB-009 | Unity URP/Built-in, SpriteAtlas, DOTS/Burst jako opcjonalne profile | GF-009, GF-023 | SPECIFIED |
+| MOB-010 | Unreal Blueprint/C++ export i Project Stripping | GF-009, GF-023 | SPECIFIED |
+| MOB-011 | DCL-safe preview; brak pobierania/uruchamiania dowolnych DEX/.so | GF-021, GF-022 | SPECIFIED |
+| MOB-012 | Local AI, RAG, LiteRT/ML Kit/AICore, fallback i budżety pamięci | GF-014, GF-022 | SPECIFIED |
+| MOB-013 | Chmurowe generowanie 3D/audio z licencją, provenance i kosztorysem | GF-011, GF-013, GF-014 | SPECIFIED |
+| MOB-014 | ADPF, Thermal API, adaptive quality i performance hints | GF-020, GF-022 | SPECIFIED |
+| MOB-015 | Vulkan 1.4/SPIR-V, GLES fallback, shader pipeline | GF-009, GF-022 | SPECIFIED |
+| MOB-016 | KTX2/Basis/ASTC, glTF/GLB/Meshopt i asset import | GF-011, GF-022 | SPECIFIED |
+| MOB-017 | JNI/NDK, AHardwareBuffer/SPSC i sensoryczny input | GF-022 | SPECIFIED |
+| MOB-018 | Dynamic page size, 16 KB ELF alignment i native allocator | GF-021, GF-022, GF-024 | SPECIFIED |
+| MOB-019 | Perfetto, frame pacing, GPU memory, RSS/PSS i thermal telemetry | GF-020, GF-022 | SPECIFIED |
+| MOB-020 | OMEGA-Sim/DES/Roofline jako symulator skalibrowany benchmarkami | GF-020, GF-022 | SPECIFIED |
+| MOB-021 | LiteRT/T-MAC/BitNet/TurboQuant/HiRadix/XGrammar/MADDNESS/DejaVu jako kwalifikowane moduły | GF-014, GF-022 | PROPOSED / VERIFY |
+| MOB-022 | Opcjonalny Remote Workstation Compute przez bezpieczne RPC | GF-023 | SPECIFIED |
+| MOB-023 | On-device APK/AAB builder i podpisywanie | GF-024 | SPECIFIED |
+| MOB-024 | AppLovin MAX/AdMob, UMP/CMP, consent i app-ads.txt | GF-021, GF-024 | SPECIFIED |
+| MOB-025 | Play Billing, IAP, pending/refund/restore i backend verification | GF-021, GF-024 | SPECIFIED |
+| MOB-026 | Multiplayer adaptery, Lobby/Relay/Matchmaking/CCD | GF-009, GF-023 | SPECIFIED |
+| MOB-027 | Deep links/QR do uruchamiania prototypu w sandboxie | GF-022, GF-024 | SPECIFIED |
+| MOB-028 | BYOL, Cloud Forge, izolowane runner-y i kosztorys buildów | GF-015, GF-023 | SPECIFIED |
+| MOB-029 | Unity/Unreal EULA, hosted build legal gate i DCL compliance | GF-021, GF-023, GF-024 | SPECIFIED / LEGAL REVIEW |
+| MOB-030 | Testy 2D/3D offline, osobne pakiety, save migration i update | GF-020, GF-024 | ACCEPTANCE CRITERIA |
+
+### 10.3. Zastrzeżenia i weryfikacja
+
+- Daty, wersje API/SDK, wymagania Google Play, Android 17/API 37, 16 KB page-size deadlines, Billing Library i nowe warunki EULA są twierdzeniami źródłowymi. Przed implementacją należy potwierdzić je w oficjalnych dokumentach, zapisać URL, datę sprawdzenia i wersję.
+- Wymagania Vulkan extensions, SME2, NPU delegates, GPU features i SoC capabilities są opcjonalne; runtime musi wykrywać capability i mieć fallback.
+- Deklaracje wydajności, oszczędności RAM/VRAM, kosztów API, termiki i FPS są hipotezami/targetami. Wymagają reprodukowalnego benchmarku na urządzeniach.
+- T-MAC/BitNet/TurboQuant/HiRadix/XGrammar-2/MADDNESS/DejaVu/PowerInfer/Winograd/PTX→Vulkan nie są zatwierdzonymi zależnościami bez ADR, licencji, testów i porównania z baseline.
+- Nie wolno uruchamiać hostowanego SaaS build dla UE ani dystrybuować forka UE na podstawie streszczenia EULA; wymagana jest weryfikacja pełnego tekstu i review prawne.
+- BYOL oznacza, że użytkownik zachowuje własną licencję, konto i runner. Factory nie może współdzielić credentials, licencji ani wyników między tenantami.
+- Model reklamowy, ceny Pro, kredyty AI i koszty runnerów są propozycją biznesową, nie zatwierdzonym cennikiem.
+- Wszystkie MOB-001–MOB-030 pozostają SPECIFIED/PROPOSED do czasu implementacji, testów i dowodów. Sam dokument, diagram, benchmark producenta lub symulacja nie oznacza statusu IMPLEMENTED/TESTED/INTEGRATED.
+
