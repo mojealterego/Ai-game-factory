@@ -133,6 +133,18 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 
 **Odbiór:** kompletna macierz wymagań, audyt drzewa repozytorium i raport różnic; testy walidatora macierzy.
 
+
+#### GF-001 — wyniki bieżącego audytu i artefakty dowodowe (23.12.2026)
+
+- Dodano raport audytu: `docs/GF-001-AUDIT.md`.
+- Dodano maszynową macierz: `config/gf001-traceability.json` — trzy najnowsze PDF-y, 48 semantycznych grup wymagań, wszystkie strony źródeł pokryte (77/77). To nie jest jeszcze deklaracja pełnej atomizacji wszystkich twierdzeń ani kompletnego audytu wszystkich historycznych źródeł.
+- Dodano walidator `scripts/validate-gf001-traceability.mjs`, siedem testów walidatora `scripts/validate-gf001-traceability.test.mjs`, skrypty npm `validate:gf001` / `test:gf001` oraz workflow `.github/workflows/gf001-traceability.yml`.
+- W macierzy: 15 BLOCKED, 27 IMPLEMENTED z zakresem PARTIAL i 6 SPECIFIED. Żadna z tych pozycji nie otrzymała statusu TESTED lub INTEGRATED bez odpowiedniego dowodu.
+- Zweryfikowano 137 odwołań do plików implementacyjnych i 37 odwołań do testów; wszystkie wskazane ścieżki istniały w drzewie repozytorium podczas audytu.
+- Ustalenia krytyczne: dwa równoległe projekty Android Gradle; ekran Android Control Center nie ma wykazanego przepływu do Factory Core/backendu; CI Factory Core nie uruchamiał istniejących testów TypeScript; checkpointy, kolejka i dziennik są pamięciowe; brak potwierdzenia Temporal/A2A, produkcyjnego MCP Actions Runtime, kanonicznego Game IR, formalnych solverów, adapterów wykonawczych pięciu klas silników oraz runtime'u kartridża .oxg.
+- Wersje SDK/API, daty polityk sklepów, ceny, koszty, licencje i deklaracje benchmarków w PDF-ach pozostają twierdzeniami źródłowymi do osobnej weryfikacji. Nie mogą być traktowane jako zatwierdzone decyzje ani kryteria zaliczone.
+- **Status GF-001: W TOKU.** Pokrycie 77/77 stron dotyczy wyłącznie trzech wskazanych PDF-ów; audyt wcześniejszych źródeł, wykonanie testów w CI i końcowa weryfikacja wszystkich kryteriów GF-001 pozostają otwarte. Nie rozpoczynać GF-002.
+
 ### GF-002 — Factory Core i kontrakty
 - Typowane modele domenowe, wersjonowanie schematów i migracje.
 - Project/Game DNA/GDD, artefact references, content-addressed hashes.
