@@ -50,6 +50,54 @@
         ]
       ],
       "claimClass": "INTEGRATION_ARCHITECTURE_BENCHMARK_AND_LEGAL_CLAIMS"
+    },
+    {
+      "id": "MOBNOCODE",
+      "title": "Mobilny Silnik No-Code na Androida.pdf",
+      "pageCount": 16,
+      "reviewedPageRanges": [
+        [
+          1,
+          16
+        ]
+      ],
+      "claimClass": "PRODUCT_ARCHITECTURE_LEGAL_MARKET_AND_COST_CLAIMS"
+    },
+    {
+      "id": "MOBOMEGA",
+      "title": "Mobilny Kreator Gier OMEGA-X.pdf",
+      "pageCount": 19,
+      "reviewedPageRanges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "claimClass": "ANDROID_NATIVE_RUNTIME_AND_PERFORMANCE_ARCHITECTURE"
+    },
+    {
+      "id": "GBSP1",
+      "title": "Struktura Game Builder Studio PRO (1).pdf",
+      "pageCount": 13,
+      "reviewedPageRanges": [
+        [
+          1,
+          13
+        ]
+      ],
+      "claimClass": "PRODUCT_AND_ANDROID_MONOREPO_SPECIFICATION"
+    },
+    {
+      "id": "GBSP2",
+      "title": "Architektura Game Builder Studio PRO (2).pdf",
+      "pageCount": 19,
+      "reviewedPageRanges": [
+        [
+          1,
+          19
+        ]
+      ],
+      "claimClass": "HYBRID_ANDROID_AND_MULTI_AGENT_RUNTIME_ARCHITECTURE"
     }
   ],
   "requirements": [
@@ -1450,6 +1498,513 @@
       "evidence": "The source itself identifies license, NDA and benchmark boundaries; bibliography entries are retained but not fully independently rechecked in this audit.",
       "blockers": [
         "No upstream license or benchmark claim is promoted to verified solely from the PDF."
+      ]
+    },
+    {
+      "id": "MOBNOCODE-001",
+      "sourceId": "MOBNOCODE",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-005",
+        "GF-021",
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Android-first mobile no-code/Pro/Hybrid game creator with BYOL engine-export boundaries; preserve the distinction between source-reported market, licensing and Google Play claims and verified policy facts.",
+      "claimType": "PRODUCT_AND_SOURCE_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 1–5 define the product shift and cite legal, licensing and market premises. These claims are not independently validated by this traceability row.",
+      "blockers": [
+        "Unreal/Unity EULA, Play policy, pricing and market claims require current primary-source verification."
+      ]
+    },
+    {
+      "id": "MOBNOCODE-002",
+      "sourceId": "MOBNOCODE",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-009",
+        "GF-010",
+        "GF-011",
+        "GF-022",
+        "GF-024"
+      ],
+      "requirement": "Three-layer Android architecture: native authoring client, declarative JSON IR sandbox preview, and BYOL engine project/build export; include editor UX, Mind Map, Smart Assets and asset-size/quality handling.",
+      "claimType": "ARCHITECTURE",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 6–8 specify the authoring, sandbox and dual-engine export layers plus rendering and package-size optimization.",
+      "blockers": [
+        "No end-to-end mobile authoring to sandbox preview to native engine export proof is attached."
+      ]
+    },
+    {
+      "id": "MOBNOCODE-003",
+      "sourceId": "MOBNOCODE",
+      "pages": [
+        8,
+        9,
+        10
+      ],
+      "mappedStages": [
+        "GF-014",
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Edge-first on-device AI with capability fallback, local model warm-up, constrained inference and separately costed cloud generation for 3D/audio assets.",
+      "claimType": "RUNTIME_AND_COST_MODEL",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 8–10 describe local inference and cloud asset/audio API usage with unit-cost assumptions.",
+      "blockers": [
+        "Provider prices, limits, model availability and local device performance are source-time claims, not reproduced measurements."
+      ]
+    },
+    {
+      "id": "MOBNOCODE-004",
+      "sourceId": "MOBNOCODE",
+      "pages": [
+        10,
+        11,
+        12
+      ],
+      "mappedStages": [
+        "GF-021",
+        "GF-023",
+        "GF-024"
+      ],
+      "requirement": "Privacy, rights, monetization, ads/IAP, consent and multiplayer integration must be isolated behind legal/provider gates and tested in the exported game lifecycle.",
+      "claimType": "BUSINESS_AND_COMPLIANCE_ARCHITECTURE",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 10–12 contain monetization, privacy, multiplayer and cost/provider assumptions.",
+      "blockers": [
+        "The document's store policy, payment, ad SDK and legal interpretation details are not validated here."
+      ]
+    },
+    {
+      "id": "MOBNOCODE-005",
+      "sourceId": "MOBNOCODE",
+      "pages": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-020",
+        "GF-021",
+        "GF-024"
+      ],
+      "requirement": "Treat the phased roadmap, risk matrix, cited studies, performance claims and economics as source assertions requiring traceability, date checks and reproducible acceptance evidence.",
+      "claimType": "ROADMAP_AND_EXTERNAL_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 13–16 contain rollout phases, risks and bibliography.",
+      "blockers": [
+        "Individual references and quantitative claims remain to be verified against original primary sources."
+      ]
+    },
+    {
+      "id": "MOBOMEGA-001",
+      "sourceId": "MOBOMEGA",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-009",
+        "GF-020",
+        "GF-022"
+      ],
+      "requirement": "Translate OMEGA-X hybrid CPU/cache/scheduler concepts into explicit Android constraints; distinguish virtual/hybrid desktop simulations from measurements on physical Android SoCs.",
+      "claimType": "SIMULATION_AND_ARCHITECTURE_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 1–3 outline the source pillars and mobile adaptations, and explicitly describe some performance data as virtual simulation results.",
+      "blockers": [
+        "No calibrated physical-device benchmark bundle is present in this repository snapshot."
+      ]
+    },
+    {
+      "id": "MOBOMEGA-002",
+      "sourceId": "MOBOMEGA",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "mappedStages": [
+        "GF-009",
+        "GF-014",
+        "GF-020",
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Native mobile memory/thermal/runtime architecture: dynamic 16 KB page support, adaptive Android windowing, Vulkan/GLES fallback, LiteRT/QNN model routing, ADPF/thermal load shedding and optional remote workstation offload.",
+      "claimType": "ANDROID_RUNTIME_ARCHITECTURE",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 4–6 describe 16 KB memory, Android UI/runtime, graphics, on-device AI, thermal scheduling and remote GPU offload.",
+      "blockers": [
+        "SDK/API version statements and chipset capabilities need primary-source verification; target-device simulation is not yet attached."
+      ]
+    },
+    {
+      "id": "MOBOMEGA-003",
+      "sourceId": "MOBOMEGA",
+      "pages": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-009",
+        "GF-013",
+        "GF-014",
+        "GF-020",
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Specified Android/C++23 monorepo modules: Gradle/NDK build structure, Kotlin editor, JNI/zero-copy boundaries, native inference, Vulkan renderer, asset conversion, Perfetto telemetry and remote worker client.",
+      "claimType": "MODULE_SPECIFICATION",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 6–15 enumerate the intended directory tree, module contracts, source-file names and build/telemetry components; the document tree is not proof those files exist in AI Game Factory.",
+      "blockers": [
+        "The named OMEGA-X Android source tree is not present as this repository's actual module tree."
+      ]
+    },
+    {
+      "id": "MOBOMEGA-004",
+      "sourceId": "MOBOMEGA",
+      "pages": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-020",
+        "GF-021",
+        "GF-022",
+        "GF-024"
+      ],
+      "requirement": "Build configuration, ABI/ELF alignment, security/performance acceptance and bibliography claims require exact version pinning, reproducible artifact inspection and explicit source verification.",
+      "claimType": "ACCEPTANCE_AND_EXTERNAL_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 16–19 provide build flags, target profiles, risk notes and external references.",
+      "blockers": [
+        "No 16 KB ELF validation report or corresponding Android device/performance evidence is recorded for this snapshot."
+      ]
+    },
+    {
+      "id": "GBSP1-001",
+      "sourceId": "GBSP1",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mappedStages": [
+        "GF-004",
+        "GF-006",
+        "GF-007",
+        "GF-013",
+        "GF-016",
+        "GF-017",
+        "GF-018"
+      ],
+      "requirement": "Game Builder Studio PRO production feature set: branching narrative/DAG, cinematic scene production, dubbing/performance capture, SFX and multi-agent production roles; Quantic Dream material is used as public functional reference only.",
+      "claimType": "PRODUCT_AND_CINEMATIC_ARCHITECTURE",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 1–4 specify narrative and cinematic features, agent functions and audio middleware.",
+      "blockers": [
+        "No end-to-end cinematic runtime, mocap cleanup or audio production worker is proven by this source mapping."
+      ]
+    },
+    {
+      "id": "GBSP1-002",
+      "sourceId": "GBSP1",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "mappedStages": [
+        "GF-014",
+        "GF-021",
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Android Gradle multi-module structure, NDK/model/audio dependencies, secure storage, prompt safety/moderation, AI disclosure/reporting and automated source-specific audit tooling.",
+      "claimType": "ANDROID_MODULE_AND_SECURITY_SPECIFICATION",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 5–8 contain the proposed project tree, dependencies, native build settings and policy modules.",
+      "blockers": [
+        "The described module hierarchy and security/report modules are not evidenced as present in this repository tree."
+      ]
+    },
+    {
+      "id": "GBSP1-003",
+      "sourceId": "GBSP1",
+      "pages": [
+        9,
+        10
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-004",
+        "GF-005",
+        "GF-008",
+        "GF-020",
+        "GF-021",
+        "GF-022"
+      ],
+      "requirement": "Narrative knowledge base, tiered Indie/AA/AAA project profiles, model/resource budgets and license-cost comparisons must be versioned and backed by source evidence.",
+      "claimType": "PRODUCT_PROFILE_AND_COST_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 9–10 specify narrative reference data and tiering/cost comparison.",
+      "blockers": [
+        "Market prices, license thresholds and profile targets are not verified by this requirement entry."
+      ]
+    },
+    {
+      "id": "GBSP1-004",
+      "sourceId": "GBSP1",
+      "pages": [
+        11,
+        12,
+        13
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-020",
+        "GF-021",
+        "GF-022",
+        "GF-024"
+      ],
+      "requirement": "Android/Google Play safety, native library alignment, app compliance and cited research must be maintained as dated source claims with verifiable release gates.",
+      "claimType": "COMPLIANCE_AND_EXTERNAL_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 11–13 specify Play policy and security architecture and list external references.",
+      "blockers": [
+        "Policy dates and citations require current official-source verification before release use."
+      ]
+    },
+    {
+      "id": "GBSP2-001",
+      "sourceId": "GBSP2",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-004",
+        "GF-009",
+        "GF-013",
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Hybrid Android production architecture using Compose, Filament/Godot rendering options, agent orchestration, MCP/network gateway and Room-backed project/checkpoint/offline queue boundaries.",
+      "claimType": "HYBRID_RUNTIME_ARCHITECTURE",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 1–4 describe the proposed stack and Android module decomposition.",
+      "blockers": [
+        "The proposed Room persistence, rendering integration and network gateway are not demonstrated as end-to-end features in the app."
+      ]
+    },
+    {
+      "id": "GBSP2-002",
+      "sourceId": "GBSP2",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-013",
+        "GF-014",
+        "GF-021",
+        "GF-022"
+      ],
+      "requirement": "Version-pinned Gradle/NDK dependencies, native audio/haptics, schemas, service declarations and local/remote data safety must be validated as actual build artifacts, not copied from the sample project tree.",
+      "claimType": "ANDROID_BUILD_AND_NATIVE_RUNTIME",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 5–8 contain version catalogs, Android manifest/configuration, haptic examples and pipeline code fragments.",
+      "blockers": [
+        "Documented dependency versions and native modules are source examples, not current verified dependency locks."
+      ]
+    },
+    {
+      "id": "GBSP2-003",
+      "sourceId": "GBSP2",
+      "pages": [
+        9,
+        10,
+        11
+      ],
+      "mappedStages": [
+        "GF-004",
+        "GF-009",
+        "GF-013",
+        "GF-017",
+        "GF-018",
+        "GF-020",
+        "GF-023"
+      ],
+      "requirement": "Agentic production graph with human approval/budget gates, headless Unreal build, asset/audio pipelines and per-worker capability/error boundaries.",
+      "claimType": "AGENT_AND_BUILD_PIPELINE",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 9–11 describe LangGraph/CrewAI orchestration, production roles, headless UAT and multi-engine asset/audio workflows.",
+      "blockers": [
+        "No executed, resumable, multi-stage engine worker trace is attached to these requirements."
+      ]
+    },
+    {
+      "id": "GBSP2-004",
+      "sourceId": "GBSP2",
+      "pages": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-005",
+        "GF-011",
+        "GF-013",
+        "GF-014",
+        "GF-020",
+        "GF-023"
+      ],
+      "requirement": "3D/voice provider selection, exact asset and model license checks, tiered generation profiles and GPU pricing assumptions must be backed by revision-specific licenses and measured billing/benchmark evidence.",
+      "claimType": "PROVIDER_LICENSE_AND_COST_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 12–16 contain provider/model/voice comparisons, commercial-use caveats, project tiers and compute-cost estimates.",
+      "blockers": [
+        "Provider availability, prices, license scope, and regional restrictions are not independently verified here."
+      ]
+    },
+    {
+      "id": "GBSP2-005",
+      "sourceId": "GBSP2",
+      "pages": [
+        17,
+        18,
+        19
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-020",
+        "GF-021",
+        "GF-022",
+        "GF-024"
+      ],
+      "requirement": "Security, Git/LFS/Perforce workflow, thermal/memory/performance acceptance and source bibliography need repository-level implementation evidence and current platform-policy verification.",
+      "claimType": "SECURITY_PERFORMANCE_AND_SOURCE_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "PDF pages 17–19 summarize security, source references and performance requirements.",
+      "blockers": [
+        "No complete security regression evidence or target-device performance report is linked to this source row."
       ]
     }
   ],
