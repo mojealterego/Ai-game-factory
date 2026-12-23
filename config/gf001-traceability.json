@@ -2410,7 +2410,7 @@
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "SOURCE_CLAIM_ONLY",
-        "mappingEvidence": "Mapped to claim-verification groups only; market statements, provider comparisons and KPI figures are not product implementation or independently verified benchmarks."
+        "mappingEvidence": "Mapped only to source-claim verification groups; the four original market comparison reports were not accessible for fresh reading in this session. Market, provider and KPI statements are not product implementation or independently verified benchmarks."
       },
       {
         "id": "QD-MCP-001",
