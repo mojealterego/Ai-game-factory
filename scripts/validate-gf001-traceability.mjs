@@ -143,6 +143,7 @@ function validateLegacyRegister(manifest, requirementIds, options, errors) {
       if (entry.sourceStatus !== sourceRow.sourceStatus) addError(errors, id + ": sourceStatus differs from source register.");
     }
 
+    if (entry.registerPath !== section.path) addError(errors, id + ": registerPath must match legacySourceRegister.path.");
     if (!Array.isArray(entry.sourceBundle) || entry.sourceBundle.length === 0 ||
         entry.sourceBundle.some(item => typeof item !== "string" || !item.trim())) {
       addError(errors, id + ": sourceBundle must contain at least one source name.");
@@ -167,6 +168,9 @@ function validateLegacyRegister(manifest, requirementIds, options, errors) {
     if (typeof entry.evidence !== "string" || !entry.evidence.trim()) addError(errors, id + ": evidence note is required.");
     if (entry.sourceLocator === null) sourceLocatorMissing += 1;
     else sourceLocatorCount += 1;
+    if (!["PRESERVED_IN_REGISTER", "NOT_PRESERVED_IN_REGISTER"].includes(entry.sourcePageLocatorStatus)) {
+      addError(errors, id + ": invalid sourcePageLocatorStatus.");
+    }
     if (entry.sourcePageLocatorStatus === "PRESERVED_IN_REGISTER" && entry.sourceLocator === null) {
       addError(errors, id + ": claims preserved source locator but locator is null.");
     }
