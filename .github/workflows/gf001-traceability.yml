@@ -43,5 +43,5 @@ jobs:
           node-version: "22"
       - name: Validate source matrix and repository references
         run: npm run validate:gf001
-      - name: Test traceability validator
+      - name: Test traceability validator and TypeScript loader
         run: npm run test:gf001
