@@ -76,12 +76,14 @@ Macierz zawiera **174 odwołania do plików i testów** (137 plików implementac
 
 Dodano:
 - `npm run validate:gf001` — walidację zakresów stron, duplikatów, referencji plików/testów, bezpieczeństwa ścieżek, dozwolonych etapów GF oraz zgodności 126 historycznych wpisów z konkretnymi liniami rejestru;
-- `npm run test:gf001` — 11 testów Node.js `node:test` sprawdzających walidator, w tym testy historycznych ID, linii źródłowych i mapowania etapów;
+- `npm run test:gf001` — 14 testów Node.js `node:test` sprawdzających walidator, w tym testy historycznych ID, linii źródłowych, mapowania etapów i bezpiecznych ścieżek;
 - `.github/workflows/gf001-traceability.yml` — workflow uruchamiający powyższe komendy na zmianach GF-001.
 
 **Wynik weryfikacji danych w tej sesji:** wykonano niezależną kontrolę w pamięci na podstawie bieżącego drzewa GitHub i treści rejestru: 144/144 stron, 126/126 ID historycznych, zero rozbieżności tekstu/linii/etapów, 174/174 ścieżki plików/testów istnieją, zero nieprawidłowych powiązań. Jest to kontrola danych, nie wykonanie plików `.mjs`.
 
-**Testy Node nie są jeszcze zaliczone.** GitHub Actions nie przydzielił runnera (`runner_id=0`), job zakończył się bez kroków i bez logów. Nie jest to dowód błędu testów ani dowód ich sukcesu. Trzeba uzyskać rzeczywiste uruchomienie `npm run validate:gf001` i `npm run test:gf001` na runnerze.
+**Wykonanie testów jednostkowych walidatora:** `npm run test:gf001` zakończyło się lokalnie wynikiem **14/14 PASS** na Node 22.16.0. Pliki `scripts/validate-gf001-traceability.mjs` i `scripts/validate-gf001-traceability.test.mjs` uruchomione lokalnie były kopiami bajt-w-bajt aktualnych plików z `main`; ich wyliczone Git blob SHA zgadzają się z SHA zwróconymi przez GitHub. Testy obejmują fixtures i kontrakty walidatora, nie pełny produkt Factory Core.
+
+`npm run validate:gf001` przeszło na lokalnym zestawie fixture. Pełny manifest repozytorium przeszedł odrębną kontrolę danych in-memory: strony, legacy rows, etapy i pliki wskazane w macierzy bez rozbieżności. Nie uruchomiono jednak CLI walidatora na pełnym produkcyjnym JSON w lokalnym checkout, ponieważ DNS uniemożliwił klon repozytorium. GitHub Actions dla najnowszych pushy kończył job bez kroków (`steps=[]`), a logi joba nie są dostępne (404); nie jest to wynik testów kodu.
 
 11 plików testowych walidatora same nie pokrywają 100% logiki krytycznej Factory Core. W GF-001 wymagane jest udokumentowanie obecnego zasięgu testów krytycznych i braków; właściwe rozszerzanie testów produktu ma pozostać przypisane do właściwych etapów GF, bez rozpoczynania przyszłych etapów.
 
