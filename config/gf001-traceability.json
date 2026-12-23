@@ -2029,8 +2029,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 133,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "MOBNOCODE-001",
+          "MOBOMEGA-001",
+          "GBSP3-001"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OGB-002",
@@ -2049,8 +2055,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 134,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "MOBNOCODE-002",
+          "MOBOMEGA-003",
+          "GBSP3-004"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OGB-003",
@@ -2070,8 +2082,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 135,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "MOBNOCODE-002",
+          "GBSP3-006"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OGB-004",
@@ -2089,8 +2106,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 136,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "OMNI-007"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OGB-005",
@@ -2109,8 +2131,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 137,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "MOBNOCODE-005",
+          "OGEN-008"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OCG-001",
@@ -2129,8 +2156,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 138,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-004",
+          "OGEN-001"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OCG-002",
@@ -2150,8 +2182,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 139,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-008",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OCG-003",
@@ -2171,8 +2208,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 140,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-007",
+          "OGEN-006"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OCG-004",
@@ -2198,8 +2240,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 141,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-008",
+          "GBSP3-010",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OCG-005",
@@ -2219,8 +2267,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 142,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-004",
+          "OGEN-001"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "GLS-001",
@@ -2239,7 +2292,9 @@
         "registerLine": 143,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "DISTINCT_REQUIREMENT",
+        "mappingEvidence": "Specjalistyczny adapter geospatial/terrain; obecne źródła pokrywają ogólną geometrię świata, nie geodezyjną semantykę GLS."
       },
       {
         "id": "GLS-002",
@@ -2259,7 +2314,9 @@
         "registerLine": 144,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "DISTINCT_REQUIREMENT",
+        "mappingEvidence": "Twierdzenia GQP/topology/geodesic wymagają własnego formalnego źródła i dowodu matematycznego; nie są równoważne ogólnemu world-model pipeline."
       },
       {
         "id": "GAME-TH-001",
@@ -2278,7 +2335,9 @@
         "registerLine": 145,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "DISTINCT_REQUIREMENT",
+        "mappingEvidence": "Adapter MONSTRUM dla skończonych gier jest domenową integracją źródłową GF-019, a nie wymaganiem ogólnego Game Builder runtime."
       },
       {
         "id": "GAME-TH-002",
@@ -2297,7 +2356,9 @@
         "registerLine": 146,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "DISTINCT_REQUIREMENT",
+        "mappingEvidence": "Adapter ImandraX i zakres exact-computation/proof status pozostają specjalistycznym wymaganiem GF-019."
       },
       {
         "id": "EDU-001",
@@ -2316,7 +2377,9 @@
         "registerLine": 147,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "DISTINCT_REQUIREMENT",
+        "mappingEvidence": "Przykłady edukacyjne Pygame/licencja książki są osobnym materiałem Knowledge Hub; nie są funkcją runtime Game Factory."
       },
       {
         "id": "MARKET-001",
@@ -2339,8 +2402,15 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 148,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-015",
+          "OGEN-012",
+          "OGEN-013",
+          "OMNI-019"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "SOURCE_CLAIM_ONLY",
+        "mappingEvidence": "Mapped to claim-verification groups only; market statements, provider comparisons and KPI figures are not product implementation or independently verified benchmarks."
       },
       {
         "id": "QD-MCP-001",
@@ -2359,8 +2429,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 216,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-006",
+          "OMNI-006",
+          "OMNI-018"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "QD-CI-002",
@@ -2379,8 +2455,15 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 217,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-007",
+          "GBSP3-013",
+          "OMNI-006",
+          "OMNI-015"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "QD-CI-003",
@@ -2399,8 +2482,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 218,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-007",
+          "GBSP3-013",
+          "OMNI-015"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "QD-SEC-004",
@@ -2418,8 +2507,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 219,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-006",
+          "OMNI-018"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "QD-UE-005",
@@ -2437,8 +2531,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 220,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "OMNI-008",
+          "OMNI-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "QD-ANIM-006",
@@ -2456,8 +2556,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 221,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-008",
+          "GBSP3-007",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "QD-ANIM-007",
@@ -2475,8 +2581,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 222,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-008",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "QD-RENDER-008",
@@ -2495,8 +2606,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 223,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-010",
+          "OMNI-016",
+          "OMNI-017"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "QD-ORG-009",
@@ -2515,8 +2632,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 224,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-005",
+          "OMNI-005"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "FILM-001",
@@ -2534,8 +2656,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 225,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-010",
+          "GBSP3-006"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "FILM-002",
@@ -2553,8 +2680,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 226,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-005",
+          "OGEN-006",
+          "OMNI-005"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "FILM-003",
@@ -2574,8 +2707,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 227,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-008",
+          "GBSP3-010",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "FILM-004",
@@ -2595,8 +2734,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 228,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-010",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "FILM-005",
@@ -2616,8 +2760,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 229,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-008",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "FILM-006",
@@ -2636,8 +2785,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 230,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-007",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "FILM-007",
@@ -2656,8 +2810,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 231,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-010",
+          "OMNI-016",
+          "OMNI-015"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "FILM-008",
@@ -2676,8 +2836,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 232,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-010",
+          "GBSP3-006"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "OGX-001",
@@ -2695,8 +2860,12 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 400,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-001"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-002",
@@ -2716,8 +2885,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 401,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-001",
+          "OMNI-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-003",
@@ -2737,8 +2911,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 402,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-014",
+          "OGEN-011"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-004",
@@ -2757,8 +2936,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 403,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-014",
+          "OGEN-011"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-005",
@@ -2777,8 +2961,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 404,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-004",
+          "GBSP3-010"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-006",
@@ -2797,8 +2986,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 405,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-010",
+          "OMNI-013"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-007",
@@ -2817,8 +3011,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 406,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-003",
+          "OMNI-013"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-008",
@@ -2838,8 +3037,12 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 407,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-008"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-009",
@@ -2857,8 +3060,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 408,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-008",
+          "OMNI-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-010",
@@ -2877,8 +3085,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 409,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "MOBOMEGA-002",
+          "GBSP3-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-011",
@@ -2897,8 +3110,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 410,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-017",
+          "GBSP3-014"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-012",
@@ -2918,8 +3136,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 411,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-001",
+          "MOBOMEGA-002"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-013",
@@ -2938,8 +3161,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 412,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-003",
+          "GBSP3-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-014",
@@ -2958,8 +3186,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 413,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-006",
+          "GBSP3-005"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-015",
@@ -2978,8 +3211,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 414,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-010",
+          "GBSP3-006"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-016",
@@ -2999,8 +3237,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 415,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-007",
+          "OGEN-006"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-017",
@@ -3019,8 +3262,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 416,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-007",
+          "GBSP3-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-018",
@@ -3038,8 +3286,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 417,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-005",
+          "GBSP3-002"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-019",
@@ -3058,8 +3311,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 418,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-007",
+          "GBSP3-014",
+          "OMNI-015"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-020",
@@ -3079,8 +3338,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 419,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-012",
+          "OMNI-018"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-021",
@@ -3098,8 +3362,12 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 420,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-022",
@@ -3118,8 +3386,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 421,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-009",
+          "OMNI-003"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-023",
@@ -3138,8 +3411,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 422,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-010",
+          "GBSP3-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-024",
@@ -3158,8 +3436,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 423,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-017",
+          "OGEN-007"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-025",
@@ -3179,8 +3462,12 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 424,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-017"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-026",
@@ -3199,8 +3486,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 425,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-013",
+          "OMNI-015"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-027",
@@ -3220,8 +3512,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 426,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-008",
+          "OMNI-003"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "OGX-028",
@@ -3241,8 +3538,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 427,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-009",
+          "OGEN-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-001",
@@ -3261,8 +3563,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 462,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-002",
+          "OGEN-005",
+          "GBSP1-001"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-002",
@@ -3282,8 +3590,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 463,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-005",
+          "GBSP1-001"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-003",
@@ -3303,8 +3616,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 464,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-005",
+          "OGEN-006",
+          "OMNI-005"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-004",
@@ -3325,8 +3644,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 465,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-010",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-005",
@@ -3346,8 +3670,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 466,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-009",
+          "GBSP3-004"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-006",
@@ -3367,8 +3696,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 467,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-006",
+          "OGEN-010"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-007",
@@ -3389,8 +3723,12 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 468,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-003"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-008",
@@ -3410,8 +3748,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 469,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "OMNI-007"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-009",
@@ -3431,8 +3774,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 470,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "OMNI-007"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-010",
@@ -3452,8 +3800,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 471,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "OMNI-007"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-011",
@@ -3473,8 +3826,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 472,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-006",
+          "OGEN-010"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-012",
@@ -3494,8 +3852,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 473,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-004",
+          "GBSP3-001"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-013",
@@ -3516,8 +3879,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 474,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-007",
+          "GBSP3-010",
+          "GBSP3-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-014",
@@ -3537,8 +3906,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 475,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-003",
+          "GBSP3-014"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-015",
@@ -3558,8 +3932,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 476,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "MOBOMEGA-002",
+          "GBSP3-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-016",
@@ -3579,8 +3958,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 477,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-010",
+          "GBSP3-011"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-017",
@@ -3599,8 +3983,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 478,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-002",
+          "MOBOMEGA-003"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-018",
@@ -3621,8 +4010,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 479,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-014",
+          "MOBOMEGA-004"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-019",
@@ -3642,8 +4036,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 480,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-013",
+          "OMNI-015"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-020",
@@ -3663,8 +4062,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 481,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-015",
+          "GBSP3-013"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-021",
@@ -3684,8 +4088,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 482,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-003",
+          "OGEN-004"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-022",
@@ -3704,8 +4113,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 483,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-001",
+          "GBSP3-013"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-023",
@@ -3724,8 +4138,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 484,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-007",
+          "GBSP3-014",
+          "OGEN-008"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-024",
@@ -3745,8 +4165,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 485,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-010",
+          "GBSP3-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-025",
@@ -3766,8 +4191,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 486,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-010",
+          "GBSP3-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-026",
@@ -3787,8 +4217,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 487,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-005",
+          "OGEN-006",
+          "OMNI-005"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-027",
@@ -3808,8 +4244,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 488,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-005",
+          "OGEN-008"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-028",
@@ -3829,8 +4270,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 489,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-013",
+          "OGEN-007"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-029",
@@ -3851,8 +4297,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 490,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-010",
+          "GBSP3-012",
+          "OMNI-018"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "MOB-030",
@@ -3872,8 +4324,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 491,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-014",
+          "OGEN-011"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "AET-001",
@@ -3892,8 +4349,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 514,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "GBSP3-002"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-002",
@@ -3912,8 +4374,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 515,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-001",
+          "OMNI-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-003",
@@ -3932,8 +4399,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 516,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-012",
+          "OMNI-018"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-004",
@@ -3952,8 +4424,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 517,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-003",
+          "GBSP3-005"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-005",
@@ -3972,8 +4449,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 518,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "OMNI-008",
+          "OMNI-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-006",
@@ -3992,8 +4475,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 519,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-017",
+          "GBSP3-013"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-007",
@@ -4012,8 +4500,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 520,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-013",
+          "GBSP3-010"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-008",
@@ -4031,8 +4524,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 521,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-006",
+          "GBSP3-005",
+          "OMNI-005"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-009",
@@ -4051,8 +4550,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 522,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-006",
+          "OMNI-018"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-010",
@@ -4070,8 +4574,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 523,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "GBSP3-005"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-011",
@@ -4090,8 +4599,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 524,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "OMNI-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-012",
@@ -4109,8 +4623,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 525,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-014",
+          "OMNI-015",
+          "OGEN-011"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-013",
@@ -4129,8 +4649,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 526,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-010",
+          "OMNI-015"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-014",
@@ -4149,8 +4674,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 527,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-014",
+          "OGEN-007"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "AET-015",
@@ -4169,8 +4699,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 528,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-009",
+          "OGEN-001"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
       },
       {
         "id": "GBS-001",
@@ -4189,8 +4724,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 534,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-005",
+          "GBSP3-002"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-002",
@@ -4209,8 +4749,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 535,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-005",
+          "OGEN-006"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-003",
@@ -4229,8 +4774,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 536,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-001",
+          "OGEN-011",
+          "OMNI-014"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-004",
@@ -4250,8 +4801,12 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 537,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-008"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-005",
@@ -4271,8 +4826,12 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 538,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-007"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-006",
@@ -4291,8 +4850,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 539,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-007",
+          "GBSP3-009"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-007",
@@ -4311,8 +4875,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 540,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-010",
+          "GBSP3-011"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-008",
@@ -4332,8 +4901,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 541,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OMNI-006",
+          "OMNI-007",
+          "OMNI-008"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-009",
@@ -4351,8 +4926,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 542,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-010",
+          "GBSP3-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-010",
@@ -4370,8 +4950,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 543,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-012",
+          "OMNI-018"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-011",
@@ -4391,8 +4976,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 544,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-013",
+          "OGEN-006"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-012",
@@ -4412,8 +5002,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 545,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-014",
+          "MOBOMEGA-004"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-013",
@@ -4432,8 +5027,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 546,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-011",
+          "OMNI-003"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-014",
@@ -4452,8 +5052,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 547,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-003",
+          "GBSP3-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-015",
@@ -4472,8 +5077,12 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 548,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-003"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-016",
@@ -4493,8 +5102,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 549,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-003",
+          "GBSP3-012"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-017",
@@ -4513,8 +5127,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 550,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "OGEN-010",
+          "GBSP3-006"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-018",
@@ -4534,8 +5153,13 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 551,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-008",
+          "OMNI-016"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-019",
@@ -4554,8 +5178,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 552,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-008",
+          "GBSP3-007",
+          "OGEN-010"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       },
       {
         "id": "GBS-020",
@@ -4576,8 +5206,14 @@
         "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
         "registerLine": 553,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
-        "relatedRequirementIds": [],
-        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+        "relatedRequirementIds": [
+          "GBSP3-014",
+          "OGEN-007",
+          "OGEN-011"
+        ],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
+        "mappingDisposition": "CROSS_CUTTING_RELATED",
+        "mappingEvidence": "Relation based on the reread source's feature description and the target requirement text. This is semantic consolidation/overlap, not evidence that the feature is implemented."
       }
     ]
   }
