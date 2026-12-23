@@ -28,3 +28,4 @@ jobs:
           cache: npm
       - run: npm install --ignore-scripts
       - run: npm run typecheck:factory-core
+      - run: npm run test:factory-core
