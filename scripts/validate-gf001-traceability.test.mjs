@@ -73,7 +73,7 @@ test("rejects duplicate primary requirement identifiers", () => {
   const manifest = validManifest();
   manifest.requirements.push({ ...manifest.requirements[0] });
   const result = validateTraceability(manifest, validationOptions);
-  assert.ok(result.errors.some(error => error.includes("Duplicate requirement ID")));
+  assert.ok(result.errors.some(error => error.includes("Duplicate requirement id")));
 });
 
 test("rejects missing repository files", () => {
