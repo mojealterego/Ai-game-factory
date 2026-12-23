@@ -5,6 +5,12 @@ on:
     branches: [main]
     paths:
       - "config/gf001-traceability.json"
+      - "config/gf001-agent-skills-inventory.json"
+      - "scripts/validate-gf001-agent-skills.mjs"
+      - "scripts/validate-gf001-agent-skills.test.mjs"
+      - "docs/GF-001-AGENT-SKILLS-ASSESSMENT.md"
+      - "docs/AI-GAME-FACTORY-ARCHITECTURE.md"
+      - "package.json"
       - "scripts/validate-gf001-traceability.mjs"
       - "scripts/validate-gf001-traceability.test.mjs"
       - "scripts/typescript-test-loader.mjs"
@@ -17,6 +23,12 @@ on:
   pull_request:
     paths:
       - "config/gf001-traceability.json"
+      - "config/gf001-agent-skills-inventory.json"
+      - "scripts/validate-gf001-agent-skills.mjs"
+      - "scripts/validate-gf001-agent-skills.test.mjs"
+      - "docs/GF-001-AGENT-SKILLS-ASSESSMENT.md"
+      - "docs/AI-GAME-FACTORY-ARCHITECTURE.md"
+      - "package.json"
       - "scripts/validate-gf001-traceability.mjs"
       - "scripts/validate-gf001-traceability.test.mjs"
       - "scripts/typescript-test-loader.mjs"
