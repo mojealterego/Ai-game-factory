@@ -1,6 +1,9 @@
 import { readdir } from "node:fs/promises";
+import { register } from "node:module";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+
+register("./typescript-test-loader.mjs", import.meta.url);
 
 const repositoryRoot = path.resolve(import.meta.dirname, "..");
 const sourceRoot = path.join(repositoryRoot, "packages", "factory-core", "src");
