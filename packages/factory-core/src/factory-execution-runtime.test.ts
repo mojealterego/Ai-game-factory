@@ -23,4 +23,4 @@ export async function runFactoryExecutionRuntimeTests(): Promise<void> {
   assert(result.engineResults.length === 1, "runtime must bootstrap the selected engine");
   assert(result.project.stages.find(s => s.stage === "code")?.status === "succeeded", "code stage must be advanced");
 }
-runFactoryExecutionRuntimeTests();
+await runFactoryExecutionRuntimeTests();
