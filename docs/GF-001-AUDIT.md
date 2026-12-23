@@ -3,7 +3,7 @@
 **Stan:** AUDYT W TOKU — GF-001 pozostaje aktywny  
 **Repozytorium:** `mojealterego/Ai-game-factory`  
 **Gałąź:** `main`  
-**Snapshot kodu objęty audytem:** `d61543eee330608d2355ab729a64dcb4233db900`  
+**Snapshot kodu objęty audytem:** `c75a9acd5945b6c16ae62b3ee73806729fa1fa65`  
 **Data audytu:** 2026-12-23
 
 ## 1. Źródła i pokrycie stron
@@ -51,13 +51,33 @@ Macierz maszynowa: `config/gf001-traceability.json`. Walidator: `scripts/validat
 | Status | Liczba | Interpretacja |
 |---|---:|---|
 | BLOCKED | 15 | Brak implementacji lub brak zależności/artefaktu koniecznego do potwierdzenia |
-| IMPLEMENTED | 27 | Istnieją powiązane elementy kodu; zakres wszystkich tych rekordów pozostaje PARTIAL |
-| SPECIFIED | 24 | Wymaganie/hipoteza jest zapisane, bez potwierdzonej implementacji |
+| IMPLEMENTED | 43 | Istnieją powiązane elementy kodu; zakres wszystkich tych rekordów pozostaje PARTIAL |
+| SPECIFIED | 8 | Wymaganie/hipoteza jest zapisane, bez potwierdzonej implementacji |
 
 Nie nadano statusu TESTED ani INTEGRATED. Kod kontraktu, plan, makieta UI, starter projektu lub adapter delegujący zadanie nie stanowią dowodu wykonania funkcji w działającym edytorze/runtime.
 
-Macierz zawiera **174 odwołania do plików i testów** (137 plików implementacyjnych + 37 testowych w rekordach z dotychczasowym audytem kodu); wszystkie te ścieżki istnieją w aktualnym drzewie repozytorium. Dodatkowe 18 rekordów z czterech ponownie odczytanych PDF-ów jest jawnie SPECIFIED i nie przypisuje sobie implementacji.
+Macierz zawiera **294 odwołania**: 225 do plików implementacyjnych i 69 do testów; wszystkie ścieżki istnieją w aktualnym drzewie repozytorium. Wszystkie 66 grup zostały sprawdzone pod kątem przypisanych kodu/testów lub jawnego braku. 43 grupy mają jedynie częściowe pokrycie kodowe; 23 nie mają implementacji (`BLOCKED` albo `SPECIFIED`).
 
+## 4. Inwentaryzacja repozytorium i checklista AGENTS.md
+
+Snapshot drzewa `main` objęty kontrolą: 171 plików, 72 pliki w `packages/factory-core/src`, 8 plików `packages/adapters`, 17 modułów testowych TypeScript Factory Core, 6 workflowów Actions i 39 plików `docs/`. Repo zawiera dwa oddzielne projekty Android Gradle.
+
+| Kryterium audytu GF-001 | Wynik |
+|---|---|
+| Praca na `main` | PASS — repozytorium i snapshot potwierdzone |
+| Pierwsza nieukończona pozycja jako jedyna aktywna | PASS — GF-001 |
+| Brak rozpoczęcia GF-002 | PASS — status nadal W TOKU |
+| Dostępne źródła PDF z page-level mapping | PASS — 7/7 dostępnych, 144/144 stron |
+| Historyczne ID zachowane i porównane z rejestrem | PASS — 126/126 |
+| Wszystkie wymagania mają klasyfikację implementacji, dowód i blokery | PASS dla 66 grup nowej macierzy |
+| Wszystkie referencje plików/testów istnieją | PASS — 294/294 |
+| Walidator/testy macierzy | PASS — 22/22 testy lokalne |
+| CLI na pełnym produkcyjnym manifeście | OPEN — brak lokalnego checkout; walidacja in-memory bez rozbieżności |
+| Wszystkie 17 testów Factory Core | OPEN — runner i CI dodane, pełny run nie wykonany |
+| CI z rzeczywistymi krokami i logami | OPEN — Actions zakończyło joby bez kroków |
+| Odzyskanie historycznych PDF-ów i brakujących locatorów | OPEN — 81 wpisów bez locatorów, źródła części PDF-ów niedostępne |
+| Potwierdzenie 42 wstępnych relacji semantycznych | OPEN — wymaga oryginalnych PDF-ów |
+| Końcowe kryteria GF-001 | OPEN — etap nie jest ukończony |
 ## 4. Najważniejsze ustalenia w kodzie
 
 ### Istniejące częściowe podstawy
@@ -81,16 +101,16 @@ Macierz zawiera **174 odwołania do plików i testów** (137 plików implementac
 
 Dodano:
 - `npm run validate:gf001` — walidację zakresów stron, duplikatów, referencji plików/testów, bezpieczeństwa ścieżek, dozwolonych etapów GF oraz zgodności 126 historycznych wpisów z konkretnymi liniami rejestru;
-- `npm run test:gf001` — 17 testów Node.js `node:test` sprawdzających walidator, w tym testy historycznych ID, linii źródłowych, mapowania semantycznego, mapowania etapów i bezpiecznych ścieżek;
+- `npm run test:gf001` — 22 testy Node.js `node:test` sprawdzające walidator i loader TypeScript, w tym testy historycznych ID, linii źródłowych, mapowania semantycznego, mapowania etapów i bezpiecznych ścieżek;
 - `.github/workflows/gf001-traceability.yml` — workflow uruchamiający powyższe komendy na zmianach GF-001.
 
-**Wynik weryfikacji danych w tej sesji:** wykonano niezależną kontrolę w pamięci na podstawie bieżącego drzewa GitHub i treści rejestru: 144/144 stron, 126/126 ID historycznych, zero rozbieżności tekstu/linii/etapów, 174/174 ścieżki plików/testów istnieją, zero nieprawidłowych powiązań. Jest to kontrola danych, nie wykonanie plików `.mjs`.
+**Wynik weryfikacji danych w tej sesji:** niezależna kontrola drzewa i rejestru: 144/144 stron, 126/126 ID historycznych, zero rozbieżności tekstu/linii/etapów, 294/294 ścieżki kodu/testów istnieją, zero nieprawidłowych powiązań. Jest to walidacja danych oparta na pobranych treściach, niezależna od uruchomienia skryptu na pełnym repo.
 
-**Wykonanie testów jednostkowych walidatora:** `npm run test:gf001` zakończyło się lokalnie wynikiem **17/17 PASS** na Node 22.16.0. Pliki `scripts/validate-gf001-traceability.mjs` i `scripts/validate-gf001-traceability.test.mjs` uruchomione lokalnie były kopiami bajt-w-bajt aktualnych plików z `main`; ich wyliczone Git blob SHA zgadzają się z SHA zwróconymi przez GitHub. Testy obejmują fixtures i kontrakty walidatora, nie pełny produkt Factory Core.
+**Wykonanie testów walidatora i loadera:** uruchomiono wspólnie **22/22 PASS** na Node 22.16.0 (`node --test scripts/validate-gf001-traceability.test.mjs scripts/typescript-test-loader.test.mjs`). Wszystkie cztery użyte pliki lokalne były identyczne z wersjami na `main`, potwierdzone Git blob SHA: validator `214d6d959eeb4c2c32fb6af3cb366fc9b56bc52c`, validator tests `9ac1a56f22780cde1c1d0cbc87d5625a8933167e`, loader `3f8cbebda37e1a57da95bbb8657d6d35626b13a0`, loader tests `b48fba67de7fdfac248ef617b8d294ea75311b70`. Testy obejmują fixture i kontrakty walidatora, nie pełny produkt Factory Core.
 
-`npm run validate:gf001` przeszło na lokalnym zestawie fixture. Pełny manifest repozytorium przeszedł odrębną kontrolę danych in-memory: strony, legacy rows, etapy i pliki wskazane w macierzy bez rozbieżności. Nie uruchomiono jednak CLI walidatora na pełnym produkcyjnym JSON w lokalnym checkout, ponieważ DNS uniemożliwił klon repozytorium. GitHub Actions dla ostatnich pushy kończył job bez kroków (`steps=[]`), a logi joba nie są dostępne (404); nie jest to wynik testów kodu. Pełnego produkcyjnego manifestu nie uruchomiono lokalnie przez CLI z powodu braku DNS do GitHub.
+`npm run validate:gf001` przeszło na lokalnym zestawie fixture. Produkcyjny manifest został niezależnie przeanalizowany in-memory względem drzewa i rejestru, ale CLI walidatora nie uruchomiono na tym pełnym JSON, ponieważ lokalny checkout repo blokował DNS. GitHub Actions dla ostatnich pushy zwracał joby zakończone bez kroków (`steps=[]`/`steps=null`) i bez logów; nie jest to wynik testów kodu.
 
-11 plików testowych walidatora same nie pokrywają 100% logiki krytycznej Factory Core. W GF-001 wymagane jest udokumentowanie obecnego zasięgu testów krytycznych i braków; właściwe rozszerzanie testów produktu ma pozostać przypisane do właściwych etapów GF, bez rozpoczynania przyszłych etapów.
+W repo jest 17 modułów `*.test.ts` Factory Core. Dodano `scripts/run-factory-core-tests.mjs` oraz `npm run test:factory-core`, a workflow `.github/workflows/factory-core-ci.yml` wykonuje teraz typecheck i ten runner. Sam runner uruchomiono na deterministycznym fixture czterech modułów (4/4), lecz **nie uruchomiono jeszcze 17 rzeczywistych modułów Factory Core**: GitHub Actions nie wykonał żadnego kroku, a lokalny checkout repo jest niedostępny z powodu DNS. Nie wolno więc ogłaszać pełnego pokrycia testami produktu.
 
 ## 6. Zasady statusów
 
@@ -103,7 +123,7 @@ Dodano:
 
 ## 7. Decyzja GF-001
 
-**GF-001 NIE JEST UKOŃCZONY.** Pokrycie stron wynosi 144/144 dla siedmiu obecnie dostępnych PDF-ów, a 126 historycznych ID jest zindeksowanych i porównywanych z rejestrem. Nadal otwarte są: ponowne odczytanie niedostępnych oryginalnych PDF-ów i page-level mapping 81 pozycji bez locator-a, powiązanie/ocena tych wymagań z dowodami implementacji i testów, rzeczywiste wykonanie walidatora/testów na runnerze oraz końcowa weryfikacja wszystkich kryteriów GF-001 z `AGENTS.md`.
+**GF-001 NIE JEST UKOŃCZONY.** 144/144 stron siedmiu dostępnych PDF-ów jest przypisanych do 66 grup. 126/126 historycznych ID jest zindeksowanych; 121 ma relacje do grup, z czego 42 relacje są wstępne, a 81 wpisów nie ma numeru strony w rejestrze. Nadal otwarte są: ponowne pozyskanie i odczyt niedostępnych PDF-ów, potwierdzenie wstępnych relacji, pełny CLI walidatora na produkcyjnym manifeście, wykonanie 17 modułów testowych Factory Core, działający run CI oraz formalna końcowa kontrola wszystkich warunków `AGENTS.md`.
 
 **Nie rozpoczynać GF-002.** Aktywny pozostaje wyłącznie GF-001.
 
