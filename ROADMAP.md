@@ -137,13 +137,16 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 #### GF-001 — wyniki bieżącego audytu i artefakty dowodowe (23.12.2026)
 
 - Dodano raport audytu: `docs/GF-001-AUDIT.md`.
-- Dodano maszynową macierz: `config/gf001-traceability.json` — trzy najnowsze PDF-y, 48 semantycznych grup wymagań, wszystkie strony źródeł pokryte (77/77). To nie jest jeszcze deklaracja pełnej atomizacji wszystkich twierdzeń ani kompletnego audytu wszystkich historycznych źródeł.
-- Dodano walidator `scripts/validate-gf001-traceability.mjs`, siedem testów walidatora `scripts/validate-gf001-traceability.test.mjs`, skrypty npm `validate:gf001` / `test:gf001` oraz workflow `.github/workflows/gf001-traceability.yml`.
-- W macierzy: 15 BLOCKED, 27 IMPLEMENTED z zakresem PARTIAL i 6 SPECIFIED. Żadna z tych pozycji nie otrzymała statusu TESTED lub INTEGRATED bez odpowiedniego dowodu.
-- Zweryfikowano 137 odwołań do plików implementacyjnych i 37 odwołań do testów; wszystkie wskazane ścieżki istniały w drzewie repozytorium podczas audytu.
-- Ustalenia krytyczne: dwa równoległe projekty Android Gradle; ekran Android Control Center nie ma wykazanego przepływu do Factory Core/backendu; CI Factory Core nie uruchamiał istniejących testów TypeScript; checkpointy, kolejka i dziennik są pamięciowe; brak potwierdzenia Temporal/A2A, produkcyjnego MCP Actions Runtime, kanonicznego Game IR, formalnych solverów, adapterów wykonawczych pięciu klas silników oraz runtime'u kartridża .oxg.
-- Wersje SDK/API, daty polityk sklepów, ceny, koszty, licencje i deklaracje benchmarków w PDF-ach pozostają twierdzeniami źródłowymi do osobnej weryfikacji. Nie mogą być traktowane jako zatwierdzone decyzje ani kryteria zaliczone.
-- **Status GF-001: W TOKU.** Pokrycie 77/77 stron dotyczy wyłącznie trzech wskazanych PDF-ów; audyt wcześniejszych źródeł, wykonanie testów w CI i końcowa weryfikacja wszystkich kryteriów GF-001 pozostają otwarte. Nie rozpoczynać GF-002.
+- Jedna macierz `config/gf001-traceability.json` obejmuje **7 ponownie odczytanych PDF-ów i 144/144 stron**: GBSP3 (28), OGEN2027 (21), OMNIFORGE (28), MOBNOCODE (16), MOBOMEGA (19), GBSP1 (13), GBSP2 (19). Wymagania są pogrupowane w 66 semantycznych rekordów; pokrycie stron nie oznacza atomizacji każdego zdania.
+- W tej samej macierzy zindeksowano wszystkie **126 historycznych ID** z `docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md`; walidacja w pamięci potwierdziła zgodność ID/treści/linii etapów GF 126/126. Stary rejestr zachował locator strony dla 45 pozycji, a 81 nie ma locator-a — tych numerów nie dopowiadamy.
+- Dla 126 historycznych pozycji status audytu implementacji pozostaje `PENDING_IMPLEMENTATION_EVIDENCE`; sam indeks nie oznacza, że kod/test został zaliczony. Część oryginalnych, starszych PDF-ów jest niedostępna w bieżącym wyszukiwaniu i wymaga ponownego pozyskania do page-level mapping.
+- Dodano/rozszerzono walidator `scripts/validate-gf001-traceability.mjs`, 11 testów `scripts/validate-gf001-traceability.test.mjs`, skrypty npm `validate:gf001` / `test:gf001` oraz workflow `.github/workflows/gf001-traceability.yml`. Walidator sprawdza zarówno macierz stron, jak i zgodność każdego legacy ID z dokładnym wierszem rejestru.
+- Status 66 grup z 7 PDF-ów: 15 BLOCKED, 27 IMPLEMENTED/PARTIAL, 24 SPECIFIED. Brak statusów TESTED/INTEGRATED bez wykonania testu i dowodu działającej integracji.
+- Kontrola drzewa potwierdziła 174/174 ścieżki plików/testów i zero rozbieżności w macierzy. To sprawdzenie danych, nie uruchomienie testów Node.
+- GitHub Actions nadal nie przydziela runnera (`runner_id=0`), więc testy Node nie są ani zaliczone, ani obalone. Potrzebny jest rzeczywisty wynik obu skryptów.
+- Ustalenia krytyczne pozostają: dwa projekty Android Gradle, brak udowodnionej integracji UI → Factory Core/backend, pamięciowe checkpointy/kolejki/journal, brak potwierdzonego Temporal/A2A, produkcyjnego MCP runtime, kanonicznego Game IR, solverów formalnych, pełnych adapterów silnikowych i runtime'u `.oxg`.
+- Ceny, koszty, SDK/API, daty polityk sklepów, licencje i deklaracje benchmarków w PDF-ach są twierdzeniami źródłowymi do osobnej weryfikacji.
+- **Status GF-001: W TOKU.** Nie rozpoczynać GF-002.
 
 ### GF-002 — Factory Core i kontrakty
 - Typowane modele domenowe, wersjonowanie schematów i migracje.
