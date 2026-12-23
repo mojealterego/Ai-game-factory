@@ -57,4 +57,4 @@ export async function runBuildCenterContractTests(): Promise<void> {
   assert(result.artifact?.sha256.length === 64, "final artifact must contain SHA-256");
 }
 
-runBuildCenterContractTests();
+await runBuildCenterContractTests();
