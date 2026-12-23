@@ -8,6 +8,7 @@ on:
       - "packages/adapters/**"
       - "tsconfig.factory-core.json"
       - "package.json"
+      - "scripts/**/*.mjs"
       - ".github/workflows/factory-core-ci.yml"
   pull_request:
     paths:
