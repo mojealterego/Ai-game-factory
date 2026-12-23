@@ -39,6 +39,7 @@ Nie budujemy kopii Unity, Unreal, Godot, Ludo, Rosebud, Fable, Quantic Dream ani
 - `MakingGames.pdf` — Al Sweigart, Python/Pygame; CC BY-NC-SA 3.0 US, nie używać kodu/przykładów w komercyjnych pochodnych bez odrębnej zgody/licencji.
 - Cztery warianty `Poszukiwanie Najlepszego Game Buildera AI*.pdf` — różne SHA-256 i długości; raporty rynkowe do deduplikacji semantycznej i weryfikacji dostawców, nie jako źródło potwierdzonych API/cen/statystyk.
 - Szczegółowa ekstrakcja wymagań i macierz identyfikatorów tej partii: `docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md`.
+- `Przełomowy Game Builder 2027.pdf` — 21 stron; OMEGA-GENESIS 2027 / NS-WGC, ECS/PCG, formalne QA, model .oxg, Edge-first, modele multimodalne, wieloagentowe studio, mobile IDE, WebGPU/WASI, CI/CD, D2C i compliance; liczby, benchmarki i deklaracje prawne traktować jako twierdzenia źródłowe wymagające osobnej weryfikacji.
 
 ### 2.2 Klasy dowodów
 
@@ -418,3 +419,164 @@ Wymagania są SPECIFIED. Materiały nie dowodzą, że AI GAME FACTORY ma już te
 - Nazwy narzędzi (np. Maya, Blender, MotionBuilder, Faceware, Vicon, FMOD, Wwise, Pro Tools, DaVinci Resolve, TeamCity, Butler, unreal-mcp-cli, unity-mcp i cli-anything) trafiają do katalogu kandydatów Game Mind Server z oddzielną weryfikacją dostępności, licencji, API i testów.
 - PDF nr 1 zawiera uproszczenie dotyczące uruchamiania Godot na S3: S3/object storage nie jest compute runnerem. Build musi odbywać się na workerze; artefakty mogą być następnie wysyłane do object storage.
 - Nie oznaczać żadnego wymagania z tej sekcji jako IMPLEMENTED/TESTED/INTEGRATED bez wskazania konkretnego pliku, testu i dowodu wykonania.
+
+
+## 11. OMEGA-GENESIS 2027 — neuro-symboliczny kompilator światów gier
+
+### 11.1. Status i decyzja architektoniczna
+
+OMEGA-GENESIS 2027 jest nową, nadrzędną specyfikacją docelową dla istniejących etapów GF-002–GF-024, a nie osobnym repozytorium ani dowodem implementacji. Jej zasadnicza idea: modele neuronowe pomagają interpretować wizję, generować warianty i przygotowywać zasoby; deterministyczna warstwa symboliczna, kompilator i runtime pozostają źródłem prawdy o regułach, fizyce, stanie świata, zapisach i konsekwencjach.
+
+Docelowy przepływ NS-WGC:
+1. Wejście: tekst, fotografia, dokument, referencje, graf, audio lub asset.
+2. Interpretacja i mapowanie do typowanego Game IR / Scene Graph / Game DNA.
+3. Walidacja schematów, praw, capability, budżetów zasobów i niezmienników.
+4. Generowanie patchy ECS/PCG, kodu, scen i zasobów przez wyspecjalizowane adaptery.
+5. Formalne sprawdzenie własności modelu świata i grafów narracyjnych.
+6. Kompilacja w odpowiednim backendzie i uruchomienie testów na workerze lub urządzeniu.
+7. Pakowanie artefaktów w wersjonowany kartridż .oxg i osobne paczki platformowe.
+
+AI nie ma generować klatek wideo zamiast rzeczywistej symulacji gry. W runtime stan gry musi być jawny, zapisywalny, odtwarzalny i możliwy do zdebugowania.
+
+### 11.2. Mapowanie do etapów GF
+
+- **GF-002:** wersjonowany Game IR/NS-WGC IR, typowane kontrakty ECS, PCG, komponentów świata, manifestu .oxg, targetów i dowodów formalnych.
+- **GF-003:** deterministyczny journal zdarzeń i delt świata, checkpointy, replay, idempotentne zapisy oraz odzyskiwanie offline.
+- **GF-004:** rejestr ról agentowych, dynamiczne przydzielanie ról do zadań DAG, limity współbieżności, jawne uprawnienia oraz blokady zatwierdzania przez człowieka.
+- **GF-006:** deterministyczny model stanu świata, NPC, relacji, konsekwencji, zapisów i osiągalności zakończeń.
+- **GF-007:** 16-typowa taksonomia cutscenek jako cel źródłowy, obsługa wersjonowanych scen, wyborów, QTE, camera director, dialogów i synchronizacji.
+- **GF-008:** kompilator neuro-symboliczny: tekst/fotografia → Game Spec → Game IR → ECS/PCG/asset requests → projekt gry; generowanie patch-based zamiast bezwarunkowego nadpisywania projektu.
+- **GF-009:** backendy natywne C++20 i Vulkan oraz przenośne WebAssembly/WASI i WebGPU; WebGL 2 jako fallback przeglądarkowy tam, gdzie jest wspierany. Każdy backend deklaruje wersję, platformę, capability i ograniczenia.
+- **GF-010:** spójność stylu 2D, multi-reference LookDev, warianty, tekstury i edycja obrazu; model FLUX.2 Klein 4B jest kandydatem źródłowym do weryfikacji licencji i wymagań sprzętowych.
+- **GF-011:** rekonstrukcja głębi/pozycji kamery z fotografii, rekonstrukcja siatek PBR, retopologia, UV, materiały, kolizje i walidacja importu; DA3 Small/Base oraz TRELLIS.2 są kandydatami do weryfikacji, nie zatwierdzonymi zależnościami.
+- **GF-012:** world genotype, deterministyczne komórki PCG, asynchroniczny streaming, HLOD, NavMesh, proxy colliders, zapis zniszczeń/pogody/frakcji w delcie świata. Gaussian Splats mogą być używane jako preview lub tło, jeśli testy potwierdzą ograniczenia cieni, kolizji i dynamicznego oświetlenia.
+- **GF-013:** phonetic normalizer, wielojęzyczny TTS/dubbing, voice takes, lip-sync, adaptive music stems, spatial audio, HRTF, okluzja, Foley i pomiary loudness.
+- **GF-014:** allowlist modeli i wag, hash każdej wersji, karta licencji, terytorium, komercyjne prawa użycia, zależności, dataset/provenance, RAM/VRAM, runtime i zgodność ABI. Wydawniczy profil komercyjny ma domyślnie dopuszczać tylko wersje, których licencje i ograniczenia zostały jawnie zatwierdzone; wymaganie MIT/Apache z PDF jest profilem polityki projektu, a nie dowodem, że sama licencja modelu rozstrzyga prawa do danych, zależności i wyników.
+- **GF-015:** każdy wygenerowany artefakt łączy się z commitem, źródłem, prompt/revision, modelem, wersją narzędzia, osobą zatwierdzającą, hashem i prawami. Fork World tworzy oddzielną, odtwarzalną rewizję.
+- **GF-016 / GF-017 / GF-018:** rejestr kompetencji produkcyjnych, virtual camera, performance capture, animacja, audio, postprodukcja i workflow cutscenek z osobnymi artefaktami oraz prawami do wizerunku i głosu.
+- **GF-019:** adaptery formalne/solverowe służą do sprawdzania ograniczonych modeli rozgrywki. Wynik heurystyczny MCTS nie jest dowodem formalnym.
+- **GF-020:** formal checks, graph analysis, property-based tests, seeded playtests, crash/soak, A/V sync, NavMesh/collision validation, frame pacing, memory, thermal, performance and reproducibility reports.
+- **GF-021:** Human-in-the-Loop Locks, provenance, licencje, AI disclosure, filtrowanie treści, zgłaszanie treści AI, age rating, child safeguarding, podpisy i prawa do materiałów.
+- **GF-022:** mobilne Studio/IDE w Clean Architecture, Jetpack Compose, izolowany viewport, oddzielony render loop, Android NDK/JNI/Vulkan, zarządzanie pamięcią i optional App Builder jako osobna powierzchnia nad wspólnym Factory Core. Android XR pozostaje profilem opcjonalnym.
+- **GF-023:** build farm dla zadań przekraczających realny budżet RAM/VRAM/termiczny urządzenia; wersjonowane obrazy workerów, lock toolchain, cache, testy headless i signed build provenance.
+- **GF-024:** końcowy release obejmuje podpisane APK/AAB, Web/WASI buildy oraz .oxg; później może obejmować D2C Cartridge Hub. Format .oxg nie zastępuje wymaganego APK/AAB, a jego specyfikacja i testy mogą powstawać wcześniej, lecz produkcyjne wydanie pozostaje na końcu.
+
+### 11.3. Neuro-symboliczny runtime, formalne gwarancje i ograniczenia
+
+- Kanonicznym źródłem prawdy jest typed Game IR, nie swobodny tekst promptu ani stan pamięci LLM.
+- ECS oddziela encje, komponenty i systemy; PCG musi używać jawnych seedów, wersji algorytmu i deterministycznej kolejności operacji.
+- Powtarzalność wymaga uwzględnienia źródeł niedeterminizmu: kolejności wątków, float/FP mode, fizyki, RNG, czasu, sieci, platformowych API i kolejności ładowania assetów. Testy deterministyczne muszą określać platformę i tolerancje.
+- Dla skończonych grafów stanów można sprawdzać osiągalność, stany bez wyjścia, zakończenia i niezmienniki przez BFS/DFS/SMT/model checking. Dla światów nieograniczonych potrzebne są abstrakcje, ograniczenia zakresu lub dowody indukcyjne; nie wolno obiecywać uniwersalnego dowodu braku softlocków dla dowolnej gry.
+- Warunek „każdy osiągalny stan ma ścieżkę do zakończenia” jest słabszy niż gwarancja, że każde zachowanie gracza i systemu zachowuje możliwość ukończenia. Specyfikacja musi rozróżniać wybory opcjonalne, pułapki zamierzone, stany terminalne, pętle i rzeczywiste softlocki; w razie potrzeby wymagać progress/ranking condition lub silniejszego warunku dla wszystkich legalnych przejść.
+- Raport formalny zawiera model wejściowy, granice eksploracji, solver/version, seed, ograniczenia, wynik SAT/UNSAT/UNKNOWN, certyfikat lub ślad, hash IR i reproducer. Timeout/UNKNOWN nie może być raportowany jako PASS.
+- Deklaracje 0 softlocks i 0 unreachable states są warunkami akceptacji dla zadeklarowanego modelu oraz zakresu testu, nie absolutną gwarancją dla każdego możliwego zachowania poza modelem.
+
+### 11.4. Kartridż OXG — Sovereign Open Game Cartridge
+
+Docelowy .oxg jest wersjonowanym, przenośnym kontenerem gry, który nie wymaga połączenia z serwerem producenta do uruchomienia podstawowej rozgrywki. Wymagane sekcje logiczne:
+1. Runtime: WASM/WIT dla przenośnej logiki i modów oraz opcjonalne natywne warianty per ABI/platforma dla obciążeń, których nie obsługuje wspólny runtime.
+2. World package: Game IR snapshot, seed i wersja PCG, manifest poziomów, glTF/GLB, tekstury, materiały, proxy colliders, NavMesh, stany/zdarzenia, grafy narracji/cutscenek, audio stems i dependencies.
+3. Local AI manifest: identyfikator, hash, licencja i wymagania lekkiego modelu runtime. Jeżeli model jest wymagany do krytycznej funkcji offline, jego wagi muszą być zawarte w pakiecie lub w dostarczonym offline dependency pack; jeśli model jest opcjonalny, wymagany jest deterministyczny fallback.
+4. Provenance Ledger: source/commit IDs, hashes, C2PA manifest, narzędzia i wersje, wkład człowieka, użycie modeli AI, decyzje zatwierdzające i relacje do forków.
+5. Capability/security manifest: uprawnienia, zależności, target ABI, wymagania zasobów, wejścia/wyjścia, sandbox policy i lista dozwolonych rozszerzeń.
+
+Wymagania odbioru .oxg:
+- deterministyczne pakowanie i rozpakowanie; round-trip bez utraty assetów/metadanych;
+- integralność kryptograficzna każdej sekcji, podpis wydawcy i weryfikacja łańcucha pochodzenia;
+- bezpieczny parser odporny na path traversal, zip bomb, symlink/TOCTOU i złośliwe moduły;
+- runtime offline po instalacji, bez obowiązkowego konta, DRM check-in ani zewnętrznego API;
+- jawne warianty ARM64, x86-64, WebAssembly i innych deklarowanych targetów; natywny binarny moduł nie jest automatycznie przenośny między ISA/systemami;
+- sandbox i capability allowlist dla natywnych modułów oraz modów; „bez DRM” nie oznacza „bez weryfikacji integralności” ani „bezpieczeństwa bez ograniczeń”;
+- aktualizacja/rollback i kompatybilność wersji, save migration, export/import zapisów oraz możliwość zachowania gry po wyłączeniu usługi hubu;
+- Fork World: nowy manifest dziedziczy lineage źródła, ale każda zmiana ma własny commit/hash/rights status.
+
+SHA3-256 i C2PA wskazane w źródle są kandydatami do profilu integralności/proweniencji. Docelowy algorytm, wersję standardu C2PA, format podpisów, klucze, rotację i interoperacyjność trzeba zatwierdzić w ADR oraz testach zgodności. Provenance pomaga dokumentować autorstwo i proces, ale sam nie rozstrzyga praw autorskich.
+
+### 11.5. Edge-first i budżety zasobów
+
+- Rozdzielić profile: Creator/Editor, Model Router, Preview/Simulation i Player Runtime. Nie zakładać, że modele potrzebne do tworzenia są ładowane podczas gry.
+- Model source budgets z dokumentu dla Galaxy S24 Ultra (12 GB RAM): Tier 0 ok. 2 766 MB; Tier 1 ok. 2 766–4 342 MB; Tier 2 ok. 5 625 MB; Tier 3 Playtime .oxg ok. 4 342 MB; Tier 3 Router/Coding ok. 6 078 MB. Są to założenia projektowe źródła, nie pomiary urządzenia ani gwarantowane limity systemowe.
+- Pomiary muszą obejmować RSS/PSS/VmHWM, native heap, GPU memory, model weights, KV cache, texture residency, shader cache, IO buffers, temperaturę, throttling i procesy systemowe.
+- Próg 6 451 MB RSS, 60 FPS/16,67 ms oraz 1 200 draw calls z PDF jest punktem startowym profilu S24 Ultra; wartości należy konfigurować per urządzenie/renderer/scena i sprawdzać w testach rzeczywistych oraz symulacyjnych.
+- Creator Mode stosuje sekwencyjne ładowanie modeli i memory leases; Playtime Mode utrzymuje minimalny runtime i opcjonalny lekki model NPC. Priorytety, cancellation, checkpoint, cache eviction i reakcja na onTrimMemory są obowiązkowe.
+- Ciężkie modele/operacje 3D i buildy przekraczające budżety urządzenia są delegowane do workerów; nie wolno deklarować, że dowolny 4B model generatywny uruchomi się interaktywnie na każdym smartfonie.
+- Zdjęcie → grywalny poziom w 30 s to stretch KPI źródłowe do zmierzenia w określonym urządzeniu, rozdzielczości, modelu, liczbie assetów i trybie online/offline, a nie obietnica produktu.
+
+### 11.6. Modele, licencje i multimodalny pipeline
+
+PDF wymienia kandydatów do stosu, których nie wolno automatycznie uznać za zatwierdzone zależności:
+
+| Rodzina / narzędzie | Licencja lub ograniczenie podane w źródle | Decyzja dla Factory |
+|---|---|---|
+| Depth Anything 3 Small/Base | Apache 2.0 | Kandydat po weryfikacji wag, kodu, danych i zależności |
+| Depth Anything 3 Giant/Nested | CC BY-NC 4.0 | Blokada w komercyjnej ścieżce wydawniczej |
+| FLUX.2 Klein 4B | Apache 2.0 | Kandydat po weryfikacji konkretnego checkpointu i dependency chain |
+| FLUX.2 9B/Dev | NCL według PDF | Blokada w komercyjnej ścieżce wydawniczej |
+| Hunyuan3D 2.1 | Tencent Community License z wyłączeniami terytorialnymi opisanymi w PDF | Nie włączać do europejskiej ścieżki komercyjnej bez odrębnej, potwierdzonej zgody |
+| Microsoft TRELLIS.2 | MIT według PDF | Kandydat; sprawdzić pełny upstream, wymagania sprzętowe i komponenty pomocnicze |
+| ACE-Step 1.5 | MIT według PDF | Kandydat do generacji muzyki |
+| MusicGen Large | CC BY-NC 4.0 według PDF | Blokada w komercyjnej ścieżce wydawniczej |
+| Kokoro-82M / Qwen3-TTS | Apache 2.0 według PDF | Kandydaci do TTS; weryfikacja konkretnego modelu i głosów |
+| Chatterbox / Audio2Face | MIT według PDF | Kandydaci; weryfikacja kodu, wag, watermarking i praw do głosu/twarzy |
+| Valve Steam Audio | Apache 2.0 według PDF | Kandydat do spatial audio i HRTF |
+
+Model registry ma rozdzielać licencje kodu, wag, datasetów, głosów, pluginów, rendererów, komponentów pomocniczych oraz praw do outputu. Każdy rekord obejmuje upstream URL, commit/model revision, SHA-256, license text, territory, commercial-use flag, redistribution rights, attribution, model card, dependency SBOM, consent i datę weryfikacji. Nieznana/niejednoznaczna licencja oznacza quarantine, a nie domyślną zgodę.
+
+Docelowe profile pipeline:
+- 2D: FLUX.2 Klein lub inny zatwierdzony model → multi-reference LookDev → selekcja/edycja → tekstury/atlasy → import.
+- Foto/video → 3D: depth/camera reconstruction → geometry confidence → mesh/heightfield → PBR/UV/retopo → proxy collider → NavMesh → scene validation.
+- Splatting: tylko jako preview/distant background dopóki testy nie wykażą jakości cieni, kolizji i dynamic lighting.
+- Audio: phonetic normalization → TTS/voice takes → dialogue timing → lip-sync/facial animation → adaptive music stems → spatial audio/HRTF/occlusion → loudness/QC.
+- Docelowy punkt pomiaru -14 LUFS z PDF nie może być jedyną miarą dla wszystkich mediów/dystrybucji; profil loudness, true peak, stems i target platform muszą być jawne.
+
+### 11.7. Agent Studio, 175 ról i ludzka kontrola
+
+- Utworzyć rejestr ról produkcyjnych z kompetencjami, narzędziami, uprawnieniami, wejściami/wyjściami, budżetem i kryteriami akceptacji.
+- Dokument deklaruje docelowy katalog 175+ ról, ale nie dostarcza pełnej, znormalizowanej listy 175 definicji. Nie deklarować kompletności tego katalogu przed opracowaniem wszystkich wpisów.
+- Role aktywować dynamicznie na grafie DAG; źródłowy limit to maksymalnie 6 aktywnych agentów na węzeł zadania, do potwierdzenia pomiarami jakości, pamięci i throughput.
+- Połączyć agentów przez niezależne review, typowane raporty i provenance. BFT/konsensus rozproszony jest opcjonalny dla wielowęzłowych domen awarii i nie powinien być wymagany dla lokalnego, pojedynczego procesu.
+- Człowiek zachowuje veto nad kierunkiem artystycznym, finalną fabułą/kanonem, logo, kluczową postacią, okładką, motywem przewodnim, decyzjami finansowymi, licencjami, publikacją i decyzjami dotyczącymi bezpieczeństwa dzieci.
+- Child Safeguarding Lead / wyznaczony reviewer musi mieć prawo zatrzymania publikacji; aprobata AI nie zastępuje zgody człowieka.
+- Źródło wymienia 16 typów cutscenek, ale podaje z nazwy 12: Pre-rendered, In-engine, Real-time, Interactive, Branching, QTE, Dialogue, Motion/Performance Capture, Procedural, Dynamic Camera, Multi-character, Ending. Brakujących czterech nie dopowiadamy; wymagają definicji i walidacji.
+
+### 11.8. Mobile Studio, platformy i CI/CD
+
+- Android Studio/IDE: modułowa Clean Architecture; Jetpack Compose dla UI, osobny render surface i render loop, Android NDK/C++20, JNI/Vulkan, RAII, memory pressure handling, onTrimMemory, profilowanie frame pacing i termiki.
+- Oddzielić UI, domenę, model-service, render-preview i build-worker przez wersjonowane IPC, backpressure i identyfikatory zasobów.
+- Godziny pracy urządzenia i jego budżet termiczny muszą być uwzględnione; ciężki compile/render nie może blokować UI.
+- Web export: WebGPU jako preferowany renderer, WebGL 2 fallback po capability detection; nie zakładać uniwersalnego pokrycia przeglądarek bez testów wersji/device matrix.
+- WASI/WIT: używać dla przenośnej logiki i bezpiecznych komponentów; natywna fizyka/rendering pozostaje oddzielnym backendem, dopóki toolchain i obsługa wielowątkowości nie zostaną potwierdzone.
+- GitHub Actions/Build Farm: AST/IR validation → formal checks → headless gameplay/collision/economy tests → platform build → package/sign → artifact attestations. Koszty runnerów i limity bezpłatnych minut są dynamiczne i muszą pochodzić z aktualnego cennika, a nie stałych liczb z PDF.
+- Android XR/OpenXR/SceneCore jest opcjonalnym profilem eksportowym po przejściu testów capability; priorytetem pozostają Android phone, PC/handheld i Web.
+
+### 11.9. Compliance, dystrybucja i ekonomika
+
+- Compliance-by-design: rejestr obowiązków per kraj, platforma, typ treści, data wejścia w życie, owner, test i dowód; interpretacje Art. 50/5 AI Act, Steamworks, Google Play i Apple wymagają aktualnego sprawdzenia oficjalnych dokumentów przed publikacją.
+- Informacja o NPC/AI, zgłaszanie treści, filtry wejścia/wyjścia, age rating, moderation, provenance i watermarking muszą być projektowane jako funkcje systemowe; C2PA/watermark nie zastępuje pełnej zgodności prawnej.
+- Steam disclosure ma być generowane z rzeczywistego inventory treści i działania AI; nie zakładać automatycznie, że „AI-generated code / human art” zawsze zwalnia z ujawnienia.
+- iOS: oddzielne ścieżki dla WebGPU/PWA, dystrybucji alternatywnej w UE i natywnych buildów; żadna natywna aplikacja nie może pobierać i uruchamiać dowolnego kodu bez spełnienia polityk platformy.
+- „Stop Killing Games”/zachowanie gier: eksport zapisów, dokumentacja zależności, offline runtime, możliwość uruchomienia bez serwera hubu i procedura end-of-life dla usług.
+- D2C Cartridge Hub: konfigurowalne 5% platform fee i modelowe 3% PSP są założeniami źródła, a nie gwarantowaną stawką operatora. Umowa settlement musi określić podstawę brutto/netto, VAT/podatki, chargebacks, refunds, FX, opłaty PSP, fraud reserves, payout timing i role merchant-of-record. „92% dla twórcy” można raportować tylko z jawnie zdefiniowaną podstawą rozliczenia.
+- Open-core / 0% engine royalty jest celem licencyjnym projektu, który musi być spójny z wybranymi licencjami kodu, modeli, assetów i zależności.
+- Market-size, GDC/Bain/Newzoo, Steam shares, ceny runnerów, H100 cost, 99,62–99,90% savings i przychody per MAU są twierdzeniami/obliczeniami z materiału; nie są acceptance criteria ani zweryfikowanymi faktami repozytorium.
+
+### 11.10. KPI i plan z dokumentu — status celów, nie zobowiązań
+
+| Horyzont źródłowy | Zakres | KPI przytoczone w PDF | Status w Factory |
+|---|---|---|---|
+| Q1 2027 | Audyt Omega-X, Tier 0–1, spec .oxg, WebGPU/WebGL | foto→3D ≤30 s, runtime ≤4,5 GB, 100% testów formalnych w zakresie modelu | PROPOSED TARGET / UNVERIFIED |
+| Q2 2027 | Audio, 16 cutscenek, CI/CD, Fork World beta | 3 game jamy, remiks conversion ≥8%, compliance checks | PROPOSED TARGET / UNVERIFIED |
+| Q3 2027 | Open World Tier 2/3, D2C, App Builder, MCP | 60 FPS na wskazanych urządzeniach, ≤$0,015/MAU/mies., 500 .oxg titles | PROPOSED TARGET / UNVERIFIED |
+| Q4 2027 | Enterprise/Co-Dev, XR optional, flagship .oxg | 250 000 twórców, 2 mln MAU, D30 ≥35% | PROPOSED BUSINESS TARGET / UNVERIFIED |
+
+Terminy Q1–Q4 2027 są harmonogramem zaproponowanym w materiale, a nie potwierdzonym planem wykonawczym. Nie zmieniają aktywnego etapu. Przed przyjęciem KPI należy utworzyć definicję metryki, metodę pomiaru, sample size, urządzenie/profil, koszt, źródło telemetrii i warunek zaliczenia.
+
+### 11.11. Macierz identyfikatorów i bramki
+
+Pełna macierz OGX-001–OGX-028, źródła stron i statusy znajduje się w SOURCE_REGISTER_OMEGA_GAME_STUDIO.md w sekcji 13. Wszystkie wymagania z tej specyfikacji otrzymują status SPECIFIED lub PROPOSED TARGET. Nie oznaczają IMPLEMENTED, TESTED, INTEGRATED ani PRODUCTION_READY.
+
+Bramki:
+- Nie rozpoczynać implementacji NS-WGC/.oxg jako osobnego etapu przed zakończeniem aktywnego GF-001.
+- GF-001 musi zmapować każde OGX ID do istniejącego kodu/testu lub jawnej luki.
+- GF-002–GF-024 realizują wymagania w przypisanych etapach; nie tworzyć równoległego, konkurencyjnego Factory Core.
+- GF-024 pozostaje ostatnim etapem dostawy APK/AAB i produkcyjnego .oxg.
