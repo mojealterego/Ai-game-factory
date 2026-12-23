@@ -351,3 +351,70 @@ Wnioski produktowe:
 - MCP jest jednym z adapterów obok API, SDK, CLI, IPC, pluginów, formatów plików i automatyzacji GUI.
 - Zakres, katalog domen, seed list, ChatGPT plugin snapshot, schemat GTR, architektura i testy opisano w `docs/GAME_MIND_SERVER_GLOBAL_UNIVERSE.md`.
 - GF-001 musi objąć audytem cały powyższy zakres. Nie przechodzić do GF-002 przed zmapowaniem wymagań i istniejącego stanu repozytorium.
+
+
+## 10. Wymagania z nowych materiałów: Quantic Dream, MCP/CI-CD, film i animacja
+
+### 10.1 Źródła dodane do GF-001
+
+- `Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf` — 11 stron; SHA-256 `ffaf8ad223cbc0fe458e07a46ca8c18ea032a7abab6b0479835c17ca09f5db9e`.
+- `01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf` — 8 stron; SHA-256 `9a13c3c624475d623fc07561db01e8879c523902bc7ca8f8b7d5ea03590092e2`.
+
+Wymagania są SPECIFIED. Materiały nie dowodzą, że AI GAME FACTORY ma już te funkcje. Opisy zamkniętego silnika Quantic Dream traktujemy jako studium wymagań i wzorców jakości, a nie specyfikację możliwą do skopiowania ani dowód dostępu do kodu źródłowego.
+
+### 10.2 QD/MCP/CI-CD — wymagania do istniejących etapów
+
+- **GF-004 / GF-009:** dodać standardowy interfejs narzędziowy dla agentów: discovery, typed tools/resources, walidacja schematów, capabilities, wersjonowanie, timeout, cancellation, audyt i kontrola uprawnień. MCP jest jednym z adapterów obok gRPC/API/CLI/IPC; nie zastępuje automatycznie gRPC w komunikacji usługowej.
+- **GF-009:** adaptery silników muszą deklarować operacje MCP/API/CLI, wersje hosta i pluginu, wymagania kompilatora/SDK, system operacyjny, tryb headless/GUI, ograniczenia display server oraz obsługiwane targety. Brak capability ma zwracać typed unsupported/degraded result.
+- **GF-009 / GF-023:** Godot, Unity i Unreal muszą mieć odrębne, wersjonowane profile workerów i toolchainów. Headless build/test ma być domyślną ścieżką CI, jeżeli silnik i zadanie ją wspierają; zadania wymagające GUI muszą jawnie deklarować X11/Wayland/renderer/display dependencies.
+- **GF-023:** obrazy Docker/OCI, lockfile narzędzi, pinning wersji, cache, izolacja, limity CPU/RAM/GPU, sieć egress, podpisane manifesty buildów oraz raporty JUnit XML. TeamCity/Kotlin DSL i GitHub Actions są przykładami providerów CI, nie wymaganymi zależnościami produktu.
+- **GF-023:** oddzielić worker wykonujący kompilację od magazynu artefaktów. Object storage (np. S3-compatible) służy do przechowywania wyników; nie jest sam w sobie środowiskiem obliczeniowym ani hostem dla silnika.
+- **GF-020 / GF-023:** testy jednostkowe/integracyjne silników, raporty JUnit XML, czytelne grupowanie logów, build provenance, retry tylko dla błędów przejściowych i brak fałszywego sukcesu bez rzeczywistego procesu/artefaktu.
+- **GF-021:** OAuth device authorization dla narzędzi zdalnych, krótkotrwałe tokeny o ograniczonym scope, bez sekretów w logach; tryb lokalny/custom server musi być możliwy bez obowiązkowej chmury.
+- **GF-009:** Unreal adapter ma obsługiwać model sidecar/plugin jako wariant integracji, z kontrolą zgodności binarnej edytora, kompilatora C++, Node/.NET toolchain i wersji pluginu. Nie zakładać kompatybilności „bez limitu wersji”; wymaga ona testów dla każdej wspieranej kombinacji.
+- **GF-020 / GF-023:** dla buildów renderujących lub automatyzacji GUI wykrywać wymagania X11/Wayland i dostępność GPU/display. Nie zakładać, że automatyzacja okien dialogowych działa w headless workerze.
+- **GF-009 / GF-012:** renderer i pipeline materiałów mają uwzględniać PBR, fizyczne oświetlenie, shadery, volumetrics i profile jakości. Vulkan jest opcjonalnym backendem renderingu/portowania, dobieranym według platformy, sterownika i testów; nie narzucać go wszystkim adapterom.
+- **GF-020 / GF-023:** profile wydajności muszą mierzyć CPU/GPU, VRAM/RAM, frame pacing, streaming, shader compilation, draw calls i jakość obrazu na określonych urządzeniach. Historyczne parametry Detroit: Become Human nie są uniwersalnymi progami Factory.
+
+### 10.3 Quantic Dream — wzorce animacji, performance capture i jakości AAA
+
+- **GF-007 / GF-017:** wspólny performance pipeline dla body motion, facial capture, voice i timecode; procedury ROM (Range of Motion), kalibracja, synchronizacja, identyfikacja aktora i wersji take.
+- **GF-017:** cleanup danych capture: wykrywanie okluzji, marker loss, jitter, błędów kalibracji i brakujących próbek; narzędzia korekty z historią zmian i możliwością ręcznego review.
+- **GF-017 / GF-018:** retargeting do rigów, facial blendshapes/deformation curves, eye gaze/blink, lip-sync i continuity validation. Interpolacja brakujących klatek ma być jawnie oznaczona jako estymacja; nie może nadpisywać surowego źródła.
+- **GF-011 / GF-017:** cloth, hair, secondary motion i deformacje postaci jako osobne, profilowane systemy symulacji z budżetami i fallbackiem.
+- **GF-007 / GF-018:** cinematic runtime musi spinać subtelne zachowania aktorskie, kamerę, światło, dialog, audio i logikę wyborów w jednym deterministycznym timeline/scene graph, z osobnym modelem czasu dla rozgałęzień gry.
+- **GF-009 / GF-020:** renderer i portowanie platformowe wymagają testów obrazu, zgodności shaderów, pamięci i wydajności; testy Vulkan/DirectX/Metal/OpenGL (tam gdzie wspierane) są porównywane na tych samych scenach referencyjnych.
+- **GF-015 / GF-021:** zachować provenance sesji capture, źródłowych take'ów, praw do wizerunku/głosu, zgód, retencji i każdego wygenerowanego/zmodyfikowanego klipu.
+- **GF-016:** wzorce produkcji narracyjnej AAA obejmują reżyserię, narrative design, aktorstwo, technical animation, tools engineering i QA; role są modelowane jako konfigurowalne kompetencje, a nie sztywna hierarchia organizacyjna.
+- **GF-007 / GF-020:** system wyborów i narracji musi testować osiągalność, ciągłość emocjonalną, zgodność kanonu i poprawne przejścia między scenami. Nie zakładać, że autorski silnik Quantic Dream jest dostępny do integracji.
+
+### 10.4 Film i animacja — rozszerzenie GF-016 do GF-018
+
+- **GF-016 — taksonomia i preprodukcja:** obsłużyć film fabularny, serial/odcinek, dokument, animację dziecięcą, familijną i dla dorosłych, komedię, fantasy, przygodę, edukację, zwierzęcą/antropomorficzną, musical, mystery, superbohaterską, świąteczną, dramat, horror/thriller, sci-fi/cyberpunk, eksperymentalną i dokumentalno-animowaną. Klasyfikacja ma wiele osi: gatunek, format, technika, odbiorca, rating i ton; nie wolno utożsamiać gatunku z ratingiem.
+- **GF-016:** preprodukcja obejmuje koncepcję, scenariusz, breakdown, budżet, harmonogram, casting, lokacje, storyboard, shot list, animatic, style bible, projekty postaci/środowiska/rekwizytów i approvals.
+- **GF-016:** model zespołu ma wspierać role: producent/executive producer, production manager, reżyser/creative director, scenarzysta/narrative designer, storyboard artist, art director, operator/virtual camera, animator/technical animator, modeler, rigger, texture artist, sound designer, composer, VFX/CFX, editor, colorist, DIT/data wrangler, mastering i konsultant merytoryczny/pedagogiczny. Role mogą być łączone w małych zespołach.
+- **GF-016 / GF-017:** animacja 2D/3D i stop-motion wymagają odrębnych pipeline profiles: storyboard/animatic, modelowanie, rigging, keyframe, mocap, layout, lighting, rendering i review. Nie zakładać, że jeden workflow pasuje do wszystkich technik.
+- **GF-017:** virtual camera, layout, blocking, lens/camera metadata, lighting plan i previs/techvis są wersjonowanymi artefaktami.
+- **GF-018:** postprodukcja obejmuje editorial, montaż, compositing, VFX, motion graphics, color grading, sound design, Foley, ADR/dubbing, miks/mastering, napisy, kodowanie i QC.
+- **GF-018:** osobne deliverables dla filmu/renderu offline, realtime cutscene i sekwencji odtwarzanej w grze. Eksport MP4 nie jest eksportem gry ani dowodem integracji cutscenki z runtime.
+- **GF-013 / GF-018:** audio pipeline obsługuje nagrania dialogów, voice takes, muzykę, ambience, SFX, Foley, stem tracks, sample rate, timecode, loudness, dubbing, synchronizację i formaty docelowe.
+- **GF-010 / GF-011 / GF-018:** VFX/CFX obejmuje cząsteczki, wodę, ogień, dym, włosy, ubrania, compositing i render passes; assety i cache muszą mieć wersje, zależności i budżety.
+- **GF-016 / GF-021:** treści dziecięce otrzymują jawny target age, content warnings i opcjonalny pedagogical review workflow; dla materiałów 18+ wymagane są age-gating i polityki platformy. Wiek odbiorcy nie może być automatycznie wywnioskowany wyłącznie z gatunku.
+- **GF-020:** QC ma walidować obraz/dźwięk, frame rate, resolution, aspect ratio, color space, clipping/loudness, missing media, subtitle timing, continuity, render errors i zgodność dostawy.
+
+### 10.5 Pipeline'y źródłowe i bramki akceptacji
+
+- Film animowany: Concept/Script → Storyboard/Animatic → Animation → Frame Rendering → Editing/Compositing → Color/VFX → Audio → Encoding/Distribution.
+- Animacja dziecięca: Educational/age review → Script/Storyboard → Character & Environment Design → 2D/3D Animation → Rendering → Editing → Color/Effects → Voice/Music → Delivery.
+- Cutscenka: In-game Concept/Script → Storyboard/Animatic → Motion Capture → Cleanup/Retargeting → Engine Integration → Voice/Audio → VFX/Lighting/Debugging → Build.
+- Każdy etap pipeline'u ma wejściowy manifest, wyjściowy artefakt, wersję narzędzia, ownera, status, checksum, prawa i testy walidacyjne.
+- Źródłowe diagramy pipeline'ów i hierarchii zespołów znajdują się w PDF nr 2 na stronach 7–8; tabela porównania narzędzi i faz na stronie 7; tabela ról na stronach 5–6.
+- Tabela integracji MCP/CI dla Unity/Godot/Unreal znajduje się w PDF nr 1 na stronie 3; architektura Unreal sidecar i wymagania środowiskowe na stronie 4; performance capture i cleanup na stronach 5–6; Vulkan i portowanie na stronie 7; podział pracowni na stronie 9.
+
+### 10.6 Ograniczenia i weryfikacja twierdzeń
+
+- Wersje narzędzi i obrazy Docker wymienione w PDF-ach są przykładami z materiału źródłowego, nie automatycznym wyborem aktualnego toolchainu. Przed implementacją trzeba sprawdzić oficjalne źródło, licencję, wsparcie i kompatybilność.
+- Twierdzenia o prywatnym silniku, procesach i wewnętrznych narzędziach Quantic Dream nie są traktowane jako kompletna dokumentacja techniczna. Implementujemy własne kontrakty i otwarte interchange formats.
+- Nazwy narzędzi (np. Maya, Blender, MotionBuilder, Faceware, Vicon, FMOD, Wwise, Pro Tools, DaVinci Resolve, TeamCity, Butler, unreal-mcp-cli, unity-mcp i cli-anything) trafiają do katalogu kandydatów Game Mind Server z oddzielną weryfikacją dostępności, licencji, API i testów.
+- PDF nr 1 zawiera uproszczenie dotyczące uruchamiania Godot na S3: S3/object storage nie jest compute runnerem. Build musi odbywać się na workerze; artefakty mogą być następnie wysyłane do object storage.
+- Nie oznaczać żadnego wymagania z tej sekcji jako IMPLEMENTED/TESTED/INTEGRATED bez wskazania konkretnego pliku, testu i dowodu wykonania.
