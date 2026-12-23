@@ -39,7 +39,7 @@ function expandRanges(ranges, pageCount, label, errors) {
 }
 
 function isSafeRepositoryPath(candidate) {
-  if (typeof candidate !== "string" || candidate.length === 0 || candidate.includes("\\\\") || candidate.startsWith("/")) return false;
+  if (typeof candidate !== "string" || candidate.length === 0 || candidate.includes("\\") || candidate.startsWith("/")) return false;
   const segments = candidate.split("/");
   return segments.every(segment => segment && segment !== "." && segment !== "..");
 }
@@ -119,7 +119,7 @@ export function validateTraceability(manifest, options = {}) {
 
     if (typeof requirement.requirement !== "string" || !requirement.requirement.trim()) addError(errors, (id ?? "requirement") + ": requirement description is required.");
     if (!Array.isArray(requirement.mappedStages) || requirement.mappedStages.length === 0 ||
-        requirement.mappedStages.some(stage => !/^GF-(00[1-9]|0[12][0-9]|024)$/.test(stage))) {
+        requirement.mappedStages.some(stage => !/^GF-(00[1-9]|01[0-9]|02[0-4])$/.test(stage))) {
       addError(errors, (id ?? "requirement") + ": mappedStages must contain valid GF-001..GF-024 identifiers.");
     }
     if (!VALID_STATUSES.has(requirement.status)) addError(errors, (id ?? "requirement") + ": invalid status " + String(requirement.status) + ".");
