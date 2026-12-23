@@ -712,3 +712,91 @@ Nie dodawać równoległego etapu mobilnego, który omija istniejące GF. Wymaga
 7. Przejść testy awarii: brak sieci, brak miejsca, brak RAM, throttling, crash w trakcie zapisu/builda, niedostępny provider, błędny asset i konflikt synchronizacji.
 
 Każde kryterium ma status SPECIFIED, dopóki nie istnieje kod, uruchomiony test i zachowany dowód. Cele FPS, czasy generacji, rozmiary APK, koszty API i procentowe przyspieszenia z PDF pozostają targetami do pomiaru, nie gwarancjami.
+
+
+## 14. Aetheris Engine + Game Builder Studio PRO — rozszerzenie architektury
+
+**Źródła:** `Architektura Nowego Silnika AI 2027.pdf` (65 stron), `Struktura Game Builder Studio PRO (1).pdf` (13 stron) oraz uzupełniające wnioski z `Analiza autorskich technologii Quantic Dream i uni...PDF`.  
+**Status:** SOURCE_REQUIREMENT / ARCHITECTURE_PROPOSAL. Żaden kod z PDF nie jest dowodem implementacji w tym repozytorium.  
+**Zasada:** Aetheris jest kandydatem na eksperymentalny backend/adapter silnika, a Game Builder Studio PRO jest mobilną powierzchnią produktu nad istniejącym Factory Core. Nie tworzyć równoległego systemu projektów, kolejki, pamięci, agentów ani rejestru zasobów.
+
+### 14.1. Aetheris Engine — granice modułów
+
+Proponowany workspace Rust ma cztery crate'y:
+- `aetheris-core`: deterministyczne typy matematyczne, ECS, identyfikacja zasobów, transakcyjny dziennik zmian, snapshoty, undo/redo i RQL.
+- `aetheris-render`: kamera, render scene graph, backend `wgpu`, 3D Gaussian Splatting jako osobna ścieżka prezentacji, telemetria GPU/NTC i shader pipeline WGSL.
+- `aetheris-agent`: typowane kontrakty narzędzi, Planner/SceneArchitect/ShaderEngineer/QaAuditor, bezpieczny router LLM oraz serwer MCP JSON-RPC 2.0 przez stdio.
+- `aetheris-editor`: natywna aplikacja edytora, viewport, hierarchia sceny, inspector, transakcje, diagnostyka i chat.
+
+**Integracja z GF:**
+- GF-002: typy sceny, ECS i serializowane kontrakty muszą mapować się na kanoniczny Game IR; nie ustanawiać konkurencyjnego formatu projektu.
+- GF-003: transaction log może dostarczać lokalny undo/redo, ale nie zastępuje durable job queue, outbox, lease ani recovery.
+- GF-004: orkiestrator Aetheris jest adapterem wykonawczym Agent OS, nie osobnym systemem uprawnień.
+- GF-009: Aetheris trafia do Engine Adapter Fabric jako eksperymentalny target dopiero po przejściu contract suite.
+- GF-020: renderer, ECS, RQL i MCP wymagają testów deterministycznych, fuzzingu parserów, fault injection i testów wydajności.
+
+### 14.2. Aetheris — korekty inżynieryjne wymagane przed uznaniem projektu za silnik
+
+1. FNV-1a może służyć do szybkich hashy identyfikacyjnych/cache, ale nie do integralności, podpisu ani ochrony przed kolizjami przeciwnika. Artefakty i manifesty wymagają kryptograficznego SHA-256 lub zatwierdzonego następcy.
+2. Transakcyjny dziennik musi definiować atomowość, izolację, konflikty, kolejność commitów, crash recovery, ograniczenia rozmiaru, wersję schematu i testy współbieżności. Samo undo/redo nie jest dowodem STM.
+3. RQL musi mieć gramatykę, parser bez eval, limity głębokości/liczby wyników, typowanie, kontrolę zakresów i testy injection/fuzz.
+4. MCP stdio musi oddzielać stdout protokołu od logów, walidować JSON-RPC, ograniczać rozmiary komunikatów, egzekwować allowlist narzędzi i capability scopes oraz nie przyjmować arbitralnych poleceń powłoki.
+5. Agent Planner nie może wykonywać dowolnego kodu ani przyznawać sobie uprawnień. Każde narzędzie ma schemat wejścia/wyjścia, timeout, budżet, idempotency key i politykę zatwierdzeń.
+6. Renderer z prostymi prymitywami/3DGS nie jest pełnym rendererem produkcyjnym PBR/RT. Należy rozdzielić demonstrator viewportu, renderer referencyjny i docelowy backend produkcyjny.
+7. Gaussian Splatting nie zastępuje automatycznie geometrii kolizyjnej, NavMesh, animowalnych meshów ani materiałów fizycznych. Wymaga osobnego importu/konwersji i walidacji.
+8. Nie przyjmować wersji wgpu, egui, tokio, rmcp ani dat premier z PDF bez pinowania rzeczywiście dostępnych wersji i uruchomienia build/test na repozytorium.
+
+### 14.3. Game Builder Studio PRO — moduły produktu Android
+
+Warstwa aplikacji ma być podzielona na funkcjonalne moduły, ale korzystać z jednego Factory Core:
+- Project Hub / Game Wizard / profile Indie, AA Narrative i AAA Cinematic.
+- Agent Studio: czat, statusy agentów, approvals, MCP tools i historia decyzji.
+- Flowchart Editor: typowany DAG wyborów, zmienne stanu, warunki, QTE, zakończenia i walidator osiągalności.
+- Cinematic Studio: timeline, Popcorn-style virtual camera, shot list, sequencer i preview.
+- Dubbing & Lip-Sync: dialog tracks, lokalizacja, phoneme timing, voice consent i blendshape mapping.
+- SFX/Audio Studio: bank efektów, routing audio, miks, spatial audio i podgląd o niskiej latencji.
+- Scene Viewport: glTF 2.0/GLB, PBR preview, selekcja, inspektor i budżety zasobów.
+- Exporter: Godot/Unity/Unreal przez oddzielne, wersjonowane adaptery i legal gates.
+- Policy & Safety: licencje, provenance, AI content reporting, review i approvals.
+- Knowledge Base: referencyjne materiały narracyjne/techniczne, z pochodzeniem i kontrolą wersji.
+
+Wybór profilu Indie/AA/AAA steruje budżetem pamięci, liczbą agentów, jakością assetów, pipeline audio, targetami platform, zakresem testów i wymogami build farm. Profil nie może automatycznie kupować licencji ani włączać płatnych usług.
+
+### 14.4. Referencje Quantic Dream — zakres bez kopiowania technologii
+
+Wzorce z materiału mają być przełożone na neutralne funkcje:
+- branching narrative: DAG, persistent state, widoczne i niewidoczne wybory, konsekwencje i testy ścieżek;
+- performance capture: synchronizacja audio/wideo/body/face, cleanup danych, retargeting i mapowanie blendshape;
+- cinematic camera: shot grammar, virtual camera, timeline, lens metadata i continuity;
+- rendering: PBR metallic-roughness/ORM, fotometryczne jednostki światła, profile VRAM i skalowanie jakości;
+- QTE: warianty wejść, fail-forward i testy osiągalności;
+- lokalizacja: dialogi, akcenty, napisy, dubbing i synchronizacja lip-sync.
+
+To są wzorce funkcjonalne, nie dostęp do zamkniętego silnika Quantic Dream, jego kodu, narzędzi, danych aktorów ani materiałów chronionych. Wszystkie dane performance capture wymagają zgód, ograniczeń dostępu, retencji i audytu.
+
+### 14.5. Android, modele i bezpieczeństwo dostawy
+
+- Natywne moduły C/C++ muszą mieć testy 16 KB ELF/ZIP alignment i sprawdzanie dynamicznego rozmiaru strony; nie hardkodować 4096.
+- Długie pobieranie modeli/assetów realizować przez WorkManager/UIDT z obsługą przerwania, wznowienia, braku miejsca i ograniczeń czasu usług.
+- Sekrety i dane wrażliwe przechowywać przez Android Keystore + zatwierdzoną bibliotekę kryptograficzną; nie dodawać nowych zależności wyłącznie na podstawie wersji podanych w PDF.
+- AI packs muszą rozdzielać wagi modeli od wykonywalnego kodu i bibliotek natywnych zgodnie z regułami aktualnej platformy.
+- GGUF traktować jako niezaufane wejście: limit rozmiaru, walidacja metadanych, checksum, allowlist źródeł, izolacja parsera i zakaz wykonywania szablonów/treści jako kodu.
+- Raporty bezpieczeństwa AI obejmują testy promptów, filtry wejścia/wyjścia, raportowanie treści, testowe konta recenzenckie i audyt logów z redakcją danych.
+- Target API, AGP, NDK, Google Play policies, foreground-service limits, limity asset packs oraz status bibliotek Android muszą być sprawdzone w oficjalnych źródłach w chwili wdrożenia.
+
+### 14.6. Kryteria akceptacji rozszerzenia
+
+1. Aetheris workspace kompiluje się w trybie release i przechodzi testy jednostkowe/integracyjne dla ECS, transakcji, RQL, MCP i narzędzi agentów.
+2. Testy deterministyczne potwierdzają identyczny hash stanu dla identycznego wejścia/seed w zdefiniowanym środowisku.
+3. Fault injection obejmuje przerwanie procesu podczas transakcji, uszkodzony snapshot, duplikat żądania, konflikt zapisu, timeout agenta i błędny komunikat MCP.
+4. MCP przechodzi testy zgodności JSON-RPC, limitów, błędów, izolacji stdout/stderr i odmowy nieautoryzowanych narzędzi.
+5. Aetheris może zaimportować/wyeksportować kanoniczny Game IR bez utraty ID, typów i semantyki; niezgodność jest raportowana, nie ignorowana.
+6. Game Builder Studio PRO przeprowadza pełny przepływ projektu: utworzenie → graf narracji → scena → assety → preview → QA → eksport przez rzeczywisty adapter.
+7. Android ma kompletne stany Idle/Loading/Success/Empty/Error, trwały autosave, wznowienie zadań, kontrolę pamięci i obsługę offline.
+8. Profile Indie/AA/AAA mają osobne budżety i testy; nie deklarują wsparcia AAA bez działającego toolchainu, rendererów, audio i build farm.
+9. Każdy model, asset, głos, plugin i zależność ma licencję, checksum, provenance oraz status dopuszczenia do komercyjnego wydania.
+10. Wszystkie testy krytyczne uruchamia CI lokalnie; roadmapa może otrzymać status TESTED dopiero po zapisaniu raportu, komendy, wersji środowiska i wyniku.
+
+### 14.7. Zasada kolejności
+
+Wymagania AET i GBS są przypisane do GF-001–GF-024. Nie tworzą etapu równoległego i nie zmieniają kolejności. GF-001 ma najpierw sprawdzić, które kontrakty, moduły Android, narzędzia agentowe, adaptery i testy już istnieją. Żadna funkcja z tej sekcji nie otrzymuje statusu IMPLEMENTED/TESTED/INTEGRATED bez dowodów. GF-024 pozostaje ostatnim etapem dostawy APK/AAB.
