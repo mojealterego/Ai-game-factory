@@ -7,7 +7,7 @@
     "typecheck:factory-core": "tsc -p tsconfig.factory-core.json --noEmit",
     "validate:gf001": "node scripts/validate-gf001-traceability.mjs",
     "test:gf001": "node --test scripts/validate-gf001-traceability.test.mjs scripts/typescript-test-loader.test.mjs",
-    "test:factory-core": "node --unhandled-rejections=strict --loader ./scripts/typescript-test-loader.mjs ./scripts/run-factory-core-tests.mjs"
+    "test:factory-core": "node --unhandled-rejections=strict ./scripts/run-factory-core-tests.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.2"
