@@ -1519,14 +1519,23 @@
       ],
       "requirement": "Android-first mobile no-code/Pro/Hybrid game creator with BYOL engine-export boundaries; preserve the distinction between source-reported market, licensing and Google Play claims and verified policy facts.",
       "claimType": "PRODUCT_AND_SOURCE_CLAIMS",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "packages/factory-core/src/android-control-center.ts",
+        "packages/factory-core/src/engine-registry.ts",
+        "packages/factory-core/src/engine-adapter.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/android-control-center.test.ts",
+        "packages/factory-core/src/unity-engine-adapter.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 1–5 define the product shift and cite legal, licensing and market premises. These claims are not independently validated by this traceability row.",
+      "evidence": "Android Compose application entrypoint, Android control-center model and typed engine registry/adapter contracts exist. The app screen currently drives local UI state and the engine adapter contract does not prove end-to-end editor export or full mobile no-code functionality.",
       "blockers": [
-        "Unreal/Unity EULA, Play policy, pricing and market claims require current primary-source verification."
+        "No verified UI → Factory Core → backend command path.",
+        "No end-to-end native Unity/Unreal export and install evidence."
       ]
     },
     {
@@ -1547,14 +1556,24 @@
       ],
       "requirement": "Three-layer Android architecture: native authoring client, declarative JSON IR sandbox preview, and BYOL engine project/build export; include editor UX, Mind Map, Smart Assets and asset-size/quality handling.",
       "claimType": "ARCHITECTURE",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/contracts.ts",
+        "packages/factory-core/src/game-dna.ts",
+        "packages/factory-core/src/engine-project-generator.ts",
+        "packages/factory-core/src/engine-registry.ts",
+        "packages/factory-core/src/factory-execution-runtime.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/factory-execution-runtime.test.ts",
+        "packages/factory-core/src/unity-engine-adapter.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 6–8 specify the authoring, sandbox and dual-engine export layers plus rendering and package-size optimization.",
+      "evidence": "Typed project/Game DNA contracts, project starter generation, engine registry and execution runtime exist. They do not form the complete JSON Game IR, deterministic sandbox preview, Mind Map/node authoring and cross-engine export pipeline described by the source.",
       "blockers": [
-        "No end-to-end mobile authoring to sandbox preview to native engine export proof is attached."
+        "No versioned single canonical IR round-trip and sandbox preview.",
+        "No evidence that starter generation is equivalent to native engine export."
       ]
     },
     {
@@ -1572,14 +1591,23 @@
       ],
       "requirement": "Edge-first on-device AI with capability fallback, local model warm-up, constrained inference and separately costed cloud generation for 3D/audio assets.",
       "claimType": "RUNTIME_AND_COST_MODEL",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/model-factory.ts",
+        "packages/factory-core/src/provider-router.ts",
+        "packages/factory-core/src/huggingface-hub.ts",
+        "packages/factory-core/src/cloud-workers.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/model-factory.test.ts",
+        "packages/factory-core/src/huggingface-hub.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 8–10 describe local inference and cloud asset/audio API usage with unit-cost assumptions.",
+      "evidence": "Model catalogue/lifecycle metadata, capability routing, Hugging Face integration and cloud-worker contracts exist. Local execution warm-up, actual on-device model runtime, resource fallback and measured cloud unit-cost control are not established by these modules.",
       "blockers": [
-        "Provider prices, limits, model availability and local device performance are source-time claims, not reproduced measurements."
+        "No physical-device inference/thermal benchmark.",
+        "Provider pricing, limits and model availability are not verified by these code contracts."
       ]
     },
     {
@@ -1597,14 +1625,20 @@
       ],
       "requirement": "Privacy, rights, monetization, ads/IAP, consent and multiplayer integration must be isolated behind legal/provider gates and tested in the exported game lifecycle.",
       "claimType": "BUSINESS_AND_COMPLIANCE_ARCHITECTURE",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/provenance.ts",
+        "packages/factory-core/src/approvals.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 10–12 contain monetization, privacy, multiplayer and cost/provider assumptions.",
+      "evidence": "Project isolation, approval, license gate and generated asset provenance primitives exist. The full monetization/IAP/ads/consent/multiplayer product lifecycle and legal release checks are not present in the referenced code.",
       "blockers": [
-        "The document's store policy, payment, ad SDK and legal interpretation details are not validated here."
+        "No full consent, payment, ad SDK, multiplayer or store compliance flow."
       ]
     },
     {
@@ -1624,14 +1658,22 @@
       ],
       "requirement": "Treat the phased roadmap, risk matrix, cited studies, performance claims and economics as source assertions requiring traceability, date checks and reproducible acceptance evidence.",
       "claimType": "ROADMAP_AND_EXTERNAL_CLAIMS",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "config/gf001-traceability.json",
+        "docs/GF-001-AUDIT.md",
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "scripts/validate-gf001-traceability.mjs"
+      ],
+      "tests": [
+        "scripts/validate-gf001-traceability.test.mjs"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 13–16 contain rollout phases, risks and bibliography.",
+      "evidence": "GF-001 now has source-page traceability, a dated audit report, a legacy register index and a validator. Only seven available PDF originals have full page-level coverage; older source documents and their quantitative claims remain open for verification.",
       "blockers": [
-        "Individual references and quantitative claims remain to be verified against original primary sources."
+        "Not all historical PDF originals are accessible for fresh page-level analysis.",
+        "Source citations, performance claims and economics remain unverified until individually checked."
       ]
     },
     {
@@ -1655,9 +1697,9 @@
       "files": [],
       "tests": [],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 1–3 outline the source pillars and mobile adaptations, and explicitly describe some performance data as virtual simulation results.",
+      "evidence": "No repository module implements or measures the specified Android hybrid CPU/cache/scheduler simulation. Generic worker/build abstractions are not treated as an Android SoC simulation or physical performance evidence.",
       "blockers": [
-        "No calibrated physical-device benchmark bundle is present in this repository snapshot."
+        "No deterministic Android SoC/cache/scheduler simulator or calibrated device benchmark was found."
       ]
     },
     {
@@ -1677,14 +1719,25 @@
       ],
       "requirement": "Native mobile memory/thermal/runtime architecture: dynamic 16 KB page support, adaptive Android windowing, Vulkan/GLES fallback, LiteRT/QNN model routing, ADPF/thermal load shedding and optional remote workstation offload.",
       "claimType": "ANDROID_RUNTIME_ARCHITECTURE",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "packages/factory-core/src/android-control-center.ts",
+        "packages/factory-core/src/model-factory.ts",
+        "packages/factory-core/src/provider-router.ts",
+        "packages/factory-core/src/cloud-workers.ts",
+        "apps/android-native/app/build.gradle.kts"
+      ],
+      "tests": [
+        "packages/factory-core/src/android-control-center.test.ts",
+        "packages/factory-core/src/model-factory.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 4–6 describe 16 KB memory, Android UI/runtime, graphics, on-device AI, thermal scheduling and remote GPU offload.",
+      "evidence": "Android control-center, typed model capability/runtime selection and cloud-worker interfaces exist. The app does not show ADPF/thermal load-shedding, Vulkan/GLES runtime switching, QNN integration, 16 KB memory validation or real remote workstation offload.",
       "blockers": [
-        "SDK/API version statements and chipset capabilities need primary-source verification; target-device simulation is not yet attached."
+        "No ADPF/thermal service, native Vulkan renderer or QNN binding.",
+        "No measured local/remote fallback or 16 KB binary audit."
       ]
     },
     {
@@ -1715,12 +1768,18 @@
       "claimType": "MODULE_SPECIFICATION",
       "status": "SPECIFIED",
       "implementationCoverage": "NONE",
-      "files": [],
+      "files": [
+        "android-native/app/build.gradle.kts",
+        "apps/android-native/app/build.gradle.kts",
+        "android-native/settings.gradle.kts",
+        "apps/android-native/settings.gradle.kts"
+      ],
       "tests": [],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 6–15 enumerate the intended directory tree, module contracts, source-file names and build/telemetry components; the document tree is not proof those files exist in AI Game Factory.",
+      "evidence": "The two inspected Gradle roots are small and independent, use different application IDs/namespaces and do not implement the source's C++23/NDK module tree. No matching native C++ engine module or unified Android monorepo was found.",
       "blockers": [
-        "The named OMEGA-X Android source tree is not present as this repository's actual module tree."
+        "No C++23/NDK runtime modules or generated Protobuf contracts.",
+        "Two separate Android roots remain; no canonical module migration decision is evidenced."
       ]
     },
     {
@@ -1741,14 +1800,22 @@
       ],
       "requirement": "Build configuration, ABI/ELF alignment, security/performance acceptance and bibliography claims require exact version pinning, reproducible artifact inspection and explicit source verification.",
       "claimType": "ACCEPTANCE_AND_EXTERNAL_CLAIMS",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        ".github/workflows/android-build.yml",
+        ".github/workflows/factory-apk-artifact.yml",
+        "android-native/app/build.gradle.kts",
+        "apps/android-native/app/build.gradle.kts",
+        "android-native/app/build.gradle.kts",
+        "apps/android-native/app/build.gradle.kts"
+      ],
       "tests": [],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 16–19 provide build flags, target profiles, risk notes and external references.",
+      "evidence": "Android build workflows and Gradle app configurations exist. They do not prove 16 KB ELF/ZIP alignment inspection, all-ABI native library checks, signed release compliance or physical device performance acceptance.",
       "blockers": [
-        "No 16 KB ELF validation report or corresponding Android device/performance evidence is recorded for this snapshot."
+        "No automated 16 KB ELF and APK/AAB alignment audit.",
+        "No device-specific performance report or signed release gate evidence."
       ]
     },
     {
@@ -1771,14 +1838,24 @@
       ],
       "requirement": "Game Builder Studio PRO production feature set: branching narrative/DAG, cinematic scene production, dubbing/performance capture, SFX and multi-agent production roles; Quantic Dream material is used as public functional reference only.",
       "claimType": "PRODUCT_AND_CINEMATIC_ARCHITECTURE",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/narrative.ts",
+        "packages/factory-core/src/audio.ts",
+        "packages/factory-core/src/audio-provider-router.ts",
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/no-code-agent-builder.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts",
+        "packages/factory-core/src/no-code-agent-builder.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 1–4 specify narrative and cinematic features, agent functions and audio middleware.",
+      "evidence": "Branching drama/narrative and continuity code, audio/dubbing contracts, provider router and agent graph/runtime foundations exist. Cinematic editor, capture pipeline, lip-sync worker and cross-engine render execution remain unproven.",
       "blockers": [
-        "No end-to-end cinematic runtime, mocap cleanup or audio production worker is proven by this source mapping."
+        "No end-to-end performance capture, cinematic sequence render or lip-sync worker.",
+        "Quantic Dream references do not license copying proprietary data or technology."
       ]
     },
     {
@@ -1798,14 +1875,24 @@
       ],
       "requirement": "Android Gradle multi-module structure, NDK/model/audio dependencies, secure storage, prompt safety/moderation, AI disclosure/reporting and automated source-specific audit tooling.",
       "claimType": "ANDROID_MODULE_AND_SECURITY_SPECIFICATION",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "android-native/app/build.gradle.kts",
+        "apps/android-native/app/build.gradle.kts",
+        "android-native/app/src/main/AndroidManifest.xml",
+        "apps/android-native/app/src/main/AndroidManifest.xml",
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/approvals.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 5–8 contain the proposed project tree, dependencies, native build settings and policy modules.",
+      "evidence": "Two Compose Gradle application shells and security/approval primitives exist. The PDF's full modular Android hierarchy, native SDK/NDK integration, moderation, AI disclosure/reporting and policy automation are not established.",
       "blockers": [
-        "The described module hierarchy and security/report modules are not evidenced as present in this repository tree."
+        "No verified multi-module Android monorepo or NDK implementation.",
+        "No completed AI disclosure, user reporting, moderation and store policy workflows."
       ]
     },
     {
@@ -1826,14 +1913,25 @@
       ],
       "requirement": "Narrative knowledge base, tiered Indie/AA/AAA project profiles, model/resource budgets and license-cost comparisons must be versioned and backed by source evidence.",
       "claimType": "PRODUCT_PROFILE_AND_COST_CLAIMS",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/game-knowledge-hub.ts",
+        "packages/factory-core/src/model-factory.ts",
+        "packages/factory-core/src/provider-router.ts",
+        "packages/factory-core/src/three-d-asset-factory.ts",
+        "packages/factory-core/src/security-ip.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/game-knowledge-hub.test.ts",
+        "packages/factory-core/src/model-factory.test.ts",
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 9–10 specify narrative reference data and tiering/cost comparison.",
+      "evidence": "Knowledge entries with evidence-strength metadata, model/provider routing, asset optimization planning and license metadata exist. Tier-specific economics, current vendor license/pricing comparisons and a validated narrative production knowledge corpus are not demonstrated.",
       "blockers": [
-        "Market prices, license thresholds and profile targets are not verified by this requirement entry."
+        "No reproducible Indie/AA/AAA cost benchmark or complete license comparison.",
+        "Knowledge records need primary-source review before being treated as verified."
       ]
     },
     {
@@ -1853,14 +1951,27 @@
       ],
       "requirement": "Android/Google Play safety, native library alignment, app compliance and cited research must be maintained as dated source claims with verifiable release gates.",
       "claimType": "COMPLIANCE_AND_EXTERNAL_CLAIMS",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/qa.ts",
+        "config/gf001-traceability.json",
+        ".github/workflows/android-build.yml",
+        ".github/workflows/factory-apk-artifact.yml",
+        "android-native/app/build.gradle.kts",
+        "apps/android-native/app/build.gradle.kts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts",
+        "packages/factory-core/src/qa.test.ts",
+        "scripts/validate-gf001-traceability.test.mjs"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 11–13 specify Play policy and security architecture and list external references.",
+      "evidence": "Security/IP policy primitives, a 16-family QA gate model, source claim traceability and Android build workflows exist. No complete store policy attestation, native-library alignment gate or all-platform release compliance evidence is present.",
       "blockers": [
-        "Policy dates and citations require current official-source verification before release use."
+        "No 16 KB ELF audit or store policy release evidence.",
+        "Policy dates and legal interpretations require dated official-source verification."
       ]
     },
     {
@@ -1882,14 +1993,26 @@
       ],
       "requirement": "Hybrid Android production architecture using Compose, Filament/Godot rendering options, agent orchestration, MCP/network gateway and Room-backed project/checkpoint/offline queue boundaries.",
       "claimType": "HYBRID_RUNTIME_ARCHITECTURE",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "packages/factory-core/src/android-control-center.ts",
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/task-queue.ts",
+        "packages/factory-core/src/checkpoints.ts",
+        "packages/factory-core/src/ludo-api-mcp-adapter.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/android-control-center.test.ts",
+        "packages/factory-core/src/no-code-agent-builder.test.ts",
+        "packages/factory-core/src/factory-execution-runtime.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 1–4 describe the proposed stack and Android module decomposition.",
+      "evidence": "Compose control UI, agent runtime, task queue, in-memory checkpoint and an MCP-related adapter exist. There is no evidence for the proposed Room-backed offline queue, Filament/Godot viewport, full MCP gateway or cloud/network Android production flow.",
       "blockers": [
-        "The proposed Room persistence, rendering integration and network gateway are not demonstrated as end-to-end features in the app."
+        "No Room persistence or restart-resume test.",
+        "No integrated Android rendering/editor viewport or production MCP Actions gateway."
       ]
     },
     {
@@ -1910,14 +2033,23 @@
       ],
       "requirement": "Version-pinned Gradle/NDK dependencies, native audio/haptics, schemas, service declarations and local/remote data safety must be validated as actual build artifacts, not copied from the sample project tree.",
       "claimType": "ANDROID_BUILD_AND_NATIVE_RUNTIME",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "android-native/app/build.gradle.kts",
+        "apps/android-native/app/build.gradle.kts",
+        "packages/factory-core/src/audio.ts",
+        "packages/factory-core/src/audio-provider-router.ts",
+        "packages/factory-core/src/security-ip.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 5–8 contain version catalogs, Android manifest/configuration, haptic examples and pipeline code fragments.",
+      "evidence": "Android application Gradle configuration, audio provider contracts and project security/approval primitives exist. The source's native Oboe/AAudio, haptics, signed native dependency schemas and full data-safety boundaries are not implemented here.",
       "blockers": [
-        "Documented dependency versions and native modules are source examples, not current verified dependency locks."
+        "No C++ Oboe/AAudio implementation or haptics service.",
+        "No native dependency validation and audio runtime integration test."
       ]
     },
     {
@@ -1939,14 +2071,27 @@
       ],
       "requirement": "Agentic production graph with human approval/budget gates, headless Unreal build, asset/audio pipelines and per-worker capability/error boundaries.",
       "claimType": "AGENT_AND_BUILD_PIPELINE",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/no-code-agent-builder.ts",
+        "packages/factory-core/src/approvals.ts",
+        "packages/factory-core/src/task-queue.ts",
+        "packages/factory-core/src/build-farm.ts",
+        "packages/factory-core/src/three-d-asset-factory.ts",
+        "packages/factory-core/src/audio.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/no-code-agent-builder.test.ts",
+        "packages/factory-core/src/factory-execution-runtime.test.ts",
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 9–11 describe LangGraph/CrewAI orchestration, production roles, headless UAT and multi-engine asset/audio workflows.",
+      "evidence": "Agent graph/runtime, approvals, task queue, build farm interface, asset pipeline model and audio contracts exist. The full resumable production graph, headless Unreal worker, artifact execution, real media workers and durable checkpoints are not proven end to end.",
       "blockers": [
-        "No executed, resumable, multi-stage engine worker trace is attached to these requirements."
+        "No durable Temporal worker or process-restart recovery evidence.",
+        "No headless Unreal production build or media pipeline end-to-end test."
       ]
     },
     {
@@ -1970,14 +2115,25 @@
       ],
       "requirement": "3D/voice provider selection, exact asset and model license checks, tiered generation profiles and GPU pricing assumptions must be backed by revision-specific licenses and measured billing/benchmark evidence.",
       "claimType": "PROVIDER_LICENSE_AND_COST_CLAIMS",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/three-d-asset-factory.ts",
+        "packages/factory-core/src/model-factory.ts",
+        "packages/factory-core/src/audio-provider-router.ts",
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/provenance.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/three-d-asset-factory.test.ts",
+        "packages/factory-core/src/model-factory.test.ts",
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 12–16 contain provider/model/voice comparisons, commercial-use caveats, project tiers and compute-cost estimates.",
+      "evidence": "Typed 3D asset specifications, model catalogue/routing, audio provider selection, license gates and provenance records exist. Provider selection does not verify current commercial rights, quotas, live pricing or complete 3D/voice generation execution.",
       "blockers": [
-        "Provider availability, prices, license scope, and regional restrictions are not independently verified here."
+        "No revision-specific provider/license evidence for every model, voice and asset.",
+        "No end-to-end pipeline measurements or invoice-backed cost comparison."
       ]
     },
     {
@@ -1997,14 +2153,26 @@
       ],
       "requirement": "Security, Git/LFS/Perforce workflow, thermal/memory/performance acceptance and source bibliography need repository-level implementation evidence and current platform-policy verification.",
       "claimType": "SECURITY_PERFORMANCE_AND_SOURCE_CLAIMS",
-      "status": "SPECIFIED",
-      "implementationCoverage": "NONE",
-      "files": [],
-      "tests": [],
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/github-git.ts",
+        "packages/factory-core/src/build-farm.ts",
+        "packages/factory-core/src/qa.ts",
+        "packages/factory-core/src/checkpoints.ts",
+        "packages/factory-core/src/task-queue.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts",
+        "packages/factory-core/src/github-git.test.ts",
+        "packages/factory-core/src/qa.test.ts"
+      ],
       "testExecutionStatus": "NOT_AVAILABLE",
-      "evidence": "PDF pages 17–19 summarize security, source references and performance requirements.",
+      "evidence": "Security/IP controls, GitHub source control adapter, build farm abstractions, QA gates and in-memory task/checkpoint structures exist. Perforce/LFS large-asset transport, durable recovery, memory/thermal instrumentation and measured performance gates are not evidenced.",
       "blockers": [
-        "No complete security regression evidence or target-device performance report is linked to this source row."
+        "No Perforce or Git LFS large-asset integration proof.",
+        "No durable workflow recovery, thermal metrics or measured p50/p95/p99 telemetry."
       ]
     }
   ],
