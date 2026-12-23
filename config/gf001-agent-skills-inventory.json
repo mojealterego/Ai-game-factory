@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "repository": "mojealterego/Ai-game-factory",
+  "branch": "main",
+  "auditedCommit": "2acfeed9899f07512f3e05d651abadee8e0b2693",
+  "activeStage": "GF-001",
+  "sourceArchive": {
+    "fileName": "awesome-gamedev-agent-skills-main.zip",
+    "sha256": "95d4f43b7ea6c08a63bfb1bfd1efe34c1396d37584ab6f0d2996c161e8668496",
+    "compressedBytes": 6315097,
+    "uncompressedBytes": 8169465,
+    "zipEntriesIncludingDirectories": 584,
+    "regularFiles": 355,
+    "symlinks": 0,
+    "catalogSkills": 82,
+    "routerSkills": 1,
+    "skillMarkdownFiles": 83,
+    "license": "Apache-2.0",
+    "noticeFile": "NOTICE",
+    "upstream": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "frontmatterRule": "Every catalog SKILL.md has exactly name and description; name matches the containing directory.",
+    "frontmatterValidCatalogSkills": 82,
+    "categories": {
+      "disciplines": ["ai-behavior-trees-utility-ai", "audio-design", "camera-systems", "create-game-assets", "dialogue-systems", "game-ai", "game-feel", "game-ui-ux", "game-visuals", "input-systems", "level-design", "performance-optimization", "physics-tuning", "procedural-gen", "save-systems", "shader-programming"],
+      "ebitengine": ["ebitengine-game"],
+      "genres": ["card-game", "fps-shooter", "platformer", "puzzle", "roguelike", "rpg", "survival-crafting", "tower-defense", "visual-novel"],
+      "godot": ["godot-2d-movement", "godot-3d-essentials", "godot-animation", "godot-audio", "godot-csharp", "godot-export", "godot-gdscript-headless-testing", "godot-gdscript", "godot-multiplayer", "godot-nodes-scenes", "godot-physics", "godot-resources", "godot-shaders", "godot-signals-groups", "godot-tilemap", "godot-ui-control"],
+      "other-engines": ["bevy-ecs", "defold-core", "love2d-core", "pygame-core", "roblox-characters", "roblox-datastores", "roblox-luau", "roblox-networking", "roblox-physics", "roblox-simulator-economy", "roblox-studio-workflow", "roblox-ui"],
+      "unity": ["unity-animation", "unity-build-pipeline", "unity-build-size", "unity-csharp-scripting", "unity-input-system", "unity-navmesh", "unity-physics", "unity-scriptableobjects", "unity-tilemap-2d"],
+      "unreal": ["unreal-behavior-trees", "unreal-blueprints", "unreal-cpp-gameplay", "unreal-enhanced-input", "unreal-niagara", "unreal-packaging"],
+      "web-engines": ["phaser-arcade-physics", "phaser-core", "pixijs-rendering", "threejs-gltf-loading", "threejs-materials-lighting", "threejs-scene-setup", "web-game-playtest"],
+      "workflows": ["game-docs", "game-jam", "game-loop", "itch-publish", "prototype-fast", "steam-publish"]
+    },
+    "reviewedFiles": ["README.md", "router/SKILL.md", "docs/SKILL-FORMAT.md", "docs/VERSION-SUPPORT.md", "docs/COMPATIBILITY.md", "evals/README.md", "evals/RESULTS.md", "LICENSE", "NOTICE"],
+    "reviewLimit": "ZIP inventory and selected-file content review only; not a full semantic or security review of all files. Archive scripts and evaluations were not executed."
+  },
+  "repositoryEvidence": [
+    {"path":"packages/factory-core/src/agent-registry.ts","blobSha":"49f724d30cea6691f241b8b5e9b228bf7d66e4cd","finding":"A00-A61 roles/capabilities/permission metadata exist; no skill catalog/router."},
+    {"path":"packages/factory-core/src/agent-runtime.ts","blobSha":"b3eec56f47be045a412a9eae7b7837c0796c0b5d","finding":"Graph runtime and run evidence exist; dynamic skill discovery/loading and central authorization are not evidenced here."},
+    {"path":"packages/factory-core/src/agents.ts","blobSha":"5fed278b19af41d49a0e632739235f5a21bb5515","finding":"Agent capability and permission contract types exist."},
+    {"path":"packages/factory-core/src/engine-adapter.ts","blobSha":"fd5fb5fe9ad7be91d392d650e6de82b18e778741","finding":"Engine capability and bootstrap/execute/build contracts exist; no cost/quality/latency selector."},
+    {"path":"packages/factory-core/src/engine-registry.ts","blobSha":"90e17200aecd985fe79f832ccceafb0e621a2a70","finding":"Twelve engine IDs and project definitions exist; no scored Multi-Tier Engine Fabric selector."},
+    {"path":"packages/factory-core/src/engine-project-generator.ts","blobSha":"620f3026b019da8d6ad55706f0cde25b39bafc2b","finding":"Starter project generation exists; it is not evidence of editor execution or a real build."},
+    {"path":"packages/factory-core/src/no-code-agent-builder.ts","blobSha":"ae5fd0eb736fdf4e345a44a89aedd9e2e35e36c9","finding":"Agent graph definitions/validation exist; this is not a Skills Registry."},
+    {"path":"packages/factory-core/src/no-code-agent-builder.test.ts","blobSha":"f10bd12d29ebbb2208ff8f7f8de1b28ab546005c","finding":"Tests graph builder contracts, not skill routing."},
+    {"path":"config/capability-matrix.json","blobSha":"3fc00b9515657d05b44c0467e7c0dcdc3e02d2a4","finding":"Static capability and engine list; no per-skill version compatibility map."},
+    {"path":"apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt","blobSha":"c12aa2dfcc51adfc820a741a421ad59c8ce26511","finding":"Android UI exists; prior audit does not prove complete UI-to-backend execution."}
+  ],
+  "requirements": [
+    {"id":"AGFS-001","stages":["GF-001","GF-005","GF-021"],"requirement":"Pin skills catalog provenance, source revision, SHA-256, license and NOTICE.","status":"SPECIFIED","coverage":"NONE","evidence":"Source archive inventoried; product-side catalog/provenance registry not found.","gaps":["No product skills catalog or immutable source revision pinning.","Bundled third-party inputs still require file-level provenance review."]},
+    {"id":"AGFS-002","stages":["GF-004","GF-005"],"requirement":"Parse and validate skill descriptors and exact Agent Skills frontmatter.","status":"SPECIFIED","coverage":"NONE","evidence":"Archive format documented; no AGF descriptor parser or schema found.","gaps":["No in-product skills manifest/parser."]},
+    {"id":"AGFS-003","stages":["GF-004","GF-005","GF-009"],"requirement":"Route by project engine/version, discipline, genre and workflow using the minimum compatible skill set.","status":"SPECIFIED","coverage":"NONE","evidence":"Upstream router documents this pattern; AGF has agent and engine registries but no dynamic skill router.","gaps":["No skill-to-engine/version compatibility registry.","No typed NoMatchingSkill or UnsupportedVersion result."]},
+    {"id":"AGFS-004","stages":["GF-004","GF-005"],"requirement":"Use progressive disclosure for descriptions, skill bodies and references.","status":"SPECIFIED","coverage":"NONE","evidence":"Upstream package documents progressive disclosure; no AGF loader found.","gaps":["No bounded skill loader or stale-reference invalidation."]},
+    {"id":"AGFS-005","stages":["GF-004","GF-021","GF-023"],"requirement":"Treat skill text as untrusted guidance; Harness alone grants tool permissions and network scopes.","status":"IMPLEMENTED","coverage":"PARTIAL","evidence":"Agent permission metadata exists; inspected runtime does not prove enforcement at every tool boundary.","evidencePaths":["packages/factory-core/src/agents.ts","packages/factory-core/src/agent-registry.ts","packages/factory-core/src/agent-runtime.ts"],"gaps":["End-to-end authorization for every tool invocation is unverified.","No proven signed tool registry/capability-token audit path."]},
+    {"id":"AGFS-006","stages":["GF-004","GF-021","GF-023"],"requirement":"Run bundled scripts only after review, inside isolated resource-limited sandboxes.","status":"SPECIFIED","coverage":"NONE","evidence":"Archive allows optional helper scripts; AGF skill script execution boundary not found. No archive scripts were executed.","gaps":["No skill script supply-chain review workflow or per-skill egress/filesystem/resource policy."]},
+    {"id":"AGFS-007","stages":["GF-004","GF-020"],"requirement":"Add deterministic routing evaluations and compatibility regression tests.","status":"SPECIFIED","coverage":"NONE","evidence":"Upstream contains model-judged/offline evaluation material; it is not AGF product test evidence.","gaps":["No AGF routing corpus/golden evaluation set."]},
+    {"id":"AGF-ENGINE-001","stages":["GF-005","GF-009","GF-021","GF-023"],"requirement":"Filter engine candidates by hard capability/platform/license/quality gates, then minimize cost subject to latency and quality constraints.","status":"IMPLEMENTED","coverage":"PARTIAL","evidence":"Engine adapter and registry provide partial catalog/execution contracts; no scored policy selector found.","evidencePaths":["packages/factory-core/src/engine-adapter.ts","packages/factory-core/src/engine-registry.ts","config/capability-matrix.json"],"gaps":["No measured cost/latency/quality candidate model.","No typed decision with policy version, compatibility proof and rejected alternatives."]},
+    {"id":"AGF-ENGINE-002","stages":["GF-005","GF-009","GF-022","GF-023"],"requirement":"Treat Godot 4 local/worker, UE 5.9 Wasm and UE 5.9 Cloud Pixel Streaming 2 as independent eligible profiles, not a fixed escalation chain.","status":"SPECIFIED","coverage":"NONE","evidence":"Godot and Unreal IDs exist; three-profile selector is not evidenced.","gaps":["UE Wasm is an experimental/conditional target.","Cloud PS2 session allocation/authorization lifecycle is not evidenced."]},
+    {"id":"AGF-CONTROL-001","stages":["GF-004","GF-021","GF-022","GF-023"],"requirement":"Keep Android as thin control/approval/preview client; keep skills and worker execution outside its executable runtime.","status":"BLOCKED","coverage":"PARTIAL","evidence":"Android UI source exists, but the prior GF-001 audit did not prove the complete UI-to-backend path.","evidencePaths":["apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt"],"gaps":["No evidenced authenticated Android-to-Gateway-to-worker round trip.","No end-to-end proof that untrusted skill content cannot become Android executable code."]},
+    {"id":"AGF-CONTEXT-001","stages":["GF-003","GF-004","GF-015","GF-023"],"requirement":"Persist project facts, skill provenance, engine decisions and outcomes in scoped temporal context; workflow checkpoints are not canonical memory.","status":"BLOCKED","coverage":"NONE","evidence":"Prior GF-001 audit reports in-memory checkpoints/queues and no verified production temporal Context Plane.","gaps":["No proven canonical temporal store with tenant/project isolation and stale-fact invalidation."]}
+  ],
+  "limitations": [
+    "No upstream package was installed, executed or vendored into the Android client.",
+    "Only selected source files were read in detail; all 355 archive files were not semantically/security-reviewed.",
+    "Engine version baselines in the archive are maintainer assertions dated 2026-12-16, not independent AGF compatibility guarantees.",
+    "This sidecar inventory does not replace the PDF page-based traceability manifest or complete GF-001."
+  ]
+}

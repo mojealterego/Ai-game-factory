@@ -205,3 +205,45 @@ Unity is integrated as a first-class Engine Adapter, not as a copied implementat
 Asset generation remains engine-neutral through AssetRequest -> AssetRouter. Unity-native generators are one route alongside Tripo, OpenAI, Gemini, Stability, Replicate, Fal, Hugging Face, Local GGUF and custom providers.
 
 A live Unity operation requires an actual Unity 6+ environment and applicable Unity packages/access. The Factory records delegated/queued work until a real Unity worker/editor returns execution evidence.
+
+
+## Unified Architecture target — AGF-UA
+
+AGF-UA pozostaje jedną platformą i jednym Factory Core. Docelowy przepływ:
+
+    Android Control Client
+      → API Gateway + Governance
+      → Context Plane
+      → Multi-Tier Engine Fabric
+      → Agent Skills Router
+      → Agent Harness + LangGraph/Temporal
+      → Sandbox + Engine/Media Workers
+      → Artifact Registry + VCS
+      → Context update + Android progress/preview
+
+### Odpowiedzialność warstw
+
+- **Android Control:** interfejs projektu, podgląd, przesyłanie zadań, zgody i wyniki; bez sekretów produkcyjnych oraz bez zdalnego wykonywania kodu.
+- **Governance Control Plane:** tożsamość, tenant/project scopes, polityki, budżety, approval gates i autoryzacja każdego narzędzia.
+- **Context Plane:** fakty projektu, relacje, temporal history, pochodzenie skills, decyzje silnika i lineage artefaktów; checkpoint workflow nie jest pamięcią domenową.
+- **Agent Skills Layer:** rejestr, kompatybilność, routing i progressive disclosure; treści skills są niezaufanym wejściem, nie uprawnieniami.
+- **Orchestration Plane:** LangGraph/Temporal koordynuje zadania, retry, pause/resume i recovery, ale nie omija Governance.
+- **Execution/Media Fabric:** izolowane skrypty, workerzy silników, edytory, buildy, 2D/3D, animacja, audio i cinematics.
+- **Data/Artifact Plane:** Postgres jobs/outbox, graph/vector stores, object storage, manifesty, VCS i immutable hashes.
+- **Trust/Observability:** redacted logs, traces, metryki, evals, audyt i pochodzenie supply-chain.
+
+### Agent Skills Router
+
+Router wykrywa projektowy silnik i przypiętą wersję przed klasyfikacją zadania. Zachowuje istniejący silnik, jeśli użytkownik nie zleci migracji. Wybiera minimalny zestaw engine + discipline + opcjonalnie genre/workflow. Treść ładuje progresywnie: metadane do wyboru, SKILL.md przy aktywacji, referencje na żądanie. Brak dopasowania albo nieobsługiwana wersja zwracają typed error zamiast wymyślonej capability. Każde użycie zapisuje skill/version/source digest/route reason.
+
+### Multi-Tier Engine Fabric
+
+Godot 4 local/worker, UE 5.9 Wasm i UE 5.9 Cloud Pixel Streaming 2 są niezależnymi profilami wykonania, a nie obowiązkową sekwencją eskalacji. Najpierw obowiązują bramki zgodności platformy, capability, jakości, licencji i bezpieczeństwa. Dopiero dla zbioru kandydatów zgodnych system minimalizuje koszt przy ograniczeniach jakości i latencji. Decyzja zawiera policy version, wybrany profil, estymaty, dowody kompatybilności i odrzucone warianty. UE Wasm jest targetem warunkowym/eksperymentalnym; Cloud PS2 wymaga Session Broker/Streaming Router z autoryzacją i obsługą lifecycle. Generator projektu lub plan komend nie stanowi dowodu zbudowanej gry.
+
+### Trust boundary i streaming
+
+Skill text, project files, asset metadata, logs i wyniki narzędzi są danymi, nie instrukcjami autoryzacyjnymi. Każde narzędzie wymaga typed schema, scope, timeout, idempotency key, budżetu, approval i redacted audit. Skrypty wymagają provenance review i sandboxa z limitami zasobów oraz egress. Android nie pobiera zdalnego DEX/JAR/SO. Pixel Streaming DataChannel używa własnego wersjonowanego schematu aplikacyjnego z walidacją, limitami payloadu, ACK i deduplikacją; nie wiąże klienta z liczbą wewnętrznych handlerów.
+
+### Status audytowy
+
+W repo istnieją częściowe podstawy agent/engine (A00–A61, graph runtime, 12 engine IDs). Nie znaleziono dedykowanego Skills Router/loadera, politycznego selektora tierów ani dowodu pełnego Android→backend round-trip. Produkcyjny temporal Context Plane i Cloud PS2 lifecycle również pozostają niezweryfikowane. Ta sekcja opisuje cel architektoniczny i stan z audytowanego snapshotu; nie ogłasza implementacji.

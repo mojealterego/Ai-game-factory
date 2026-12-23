@@ -133,3 +133,25 @@ W repo jest 17 modułów `*.test.ts` Factory Core. Dodano `scripts/run-factory-c
 npm run validate:gf001
 npm run test:gf001
 ```
+
+
+## 9. Uzupełnienie audytu — Agent Skills i AGF-UA (24.12.2026)
+
+Do GF-001 dodano osobną ewidencję archiwum, bez wciskania ZIP do page-based manifestu PDF:
+
+- źródło: awesome-gamedev-agent-skills-main.zip;
+- SHA-256: 95d4f43b7ea6c08a63bfb1bfd1efe34c1396d37584ab6f0d2996c161e8668496;
+- 355 plików, 584 wpisy ZIP, 0 symlinków;
+- 82 katalogowe skills + 1 router (83 pliki SKILL.md), 9 kategorii;
+- statyczna kontrola frontmatter: 82/82 zgodne;
+- licencja Apache-2.0 i NOTICE; dystrybucja wymaga zachowania atrybucji i osobnej kontroli pochodzenia zasobów.
+
+Przejrzano README, router, standard formatu skills, kompatybilność, baseline'y wersji, evals/README, evals/RESULTS, LICENSE i NOTICE. To nie jest pełny przegląd semantyczny/bezpieczeństwa wszystkich 355 plików; skrypty i evals z ZIP nie zostały uruchomione.
+
+Repo zawiera rejestr agentów A00–A61, grafowy runtime, typy permissions oraz rejestr 12 silników. Nie znaleziono jednak dedykowanego skills catalog/routera, progressive loadera, wersjonowanej macierzy skill↔engine ani selektora Multi-Tier. Metadane permissions są częściową podstawą, ale egzekwowanie autoryzacji na każdym wywołaniu narzędzia nie jest dowiedzione. Android UI istnieje, lecz pełny round-trip do backendu pozostaje niepotwierdzony.
+
+Dodano 11 rekordów wymagań do config/gf001-agent-skills-inventory.json. Godot 4, UE 5.9 Wasm i UE 5.9 Cloud Pixel Streaming 2 są niezależnymi kandydatami: najpierw twarde bramki platformy, funkcji, jakości, licencji i bezpieczeństwa, potem minimalizacja kosztu pod ograniczeniami latencji/jakości. Nie jest to sztywny łańcuch migracji silnika. Skills są danymi/instrukcjami, nie uprawnieniami; wykonanie narzędzi i skryptów pozostaje za Harness i sandboxem. Android nie może przyjmować zdalnego wykonywalnego DEX/JAR/SO.
+
+Nowy walidator ewidencji ma 8 testów Node.js node:test; lokalne uruchomienie na Node 22.16.0: 8/8 PASS. Są to testy walidatora z kontrolowanym fixture ścieżek, a nie testy całego produktu ani dowód działania routingu. Nie uruchomiono pełnego npm run validate:gf001 na checkout całego repo i nie uruchomiono ponownie 17 testów Factory Core.
+
+Pliki źródłowe i wyniki: docs/GF-001-AGENT-SKILLS-ASSESSMENT.md, config/gf001-agent-skills-inventory.json, scripts/validate-gf001-agent-skills.mjs i scripts/validate-gf001-agent-skills.test.mjs. Status GF-001 pozostaje W TOKU; nie rozpoczynać GF-002.
