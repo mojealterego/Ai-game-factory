@@ -162,3 +162,78 @@ Dla każdego wskazanego dostawcy należy utrwalić: oficjalny URL, datę weryfik
 ## 11. Następny krok GF-001
 
 Włączyć wszystkie identyfikatory z tej macierzy do pełnej macierzy repozytorium i sprawdzić, czy istniejące pliki/kod/testy je realizują. Następnie wykazać luki i konflikty z wcześniejszymi wymaganiami. Nie rozpoczynać GF-002 ani nie oznaczać GF-001 jako zakończonego bez audytu repozytorium i testowalnej macierzy.
+
+
+## 12. Nowe źródła: Quantic Dream, MCP/CI-CD, film i animacja
+
+### 12.1 Inwentarz i integralność
+
+| Źródło | Zakres | SHA-256 | Status |
+|---|---|---|---|
+| `Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf` | 11 stron; MCP, CI/CD, Godot/Unity/Unreal, historia i wzorce technologiczne Quantic Dream, performance capture, Vulkan, rozproszone zespoły | `ffaf8ad223cbc0fe458e07a46ca8c18ea032a7abab6b0479835c17ca09f5db9e` | SOURCE_REQUIREMENT / RESEARCH |
+| `01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf` | 8 stron; gatunki animacji, role filmowe, fazy produkcji, animacja 2D/3D, cutscenki, diagramy pipeline i zespołów | `9a13c3c624475d623fc07561db01e8879c523902bc7ca8f8b7d5ea03590092e2` | SOURCE_REQUIREMENT / RESEARCH |
+
+### 12.2 Ekstrakcja wymagań — QD/MCP/CI-CD
+
+- MCP zapewnia warstwę narzędziową zrozumiałą dla agentów; gRPC nadal pozostaje użytecznym transportem usługowym. Wymagany jest adapter/bridge, a nie założenie o całkowitym zastąpieniu gRPC.
+- Integracje silnikowe: unity-mcp, unreal-mcp-cli/Unreal-MCP, cli-anything-godot i lokalny/custom MCP server — kandydaci do weryfikacji, nie zatwierdzone zależności.
+- Godot: headless CLI, kontenery OCI/Docker, profile GDScript i C#/.NET, testy GdUnit/WAT/GUT i raporty JUnit XML.
+- Unity: headless CLI i API edytora; automatyzacja scen, hierarchii i assetów przez adapter.
+- Unreal: plugin edytora + sidecar, kompilacja C++, Node.js CLI, ewentualny .NET SDK dla komponentów mostu; kontrola zgodności binarnej pluginu z edytorem.
+- CI/CD: Configuration-as-Code, build chains, izolowane worker images, toolchain pinning, test reports, cache, artifact upload i deployment.
+- OAuth device flow i lokalny/custom server; tokeny krótkotrwałe i ograniczone scope.
+- Wymagania display server (X11/Wayland) i GPU muszą być deklarowane dla zadań GUI; headless worker nie może udawać GUI.
+- Przykładowe wersje/obrazy z dokumentu (np. Godot CI 4.2.1, Node 20.19/22.12) wymagają ponownej weryfikacji przed użyciem.
+- Wzorzec portowania Detroit na Vulkan uzasadnia testowalne backendy renderowania i optymalizację, ale nie dowodzi, że Factory powinno wymuszać Vulkan.
+
+### 12.3 Ekstrakcja wymagań — performance capture i technologia AAA
+
+- Performance capture łączy body, face i voice z synchronizacją/timecode.
+- ROM (Range of Motion) stanowi zestaw danych referencyjnych dla zakresów ekspresji twarzy.
+- Capture cleanup musi obsługiwać okluzję, jitter, utratę markerów, błędy kalibracji i brakujące próbki.
+- Retargeting, rigging, deformacje twarzy, eye gaze, mruganie, lip-sync, cloth/hair/secondary motion są osobnymi operacjami pipeline.
+- Surowe dane muszą pozostać niezmienione; korekty i estymacje są przechowywane jako wersjonowane pochodne.
+- Rendering PBR, fizyczne oświetlenie, shadery, volumetrics i backendy graficzne wymagają testów porównawczych oraz budżetów per platforma.
+- Wewnętrzny silnik Quantic Dream jest zamkniętym przykładem. Nie zakładać dostępu do jego kodu, API, assetów ani dokładnej architektury.
+- Organizacja Paryż/Montreal jest przykładem rozdzielenia odpowiedzialności artystycznej/capture i multiplayer/technologii; Factory modeluje kompetencje i ownership, a nie kopiuje niepotwierdzonych szczegółów organizacyjnych.
+
+### 12.4 Ekstrakcja wymagań — film, animacja i cutscenki
+
+- Kategorie: fantasy/baśń, przygoda, komedia, edukacja, antropomorficzne, science-fiction, musical, mystery, superbohaterskie, sezonowe; dla dorosłych także satyra, dramat psychologiczny, horror/thriller, cyberpunk, romans/erotyka, eksperymentalne i dokumentalno-animowane.
+- Klasyfikacja jest wieloosiowa i nie może utożsamiać gatunku z wiekiem/ratingiem.
+- Fazy: preprodukcja, produkcja, postprodukcja i dystrybucja.
+- Role: producent, production manager, reżyser/creative director, scenarzysta, storyboard artist, art director, operator/layout, sound designer, composer, animator, technical animator, background artist, modeler, VFX/CFX, editor, colorist, sound postproduction i executive producer.
+- Dodatkowe role: pedagogical consultant i child-audience researcher dla odpowiednich produkcji.
+- Animacja 2D/3D: storyboard, animatic, character/environment design, modelowanie, rigging, keyframe, lighting, rendering i montaż.
+- Cutscenki: scenariusz w kontekście gry, storyboard/animatic, mocap body/face, retargeting, engine integration, audio, VFX/lighting/debugging i final build.
+- Narzędzia wymienione w źródle: Celtx/Final Draft, Toon Boom, Adobe Animate, Blender, Maya, MotionBuilder, 3ds Max, Unreal/Unity Sequencer, Logic/Pro Tools/Audacity, FMOD/Wwise, Premiere/After Effects/DaVinci Resolve, render farm.
+- Narzędzia są przykładami z raportu; ich obecność w katalogu nie oznacza zakupu, licencji, integracji ani aktualnego wsparcia.
+
+### 12.5 Macierz traceability
+
+| ID | Wymaganie | Etap | Źródło | Status |
+|---|---|---|---|---|
+| QD-MCP-001 | MCP tools/resources i typed capability contract | GF-004, GF-009 | PDF 1, s. 2 | SPECIFIED |
+| QD-CI-002 | Headless engine workers i profile Godot/Unity/Unreal | GF-009, GF-023 | PDF 1, s. 2–4 | SPECIFIED |
+| QD-CI-003 | OCI workers, toolchain pinning, Configuration-as-Code, JUnit XML | GF-020, GF-023 | PDF 1, s. 2–3 | SPECIFIED |
+| QD-SEC-004 | OAuth device flow, local/custom server i scope tokenów | GF-021 | PDF 1, s. 4 | SPECIFIED |
+| QD-UE-005 | Unreal sidecar/plugin i kompatybilność binarna | GF-009 | PDF 1, s. 3–4 | SPECIFIED |
+| QD-ANIM-006 | Body/face/voice performance capture, ROM i timecode | GF-017 | PDF 1, s. 5–6 | SPECIFIED |
+| QD-ANIM-007 | Capture cleanup, okluzja, jitter, marker loss i kalibracja | GF-017 | PDF 1, s. 5–6 | SPECIFIED |
+| QD-RENDER-008 | PBR, oświetlenie, Vulkan i testy portowania | GF-009, GF-020 | PDF 1, s. 6–7 | SPECIFIED |
+| QD-ORG-009 | Rozdzielenie ownership art/capture i multiplayer/tech | GF-016, GF-023 | PDF 1, s. 9 | RESEARCH |
+| FILM-001 | Wieloosiowa taksonomia film/animacja i rating | GF-016 | PDF 2, s. 1–3 | SPECIFIED |
+| FILM-002 | Role i odpowiedzialności zespołów produkcyjnych | GF-016 | PDF 2, s. 3–6 | SPECIFIED |
+| FILM-003 | Preproduction/production/postproduction pipeline | GF-016–GF-018 | PDF 2, s. 6–8 | SPECIFIED |
+| FILM-004 | 2D/3D animation, rigging, keyframe i rendering | GF-016–GF-018 | PDF 2, s. 4, 6–8 | SPECIFIED |
+| FILM-005 | Cutscene pipeline z mocap, retargeting i engine integration | GF-007, GF-017, GF-018 | PDF 2, s. 5–8 | SPECIFIED |
+| FILM-006 | Audio postproduction, dubbing, Foley, mix/master | GF-013, GF-018 | PDF 2, s. 4–8 | SPECIFIED |
+| FILM-007 | VFX/CFX, compositing, color grading i QC | GF-018, GF-020 | PDF 2, s. 4–8 | SPECIFIED |
+| FILM-008 | Wiek odbiorcy, pedagogical review i content suitability | GF-016, GF-021 | PDF 2, s. 1–3, 5 | SPECIFIED |
+
+### 12.6 Analiza diagramów i tabel z PDF
+
+- PDF 1, strona 3: tabela porównuje Unity/unity-mcp, Godot/cli-anything-godot oraz Unreal/unreal-mcp-cli, wraz z profilami CI/CD i językami. W roadmapie odwzorowano ją jako trzy oddzielne profile adapterów, a nie jeden generyczny worker.
+- PDF 2, strony 5–6: tabela mapuje role filmu tradycyjnego, animacji dziecięcej i cutscenek; posłużyła do rozszerzenia modelu ról/kompetencji.
+- PDF 2, strona 7: tabela zestawia narzędzia według faz produkcji; została odwzorowana jako kandydaci do katalogu narzędzi i profile pipeline.
+- PDF 2, strony 7–8: diagramy pokazują osobny pipeline filmu animowanego, animacji dziecięcej, cutscenki i strukturę zespołu. Zachowujemy te pipeline'y jako odrębne workflow profiles.
