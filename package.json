@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "typecheck:factory-core": "tsc -p tsconfig.factory-core.json --noEmit"
+    "typecheck:factory-core": "tsc -p tsconfig.factory-core.json --noEmit",
+    "validate:gf001": "node scripts/validate-gf001-traceability.mjs",
+    "test:gf001": "node --test scripts/validate-gf001-traceability.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.2"
