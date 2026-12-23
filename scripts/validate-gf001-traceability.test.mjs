@@ -138,3 +138,24 @@ test("rejects a legacy audit status without code, tests and execution evidence",
   const result = validateTraceability(manifest, validationOptions);
   assert.ok(result.errors.some(error => error.includes("audited legacy entry requires implementation file references")));
 });
+
+test("rejects a single backslash in a repository path", () => {
+  const manifest = validManifest();
+  manifest.requirements[0].files = ["src\\\\outside.ts"];
+  const result = validateTraceability(manifest, validationOptions);
+  assert.ok(result.errors.some(error => error.includes("unsafe file path")));
+});
+
+test("rejects a legacy entry whose register path is not canonical", () => {
+  const manifest = validManifest();
+  manifest.legacySourceRegister.entries[0].registerPath = "docs/other.md";
+  const result = validateTraceability(manifest, validationOptions);
+  assert.ok(result.errors.some(error => error.includes("registerPath must match")));
+});
+
+test("rejects an invalid legacy source page locator status", () => {
+  const manifest = validManifest();
+  manifest.legacySourceRegister.entries[0].sourcePageLocatorStatus = "PAGE_VERIFIED";
+  const result = validateTraceability(manifest, validationOptions);
+  assert.ok(result.errors.some(error => error.includes("invalid sourcePageLocatorStatus")));
+});
