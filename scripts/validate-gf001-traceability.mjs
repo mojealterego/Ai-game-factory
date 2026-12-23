@@ -41,7 +41,7 @@ function expandRanges(ranges, pageCount, label, errors) {
 }
 
 function isSafeRepositoryPath(candidate) {
-  if (typeof candidate !== "string" || candidate.length === 0 || candidate.includes("\\\\") || candidate.startsWith("/")) return false;
+  if (typeof candidate !== "string" || candidate.length === 0 || candidate.includes("\\") || candidate.startsWith("/")) return false;
   const segments = candidate.split("/");
   return segments.every(segment => segment && segment !== "." && segment !== "..");
 }
