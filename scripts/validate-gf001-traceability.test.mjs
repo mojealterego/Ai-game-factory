@@ -141,7 +141,7 @@ test("rejects a legacy audit status without code, tests and execution evidence",
 
 test("rejects a single backslash in a repository path", () => {
   const manifest = validManifest();
-  manifest.requirements[0].files = ["src\\\\outside.ts"];
+  manifest.requirements[0].files = ["src" + String.fromCharCode(92) + "outside.ts"];
   const result = validateTraceability(manifest, validationOptions);
   assert.ok(result.errors.some(error => error.includes("unsafe file path")));
 });
