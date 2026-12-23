@@ -55,4 +55,4 @@ export async function runHuggingFaceHubContractTests(): Promise<void> {
   assert(result.stages.length === 11, "all 11 stages must be recorded");
 }
 
-void runHuggingFaceHubContractTests();
+await runHuggingFaceHubContractTests();
