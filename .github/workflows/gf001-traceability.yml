@@ -1,0 +1,41 @@
+name: GF-001 Traceability
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "config/gf001-traceability.json"
+      - "scripts/validate-gf001-traceability.mjs"
+      - "scripts/validate-gf001-traceability.test.mjs"
+      - "docs/GF-001-AUDIT.md"
+      - "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md"
+      - "ROADMAP.md"
+      - ".github/workflows/gf001-traceability.yml"
+  pull_request:
+    paths:
+      - "config/gf001-traceability.json"
+      - "scripts/validate-gf001-traceability.mjs"
+      - "scripts/validate-gf001-traceability.test.mjs"
+      - "docs/GF-001-AUDIT.md"
+      - "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md"
+      - "ROADMAP.md"
+      - ".github/workflows/gf001-traceability.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  traceability:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate source matrix and repository references
+        run: npm run validate:gf001
+      - name: Test traceability validator
+        run: npm run test:gf001
