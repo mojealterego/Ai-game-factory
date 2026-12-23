@@ -1,0 +1,1455 @@
+{
+  "schemaVersion": 1,
+  "repository": "mojealterego/Ai-game-factory",
+  "branch": "main",
+  "auditedCommit": "d61543eee330608d2355ab729a64dcb4233db900",
+  "auditDate": "2026-12-23",
+  "activeStage": "GF-001",
+  "sourceCoverageRule": "Every page of every provided source PDF must be represented by at least one requirement or source-claim row.",
+  "statusLegend": {
+    "SPECIFIED": "Requirement is documented; no relevant implementation is evidenced.",
+    "IMPLEMENTED": "Some code exists, but declared implementationCoverage is only the observed scope, not full product completion.",
+    "TESTED": "The referenced tests were executed successfully and evidence is recorded.",
+    "INTEGRATED": "The capability is wired into the running product and integration evidence is recorded.",
+    "BLOCKED": "A concrete missing dependency, source, runtime or authorization prevents verification or implementation.",
+    "DEFERRED": "Explicitly postponed by product decision."
+  },
+  "sources": [
+    {
+      "id": "GBSP3",
+      "title": "Architektura Game Builder Studio PRO (3).pdf",
+      "pageCount": 28,
+      "reviewedPageRanges": [
+        [
+          1,
+          28
+        ]
+      ],
+      "claimClass": "ARCHITECTURE_AND_TECHNICAL_CLAIMS"
+    },
+    {
+      "id": "OGEN2027",
+      "title": "Przełomowy Game Builder 2027.pdf",
+      "pageCount": 21,
+      "reviewedPageRanges": [
+        [
+          1,
+          21
+        ]
+      ],
+      "claimClass": "PRODUCT_ARCHITECTURE_MARKET_LEGAL_AND_KPI_CLAIMS"
+    },
+    {
+      "id": "OMNIFORGE",
+      "title": "Uniwersalny Game Builder Wszystkich Silników.pdf",
+      "pageCount": 28,
+      "reviewedPageRanges": [
+        [
+          1,
+          28
+        ]
+      ],
+      "claimClass": "INTEGRATION_ARCHITECTURE_BENCHMARK_AND_LEGAL_CLAIMS"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "GBSP3-001",
+      "sourceId": "GBSP3",
+      "pages": [
+        1,
+        2
+      ],
+      "mappedStages": [
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Tiered local/hybrid/cloud production architecture; Android control plane separated from GPU compute plane; gRPC/Protobuf for control and WebRTC for interactive streaming.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "packages/factory-core/src/factory-execution-runtime.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "Observed Android UI and local execution abstractions do not establish remote gRPC/WebRTC control or three-tier production orchestration.",
+      "blockers": [
+        "No cloud compute plane or gRPC/WebRTC runtime was found in the repository tree."
+      ]
+    },
+    {
+      "id": "GBSP3-002",
+      "sourceId": "GBSP3",
+      "pages": [
+        4,
+        5,
+        6
+      ],
+      "mappedStages": [
+        "GF-022"
+      ],
+      "requirement": "37-module Gradle monorepo with Clean Architecture, convention plugins, version catalog, protobuf contracts, Hilt and API/implementation feature boundaries.",
+      "claimType": "ARCHITECTURE",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "apps/android-native/settings.gradle.kts",
+        "apps/android-native/build.gradle.kts",
+        "apps/android-native/app/build.gradle.kts",
+        "android-native/settings.gradle.kts",
+        "android-native/build.gradle.kts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The repository contains two independent small Android Gradle roots, not the described 37-module monorepo; no Gradle wrapper or version catalog is present.",
+      "blockers": [
+        "No 37-module structure or generated protobuf contract tree."
+      ]
+    },
+    {
+      "id": "GBSP3-003",
+      "sourceId": "GBSP3",
+      "pages": [
+        3
+      ],
+      "mappedStages": [
+        "GF-020",
+        "GF-022"
+      ],
+      "requirement": "Android memory and thermal control using MemoryBudgetManager, ADPF Thermal API and SystemHealthManager, with load shedding and tier switching.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "apps/android-native/app/build.gradle.kts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The Android app screen is a local-state demo; no MemoryBudgetManager, ADPF controller or SystemHealthManager implementation was found.",
+      "blockers": [
+        "No corresponding Android service/repository implementation was found."
+      ]
+    },
+    {
+      "id": "GBSP3-004",
+      "sourceId": "GBSP3",
+      "pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-008",
+        "GF-022"
+      ],
+      "requirement": "Typed shared domain models and modular app/core feature boundaries for projects, scenes, agents, audio, cutscenes, assets, compliance and costs.",
+      "claimType": "ARCHITECTURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/contracts.ts",
+        "packages/factory-core/src/state.ts",
+        "packages/factory-core/src/game-dna.ts",
+        "packages/factory-core/src/narrative.ts",
+        "packages/factory-core/src/audio.ts",
+        "packages/factory-core/src/three-d-asset-factory.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts",
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Typed domain contracts and workflow specifications exist, but there is no canonical versioned Game IR or the described Android module decomposition.",
+      "blockers": [
+        "Game IR round-trip and full multi-module Android integration are not evidenced."
+      ]
+    },
+    {
+      "id": "GBSP3-005",
+      "sourceId": "GBSP3",
+      "pages": [
+        13,
+        14,
+        15,
+        16
+      ],
+      "mappedStages": [
+        "GF-004",
+        "GF-023"
+      ],
+      "requirement": "Durable multi-agent production workflows using supervisor/specialist graphs, Temporal activities, A2A delegation, resumable HITL and object references instead of large workflow payloads.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/agents.ts",
+        "packages/factory-core/src/task-queue.ts",
+        "packages/factory-core/src/approvals.ts",
+        "packages/factory-core/src/factory-execution-runtime.ts",
+        "packages/factory-core/src/checkpoints.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/factory-execution-runtime.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Agent graph execution, task queue, approvals and in-memory checkpoints exist; the workflow is not shown to be Temporal-backed or durable across process restart.",
+      "blockers": [
+        "No Temporal worker, durable activity store or A2A service was found."
+      ]
+    },
+    {
+      "id": "GBSP3-006",
+      "sourceId": "GBSP3",
+      "pages": [
+        15,
+        16
+      ],
+      "mappedStages": [
+        "GF-021"
+      ],
+      "requirement": "Secure MCP Actions Runtime with pinned signed tool schemas, per-server trust boundaries, sanitization, capability gates, sandboxing and append-only SIEM.",
+      "claimType": "SECURITY",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/permissions.ts",
+        "packages/factory-core/src/approvals.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Permission checks, project isolation, secret references, license checks and approval gates are present; signed MCP schema verification, OAuth resource-server policy, sanitizer, SIEM store and Firecracker are not.",
+      "blockers": [
+        "No MCP Actions Runtime service or signed schema registry was found."
+      ]
+    },
+    {
+      "id": "GBSP3-007",
+      "sourceId": "GBSP3",
+      "pages": [
+        16,
+        17
+      ],
+      "mappedStages": [
+        "GF-013"
+      ],
+      "requirement": "Polish/multilingual voice direction, voice casting, phonetic timing, 2D/3D lip-sync, consent and commercial voice licensing.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/audio.ts",
+        "packages/factory-core/src/audio-provider-router.ts",
+        "packages/adapters/elevenlabs-audio/index.ts",
+        "packages/factory-core/src/provenance.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "Audio/dubbing data contracts and an ElevenLabs transport adapter exist; no Rhubarb/Cue/Audio2Face worker, voice consent workflow or end-to-end lip-sync evidence was found.",
+      "blockers": [
+        "No actual audio worker execution or voice consent registry."
+      ]
+    },
+    {
+      "id": "GBSP3-008",
+      "sourceId": "GBSP3",
+      "pages": [
+        17
+      ],
+      "mappedStages": [
+        "GF-007",
+        "GF-017",
+        "GF-018"
+      ],
+      "requirement": "Cinematic production pipeline with OpenUSD scene descriptions, Sequencer, MetaHuman animation, camera blocking and Movie Render Graph automation.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/narrative.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Narrative scenes, dialogue, camera cues and continuity validation exist; there is no demonstrated Unreal Sequencer/MRG or OpenUSD automation.",
+      "blockers": [
+        "No live Unreal editor or render worker was found."
+      ]
+    },
+    {
+      "id": "GBSP3-009",
+      "sourceId": "GBSP3",
+      "pages": [
+        17,
+        18
+      ],
+      "mappedStages": [
+        "GF-013",
+        "GF-018"
+      ],
+      "requirement": "Low-latency Android audio runtime using Oboe/AAudio, strict real-time callback rules, spatial sound and export to Wwise/FMOD/MetaSounds.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "packages/factory-core/src/audio.ts",
+        "packages/factory-core/src/audio-provider-router.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "Audio pipeline contracts exist in TypeScript, but there is no Android C++/Oboe source, middleware binding or real-time audio test.",
+      "blockers": [
+        "No native Oboe implementation or audio middleware export is present."
+      ]
+    },
+    {
+      "id": "GBSP3-010",
+      "sourceId": "GBSP3",
+      "pages": [
+        18,
+        19
+      ],
+      "mappedStages": [
+        "GF-010",
+        "GF-011",
+        "GF-012"
+      ],
+      "requirement": "3D asset pipeline covering generation, cleanup, retopology, UV/PBR, rigging, animation, LOD, collisions, KTX2 and target-engine validation.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/three-d-asset-factory.ts",
+        "packages/factory-core/src/asset-pipeline.ts",
+        "packages/factory-core/src/three-d-pipeline.ts",
+        "packages/factory-core/src/assets.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "A staged 3D asset job model and mobile optimization planning are implemented; external preprocessing, KTX2/Draco execution and target-editor validation are not proven.",
+      "blockers": [
+        "A plan and artifact metadata validator are not equivalent to executing the full asset toolchain."
+      ]
+    },
+    {
+      "id": "GBSP3-011",
+      "sourceId": "GBSP3",
+      "pages": [
+        19,
+        20
+      ],
+      "mappedStages": [
+        "GF-003",
+        "GF-015",
+        "GF-022"
+      ],
+      "requirement": "Large-asset VCS and Android transfer workflow using cloud-side Diversion/Perforce/Git LFS, UIDT, resumable transfer and legacy fallback.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/github-git.ts",
+        "packages/factory-core/src/android-control-center.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/github-git.test.ts",
+        "packages/factory-core/src/android-control-center.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "GitHub repository operations and an Android control-center model exist; no Diversion/Perforce integration, UIDT JobService, large-asset chunk transfer or resume-on-device implementation was found.",
+      "blockers": [
+        "No UIDT service or cloud VCS adapter was found."
+      ]
+    },
+    {
+      "id": "GBSP3-012",
+      "sourceId": "GBSP3",
+      "pages": [
+        20,
+        21
+      ],
+      "mappedStages": [
+        "GF-021"
+      ],
+      "requirement": "Secrets, ZDR/privacy, data residency and rights compliance; AIBOM/provenance ledger for generated assets and human edits.",
+      "claimType": "LEGAL_AND_SECURITY",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/provenance.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Secret references, license records and basic asset provenance exist; provider-specific ZDR enforcement, BFF gateway, residency policy and complete AIBOM are not proven.",
+      "blockers": [
+        "Policy concepts are not equivalent to verified provider contracts or legal compliance."
+      ]
+    },
+    {
+      "id": "GBSP3-013",
+      "sourceId": "GBSP3",
+      "pages": [
+        21,
+        22
+      ],
+      "mappedStages": [
+        "GF-020",
+        "GF-023"
+      ],
+      "requirement": "Cloud cost governance with budgets, model routing, prompt caching, GPU autoscaling, checkpointed spot workloads, egress accounting and latency/cost telemetry.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/build-farm.ts",
+        "packages/factory-core/src/cloud-workers.ts",
+        "packages/factory-core/src/provider-router.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "Build-farm/worker and provider routing abstractions exist; no evidenced KEDA autoscaler, prompt cache accounting, egress telemetry or p50/p95/p99 cost observability for the described stack.",
+      "blockers": [
+        "No live cloud GPU fleet or cost telemetry integration was found."
+      ]
+    },
+    {
+      "id": "GBSP3-014",
+      "sourceId": "GBSP3",
+      "pages": [
+        22,
+        23
+      ],
+      "mappedStages": [
+        "GF-020",
+        "GF-022",
+        "GF-024"
+      ],
+      "requirement": "CI/CD build and release gates including Android ARM64, 16 KB native alignment audit, tests, macrobenchmarks, signing and Play release checks.",
+      "claimType": "CI",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        ".github/workflows/android-build.yml",
+        ".github/workflows/factory-build.yml",
+        ".github/workflows/factory-apk-artifact.yml",
+        ".github/workflows/factory-core-ci.yml",
+        ".github/workflows/factory-core-typecheck.yml",
+        "apps/android-native/app/build.gradle.kts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "Android build workflows and TypeScript typecheck workflow exist; no test execution in CI, no 16 KB ELF audit, no macrobenchmark or signed release compliance gate was found.",
+      "blockers": [
+        "The available Android workflows target apps/android-native only."
+      ]
+    },
+    {
+      "id": "GBSP3-015",
+      "sourceId": "GBSP3",
+      "pages": [
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "mappedStages": [
+        "GF-001"
+      ],
+      "requirement": "Trace and qualify every external claim, source, SDK version, provider price, benchmark and policy date cited by the architecture document.",
+      "claimType": "SOURCE_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "ROADMAP.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "Bibliography and claim references were preserved in the user-provided PDF; each time-sensitive/vendor claim still needs source-level verification before adoption.",
+      "blockers": [
+        "The bibliography alone is not verification of the cited claims."
+      ]
+    },
+    {
+      "id": "OGEN-001",
+      "sourceId": "OGEN2027",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-006",
+        "GF-024"
+      ],
+      "requirement": "Neuro-symbolic Game Builder concept with one deterministic runtime, canonical intermediate representation, formal checks and sovereign offline cartridge.",
+      "claimType": "ARCHITECTURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/game-dna.ts",
+        "packages/factory-core/src/contracts.ts",
+        "packages/factory-core/src/narrative.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "GameDNA and narrative contracts exist, but no canonical compiler IR, deterministic runtime contract or .oxg cartridge implementation is evidenced.",
+      "blockers": [
+        "Product concept must not be presented as a delivered runtime."
+      ]
+    },
+    {
+      "id": "OGEN-002",
+      "sourceId": "OGEN2027",
+      "pages": [
+        5,
+        6
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-006",
+        "GF-020"
+      ],
+      "requirement": "Omega-X-Evolution source audit of engine, proof kernel, native model runtime, swarm, BFT and WIT interfaces, including execution of supplied verification scripts.",
+      "claimType": "SOURCE_AUDIT",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "ROADMAP.md",
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The PDF explicitly states only an archive path/size inventory was available, not source contents; the current AI Game Factory tree does not contain those Omega-X-Evolution modules.",
+      "blockers": [
+        "Source archive code and reproducible verification outputs are unavailable in this repository audit."
+      ]
+    },
+    {
+      "id": "OGEN-003",
+      "sourceId": "OGEN2027",
+      "pages": [
+        6,
+        7,
+        8
+      ],
+      "mappedStages": [
+        "GF-014",
+        "GF-021"
+      ],
+      "requirement": "Exact model revision/hash/license allowlist; block non-commercial or territory-restricted weights from production and quarantine unknown licenses.",
+      "claimType": "SECURITY",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/model-factory.ts",
+        "packages/factory-core/src/provenance.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts",
+        "packages/factory-core/src/model-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Model/license records and a check blocking unreviewed licenses exist; a complete immutable allowlist keyed by weight revision/hash and jurisdiction is not evidenced.",
+      "blockers": [
+        "A generic license record is not a full model supply-chain registry."
+      ]
+    },
+    {
+      "id": "OGEN-004",
+      "sourceId": "OGEN2027",
+      "pages": [
+        8,
+        9,
+        10
+      ],
+      "mappedStages": [
+        "GF-010",
+        "GF-011",
+        "GF-012",
+        "GF-014"
+      ],
+      "requirement": "Photo/text-to-world pipeline with depth and geometry reconstruction, deterministic gameplay conversion, physical collision proxy and local model execution.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/three-d-asset-factory.ts",
+        "packages/factory-core/src/model-factory.ts",
+        "packages/factory-core/src/huggingface-hub.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/three-d-asset-factory.test.ts",
+        "packages/factory-core/src/model-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Asset planning and model/provider abstractions exist; no verified photo-to-playable-world pipeline, local depth reconstruction or world-model extraction was found.",
+      "blockers": [
+        "No reproducible photo-to-game runtime benchmark exists."
+      ]
+    },
+    {
+      "id": "OGEN-005",
+      "sourceId": "OGEN2027",
+      "pages": [
+        10,
+        11,
+        12
+      ],
+      "mappedStages": [
+        "GF-004",
+        "GF-008",
+        "GF-022"
+      ],
+      "requirement": "Mobile creator studio, project hub, native IDE and tier-aware workflows with human creative veto and agent supervision.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "packages/factory-core/src/android-control-center.ts",
+        "packages/factory-core/src/agent-runtime.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/android-control-center.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Compose UI and Android control-center abstractions exist; the screen actions currently change local UI state and are not connected to Factory Core or a backend.",
+      "blockers": [
+        "No end-to-end mobile-to-factory command path was found."
+      ]
+    },
+    {
+      "id": "OGEN-006",
+      "sourceId": "OGEN2027",
+      "pages": [
+        10,
+        11
+      ],
+      "mappedStages": [
+        "GF-004",
+        "GF-006",
+        "GF-007"
+      ],
+      "requirement": "Specialist agent roles, supervisor, review loop, approvals and testable deterministic task delegation.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/agents.ts",
+        "packages/factory-core/src/agent-registry.ts",
+        "packages/factory-core/src/approvals.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/no-code-agent-builder.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Agent role/runtime/approval building blocks are present; the complete 175-role studio and durable distributed orchestration are not evidenced.",
+      "blockers": [
+        "The PDF's role count and multi-agent performance targets remain source claims."
+      ]
+    },
+    {
+      "id": "OGEN-007",
+      "sourceId": "OGEN2027",
+      "pages": [
+        12,
+        13
+      ],
+      "mappedStages": [
+        "GF-020",
+        "GF-022",
+        "GF-024"
+      ],
+      "requirement": "CI pipeline that verifies project AST/formal invariants, headless gameplay, collision and economy, then builds Android/PC/WebGPU/WASI and signs .oxg.",
+      "claimType": "CI",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        ".github/workflows/factory-build.yml",
+        ".github/workflows/android-build.yml",
+        "packages/factory-core/src/qa.ts",
+        "packages/factory-core/src/build-orchestrator.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/qa.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Current Actions include Android build and typecheck paths; they do not evidence cross-platform WASI/WebGPU builds, formal proofs or signed cartridge production.",
+      "blockers": [
+        "Current workflows are not a full multi-target cartridge release pipeline."
+      ]
+    },
+    {
+      "id": "OGEN-008",
+      "sourceId": "OGEN2027",
+      "pages": [
+        12
+      ],
+      "mappedStages": [
+        "GF-024"
+      ],
+      "requirement": "Offline .oxg cartridge with WASI/WIT logic, native slices, deterministic seed data, asset manifests, SHA3-256/C2PA provenance and save migration.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "packages/factory-core/src/provenance.ts",
+        "packages/factory-core/src/build-manifest.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "There is no .oxg parser, packer, WASI/WIT runtime, signature verifier or cartridge migration implementation in the repository tree.",
+      "blockers": [
+        "A provenance record interface does not implement a cartridge format."
+      ]
+    },
+    {
+      "id": "OGEN-009",
+      "sourceId": "OGEN2027",
+      "pages": [
+        13,
+        14
+      ],
+      "mappedStages": [
+        "GF-024"
+      ],
+      "requirement": "Creator-to-player growth, browser link play, Fork World remix, D2C marketplace and proposed 92% creator net revenue model.",
+      "claimType": "BUSINESS_MODEL",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "ROADMAP.md",
+        "docs/MASTER-SPEC.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "This is a product/business proposal and modeled economics, not an implemented marketplace or payment settlement flow.",
+      "blockers": [
+        "Revenue split and cost assumptions require commercial and payment-provider validation."
+      ]
+    },
+    {
+      "id": "OGEN-010",
+      "sourceId": "OGEN2027",
+      "pages": [
+        14,
+        15,
+        16
+      ],
+      "mappedStages": [
+        "GF-021",
+        "GF-024"
+      ],
+      "requirement": "Compliance-by-design for EU AI Act, Steam, Google Play and Apple; disclosure/reporting, rights ledger, child safety and performer consent.",
+      "claimType": "LEGAL_AND_SECURITY",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/provenance.ts",
+        "packages/factory-core/src/approvals.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Some rights/provenance/approval primitives exist; there are no complete store disclosure flows, moderation/report UX, child-safety review or platform release attestations.",
+      "blockers": [
+        "PDF legal interpretations and dates need independent official-source verification before implementation."
+      ]
+    },
+    {
+      "id": "OGEN-011",
+      "sourceId": "OGEN2027",
+      "pages": [
+        16,
+        17
+      ],
+      "mappedStages": [
+        "GF-006",
+        "GF-020"
+      ],
+      "requirement": "Acceptance gates for NavMesh/collision, zero softlocks, frame time, RSS, audio loudness, provenance and license allowlists.",
+      "claimType": "TEST_STRATEGY",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/qa.ts",
+        "packages/factory-core/src/narrative.ts",
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/three-d-asset-factory.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/qa.test.ts",
+        "packages/factory-core/src/narrative.test.ts",
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Narrative continuity, asset-planning and selected security/QA checks exist; no formal proof suite or device-based FPS/RSS/thermal evidence is present.",
+      "blockers": [
+        "No runtime device benchmark has been attached to this commit."
+      ]
+    },
+    {
+      "id": "OGEN-012",
+      "sourceId": "OGEN2027",
+      "pages": [
+        17,
+        18
+      ],
+      "mappedStages": [
+        "GF-001"
+      ],
+      "requirement": "Treat 2027 quarter-by-quarter schedule, numerical KPI, cost and market-size figures as target hypotheses requiring reproducible proof.",
+      "claimType": "KPI_AND_MARKET_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "ROADMAP.md",
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The PDF labels these values as internal goals/model assumptions; they are not implementation or market-performance evidence.",
+      "blockers": [
+        "No reproduced benchmark or invoice data is included."
+      ]
+    },
+    {
+      "id": "OGEN-013",
+      "sourceId": "OGEN2027",
+      "pages": [
+        19,
+        20,
+        21
+      ],
+      "mappedStages": [
+        "GF-001"
+      ],
+      "requirement": "Retain source bibliography and record verification status for cited external market, scientific, platform and legal claims.",
+      "claimType": "SOURCE_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "References are available in the PDF, but not all citations have been individually opened and verified in this GF-001 audit.",
+      "blockers": [
+        "Cited sources remain pending validation."
+      ]
+    },
+    {
+      "id": "OMNI-001",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-004",
+        "GF-021"
+      ],
+      "requirement": "Fuse six source ecosystems as capabilities inside the existing AI Game Factory, with one core and legal isolation for copyleft components.",
+      "claimType": "ARCHITECTURE",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "ROADMAP.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The source document defines fusion and licensing architecture; no six-repository source import, component bill of materials or process isolation is present as a working integration.",
+      "blockers": [
+        "Each upstream repository, exact commit and license needs individual audit."
+      ]
+    },
+    {
+      "id": "OMNI-002",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        5,
+        6
+      ],
+      "mappedStages": [
+        "GF-003",
+        "GF-004"
+      ],
+      "requirement": "Reversible plugin/capability seams with automatic revocation of registered side effects and explicit extension boundaries.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/permissions.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "Agent runtime and permissions exist, but no plugin lifecycle, registration rollback or side-effect revocation contract is evidenced.",
+      "blockers": [
+        "No plugin registry/lifecycle subsystem was found."
+      ]
+    },
+    {
+      "id": "OMNI-003",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        6,
+        7
+      ],
+      "mappedStages": [
+        "GF-003"
+      ],
+      "requirement": "Append-only versioned JSONL session journal recording failed attempts and tool outputs, with replay and session forking.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/evidence-log.ts",
+        "packages/factory-core/src/checkpoints.ts",
+        "packages/factory-core/src/task-queue.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/factory-execution-runtime.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Evidence logging, checkpoints and task states exist only in process memory; there is no append-only JSONL persistence, replay derivation or session-fork mechanism.",
+      "blockers": [
+        "Current stores are Map/array backed and not durable across process restart."
+      ]
+    },
+    {
+      "id": "OMNI-004",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        6,
+        7
+      ],
+      "mappedStages": [
+        "GF-003",
+        "GF-004"
+      ],
+      "requirement": "Parallel agent sessions isolated by Git Worktrees, with pre-commit gates and merge conflict/recovery controls.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "packages/factory-core/src/github-git.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/github-git.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "GitHub repository operations exist; concurrent worktree orchestration, agent worktree isolation and merge/recovery policy are not evidenced.",
+      "blockers": [
+        "No worktree manager or concurrency tests were found."
+      ]
+    },
+    {
+      "id": "OMNI-005",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "mappedStages": [
+        "GF-004"
+      ],
+      "requirement": "Exclusive job ownership, version-pinned skill routing, progressive disclosure and model/context budget control.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/agent-registry.ts",
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/task-queue.ts",
+        "packages/factory-core/src/orchestrator.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/no-code-agent-builder.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Agent and task-routing primitives exist; there is no pinned skill catalog, progressive-disclosure router or measured context-budget enforcement.",
+      "blockers": [
+        "Source benchmark accuracy figures are unverified and cannot be inherited as product metrics."
+      ]
+    },
+    {
+      "id": "OMNI-006",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        7,
+        8
+      ],
+      "mappedStages": [
+        "GF-005",
+        "GF-009"
+      ],
+      "requirement": "Adaptive engine control modes: direct text/AST edits, official engine CLI/MCP, or deep typed bridge with hot reload/shared viewport.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/engine-adapter.ts",
+        "packages/factory-core/src/engine-registry.ts",
+        "packages/factory-core/src/unity-engine-adapter.ts",
+        "packages/factory-core/src/engine-build-worker.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/unity-engine-adapter.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Engine adapter contracts and a Unity bridge interface exist; the three-mode adaptive controller, AST mode and deep shared-viewport bridge do not.",
+      "blockers": [
+        "Unity adapter remains queued/delegated unless an external editor bridge is injected."
+      ]
+    },
+    {
+      "id": "OMNI-007",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "mappedStages": [
+        "GF-005",
+        "GF-009"
+      ],
+      "requirement": "Five-tier universal engine matrix including current, web/mobile, retro consoles, classic source ports, closed/BYOL and world-model systems.",
+      "claimType": "ENGINE_CATALOGUE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/contracts.ts",
+        "packages/factory-core/src/engine-registry.ts",
+        "packages/factory-core/src/engine-project-generator.ts",
+        "packages/factory-core/src/engine-build-worker.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/unity-engine-adapter.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "The registry exposes a limited set of engine IDs and starter generators; this is not the five-tier catalogue or native compatibility for all historical engines.",
+      "blockers": [
+        "Console/NDA engines must remain BYOL, isolated or unsupported without authorized SDK access."
+      ]
+    },
+    {
+      "id": "OMNI-008",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        11,
+        12,
+        13
+      ],
+      "mappedStages": [
+        "GF-009"
+      ],
+      "requirement": "Zero-shot meta-adapter pipeline using Tree-sitter/libclang AST indexing, MCP/skill/schema synthesis, sandbox smoke tests and human approval.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "packages/factory-core/src/engine-registry.ts",
+        "packages/factory-core/src/engine-project-generator.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "No Tree-sitter/libclang dependency, AST index, SQLite FTS5 indexer or adapter synthesis pipeline was found.",
+      "blockers": [
+        "Generated adapter candidates cannot be treated as compatible without executable tests."
+      ]
+    },
+    {
+      "id": "OMNI-009",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        14,
+        15
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-009",
+        "GF-011",
+        "GF-013"
+      ],
+      "requirement": "Single canonical Omni-IR/Game IR spanning OpenUSD, glTF, Slang/MaterialX, WASI/WIT, VFX, audio and haptics, with graceful hardware lowering.",
+      "claimType": "ARCHITECTURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/contracts.ts",
+        "packages/factory-core/src/game-dna.ts",
+        "packages/factory-core/src/assets.ts",
+        "packages/factory-core/src/audio.ts",
+        "packages/factory-core/src/narrative.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts",
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Existing domain contracts cover separate game, narrative, asset and audio concerns; no unified versioned IR, typed lowering pipeline or cross-target round-trip is evidenced.",
+      "blockers": [
+        "Do not create a second IR: unify these requirements under the single existing Factory IR planned in GF-002."
+      ]
+    },
+    {
+      "id": "OMNI-010",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        9,
+        10
+      ],
+      "mappedStages": [
+        "GF-005",
+        "GF-009"
+      ],
+      "requirement": "Retro console build matrix, licensed open firmware/ROM assets, libretro headless execution, deterministic stepping and save-state inspection.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "packages/factory-core/src/engine-registry.ts",
+        "packages/factory-core/src/engine-build-worker.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "No retro compiler containers, libretro runtime, ROM manifest or save-state bridge was found.",
+      "blockers": [
+        "ROMs and firmware must be user-provided or legally redistributable."
+      ]
+    },
+    {
+      "id": "OMNI-011",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        10,
+        11
+      ],
+      "mappedStages": [
+        "GF-005",
+        "GF-009"
+      ],
+      "requirement": "Historical source-port integration for classic PC/console engines with clean-room data and separate GPL/other license process isolation.",
+      "claimType": "LEGAL_AND_RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "packages/factory-core/src/engine-registry.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The current engine registry does not include the described historic source ports or an isolated legacy execution layer.",
+      "blockers": [
+        "Per-engine upstream source and license audit is mandatory."
+      ]
+    },
+    {
+      "id": "OMNI-012",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        11,
+        12,
+        13
+      ],
+      "mappedStages": [
+        "GF-005",
+        "GF-009",
+        "GF-021"
+      ],
+      "requirement": "Closed/proprietary/future engine support via air-gapped BYOL meta-adapters, authorized SDKs and clean-room console HAL.",
+      "claimType": "ARCHITECTURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/engine-adapter.ts",
+        "packages/factory-core/src/engine-build-worker.ts",
+        "packages/factory-core/src/engine-registry.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The adapter boundary and worker injection support external integration in principle; no meta-adapter generator, air-gap workflow or console HAL is present.",
+      "blockers": [
+        "No NDA code or platform SDK can be processed without explicit authorization."
+      ]
+    },
+    {
+      "id": "OMNI-013",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "mappedStages": [
+        "GF-006",
+        "GF-011",
+        "GF-012"
+      ],
+      "requirement": "World-model concept exploration followed by symbolic extraction, interactive geometry, collision proxy meshes and constrained Gaussian-splat rendering.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "packages/factory-core/src/three-d-asset-factory.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "The asset pipeline describes meshes/LOD/collision planning but has no World Model adapter, finite-automata extraction or Gaussian-splat runtime.",
+      "blockers": [
+        "3D Gaussian Splatting cannot be used as a substitute for interactive collision/nav geometry."
+      ]
+    },
+    {
+      "id": "OMNI-014",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        16,
+        17
+      ],
+      "mappedStages": [
+        "GF-006",
+        "GF-020"
+      ],
+      "requirement": "Formal Z3/TLA+ verification of level reachability, economic invariants, pause/resume, saves and network state before asset spend.",
+      "claimType": "TEST_STRATEGY",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "packages/factory-core/src/qa.ts",
+        "packages/factory-core/src/narrative.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/qa.test.ts",
+        "packages/factory-core/src/narrative.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Existing QA and narrative validators are conventional program checks; no Z3/SMT/TLA+ model or proof artifact integration is present.",
+      "blockers": [
+        "A passing graph validator is not a formal proof for arbitrary gameplay."
+      ]
+    },
+    {
+      "id": "OMNI-015",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        16,
+        17
+      ],
+      "mappedStages": [
+        "GF-020"
+      ],
+      "requirement": "Six-stage Game Loop, GameBench metrics and embodied visual playtesting with explicit runtime, behavior-fidelity, playability and asset-coherence gates.",
+      "claimType": "TEST_STRATEGY",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/qa.ts",
+        "packages/factory-core/src/build-center.ts",
+        "packages/factory-core/src/factory-execution-runtime.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/qa.test.ts",
+        "packages/factory-core/src/build-center.test.ts",
+        "packages/factory-core/src/factory-execution-runtime.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "A QA module, build checks and execution tests exist; embodied visual agents, GameBench dataset/metrics and six-stage repair loop are not evidenced.",
+      "blockers": [
+        "Source benchmark numbers and success thresholds have not been independently reproduced."
+      ]
+    },
+    {
+      "id": "OMNI-016",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "mappedStages": [
+        "GF-011",
+        "GF-013",
+        "GF-017",
+        "GF-018"
+      ],
+      "requirement": "VFX effect graphs, motion/root-motion gates, rigging/camera schemas, spatial audio and haptics across target engines.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/three-d-asset-factory.ts",
+        "packages/factory-core/src/audio.ts",
+        "packages/factory-core/src/narrative.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/three-d-asset-factory.test.ts",
+        "packages/factory-core/src/narrative.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Some asset, camera, narrative and audio contracts exist; no cross-engine VFX schema, root-motion validator, haptic export or spatial audio runtime is evidenced.",
+      "blockers": [
+        "No full VFX/motion/haptic runtime was found."
+      ]
+    },
+    {
+      "id": "OMNI-017",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        5,
+        6
+      ],
+      "mappedStages": [
+        "GF-009",
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Zero-copy editor viewport, shared GPU textures and browser/WebGL/WASM plus WebRTC Pixel Streaming.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "apps/android-native/app/build.gradle.kts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The mobile screen is present but no native viewport bridge, shared-texture transport, WebGPU browser runtime or WebRTC Pixel Streaming client/server was found.",
+      "blockers": [
+        "No renderer/editor process is connected to the Android UI."
+      ]
+    },
+    {
+      "id": "OMNI-018",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        21,
+        22,
+        23,
+        24
+      ],
+      "mappedStages": [
+        "GF-021",
+        "GF-024"
+      ],
+      "requirement": "Zero-trust MCP authorization, secret isolation, copyleft process firewall, asset/license provenance and platform release compliance.",
+      "claimType": "SECURITY_AND_LEGAL",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/provenance.ts",
+        "packages/factory-core/src/permissions.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Project isolation, secret references, approvals and license/provenance primitives exist; OAuth audience validation, signed MCP schema enforcement, GPL process isolation and release compliance automation are not proven.",
+      "blockers": [
+        "No license decision can be based solely on a source PDF; verify current upstream LICENSE files and exact revisions."
+      ]
+    },
+    {
+      "id": "OMNI-019",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        20,
+        21
+      ],
+      "mappedStages": [
+        "GF-020",
+        "GF-023"
+      ],
+      "requirement": "Reproducible project cost model, context/token budget, asset tiers and benchmark-driven routing with measured p50/p95/p99 latency/cost.",
+      "claimType": "KPI_AND_BENCHMARK_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "ROADMAP.md",
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The document explicitly describes cost figures as a modeled engineering estimate rather than audited commercial invoices; no reproducible GameBench cost report is attached.",
+      "blockers": [
+        "All numerical cost and benchmark claims remain unverified."
+      ]
+    },
+    {
+      "id": "OMNI-020",
+      "sourceId": "OMNIFORGE",
+      "pages": [
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-021"
+      ],
+      "requirement": "Verify upstream repositories, exact commits, SPDX/license texts, dependencies, benchmark provenance, policy dates and cited research before integration.",
+      "claimType": "SOURCE_AUDIT",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "ROADMAP.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The source itself identifies license, NDA and benchmark boundaries; bibliography entries are retained but not fully independently rechecked in this audit.",
+      "blockers": [
+        "No upstream license or benchmark claim is promoted to verified solely from the PDF."
+      ]
+    }
+  ]
+}
