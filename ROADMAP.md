@@ -580,3 +580,135 @@ Bramki:
 - GF-001 musi zmapować każde OGX ID do istniejącego kodu/testu lub jawnej luki.
 - GF-002–GF-024 realizują wymagania w przypisanych etapach; nie tworzyć równoległego, konkurencyjnego Factory Core.
 - GF-024 pozostaje ostatnim etapem dostawy APK/AAB i produkcyjnego .oxg.
+
+
+## 12. Rozszerzenie mobilne: No-Code Studio + OMEGA-X Runtime
+
+**Źródła:** `Mobilny Silnik No-Code na Androida.pdf` (16 stron) oraz `Mobilny Kreator Gier OMEGA-X.pdf` (19 stron).  
+**Status wszystkich wymagań z tej sekcji:** SPECIFIED / ARCHITECTURE_PROPOSAL; brak automatycznego uznania za IMPLEMENTED lub TESTED.  
+**Zasada integracji:** jeden produkt i jeden Factory Core. No-Code Studio jest mobilną powierzchnią authoringową; OMEGA-X jest opcjonalnym, modułowym runtime/compute backendem. JSON IR/Game IR pozostaje neutralnym kontraktem wymiany. Nie tworzyć drugiego, konkurencyjnego systemu projektów, agentów, kolejki ani rejestru assetów.
+
+### 12.1. Docelowy podział produktu
+
+1. **Android Creator Studio:** natywna aplikacja Kotlin/Jetpack Compose, obsługa telefonu, tabletu, składaka, klawiatury/myszy i trybu desktopowego.
+2. **No-Code Authoring:** Game Wizard, Mind Map, node graph, Smart Assets, inspector, timeline, console, asset browser i edytor 2D/3D.
+3. **Canonical Game IR:** wersjonowany, typowany i niezależny od silnika model scen, encji, komponentów ECS, logiki, fizyki, UI, ekonomii, narracji, reklam, zakupów i zasobów. Walidacja JSON Schema/AST; migracje i kompatybilność.
+4. **Sandbox Preview Runtime:** wbudowany, prekompilowany interpreter deklaratywnego IR; izolacja projektu i marketplace; brak pobierania/uruchamiania niezatwierdzonego DEX/.so.
+5. **OMEGA-X Mobile Runtime:** natywny C++23/NDK, Vulkan 1.4 z fallback GLES 3.2, asset pipeline KTX2/ASTC, opcjonalne lokalne AI oraz sensoryczny/zero-copy bridge.
+6. **Engine Exporters:** Unity 6 i Unreal Engine 5.9 jako docelowe eksportery; kolejne silniki przez Engine Adapter Fabric. Eksport ma tworzyć edytowalny projekt źródłowy, nie tylko binarną paczkę.
+7. **Build Gateway / BYOL:** kompilacja przez konto/repozytorium/runner użytkownika albo jego własną infrastrukturę. Zdalny worker jest adapterem, a nie warunkiem działania lokalnego edytora.
+8. **Release & Monetization:** opcjonalne moduły reklam, CMP/consent, IAP, multiplayer i dystrybucji; wyłączone domyślnie, dopóki konfiguracja prawna, polityki platformy i testy nie przejdą bramek.
+
+### 12.2. No-Code i wspólny Game IR
+
+- Game Wizard tworzy projekt z archetypu (np. runner, platformer 2D, shooter 3D, puzzle), platformy, stylu i ograniczeń.
+- Mind Map 2.0 wizualizuje sceny, przepływ, stany, zdarzenia i przejścia; node graph ma typowane porty, walidację połączeń, jawne pętle i limity wykonania.
+- Smart Assets mogą proponować komponenty (fizyka, kolizja, interakcje, animacje, zachowania), ale każda zmiana jest widocznym patchem do zatwierdzenia/cofnięcia.
+- Tryby Pro-Code, No-Code i Hybrid współdzielą ten sam IR; ręczny kod trafia do jawnych rozszerzeń/adapterów, a nie do nieograniczonego eval.
+- IR obejmuje sceny, encje, komponenty/systemy ECS, input, fizykę, UI, audio, ekonomię, NPC, narrację, analytics hooks, ads/IAP intents, multiplayer intents i platform targets.
+- Każdy element ma stable ID, schema version, source/provenance, capability requirements i walidację referencji.
+- Patch-based editing, undo/redo, diff, snapshots, merge i migracje są wymagane. Konflikty nie mogą bezgłośnie nadpisywać zmian.
+- Preview interpretuje wyłącznie dozwolony podzbiór IR i capability allowlist; nieobsługiwane funkcje zwracają typed error albo jawnie zatwierdzoną degradację.
+
+**Odbiór:** testy round-trip IR, migracji, deterministycznego serializowania, graph validation, patch/undo, konfliktów i izolacji preview; kompletna przykładowa gra 2D oraz 3D działająca offline w Sandbox.
+
+### 12.3. Android Studio UX i urządzenia
+
+- Responsywne profile Pocket, Tablet/Studio i Desktop; adaptacja do okien, orientacji, insets, fold/unfold, klawiatury, myszy, gamepada i zewnętrznego ekranu.
+- Oddzielne panele: viewport, hierarchia sceny, inspector, node graph, timeline, asset browser, AI copilot, logi i build status.
+- Osobny render surface/render loop; UI nie może czekać na kompilację shaderów, import assetów, inferencję ani build.
+- Auto-save, wersjonowane snapshoty, odzyskiwanie po ubiciu procesu i lokalna baza danych; offline-first z kolejką synchronizacji, idempotencją i rozwiązywaniem konfliktów.
+- Kontrolowane uprawnienia SAF/Storage Access Framework; jawny eksport/import projektu i brak dostępu do plików poza sandboxem bez zgody.
+- Android Desktop/DeX i API funkcje nowszych wersji są capability-detected; nie zakładać, że funkcja dostępna na jednym urządzeniu istnieje na wszystkich.
+
+**Odbiór:** E2E na telefonie, tablecie/składaku i desktopowym trybie okienkowym; testy procesu ubitego w trakcie zapisu, offline, synchronizacji, input devices i zmian konfiguracji.
+
+### 12.4. OMEGA-X Mobile Runtime — moduły techniczne
+
+- **Native Core:** C++23/NDK, CMake, JNI z RegisterNatives, RAII, ABI arm64-v8a; x86_64 wyłącznie dla emulatora/hosta, jeśli pipeline to potwierdzi.
+- **Memory & Page Allocator:** dynamiczny rozmiar strony przez sysconf(_SC_PAGESIZE), obsługa 16 KB, wyrównanie struktur SIMD/cache, kontrolowane zwalnianie dużych buforów i testy fragmentacji.
+- **Render Backend:** Vulkan 1.4/SPIR-V, shader compilation, descriptor pools, dynamic UBO offsets, KTX2/Basis Universal, ASTC/ETC2, glTF/GLB/Meshopt; fallback GLES 3.2 po wykryciu capability.
+- **GPU Advanced Features:** ray query, mesh shading, cooperative matrix, Host Image Copy i wavefront geometry są opcjonalnymi capability. Żaden efekt nie może być wymagany na GPU, które go nie obsługuje.
+- **Input/Sensory:** touch, gestures, IMU, camera i gamepad; AHardwareBuffer/direct buffers/SPSC tylko tam, gdzie ownership, lifetime, fences i backpressure są poprawnie określone.
+- **Thermal & Scheduling:** ADPF PerformanceHint Sessions i Thermal API; ograniczanie jakości, shader baking, AI i background jobs na podstawie pomiarów, a nie założonej klasy SoC.
+- **Telemetry:** Perfetto, frame pacing, FPS/1% low, CPU/GPU duration, GPU memory, RSS/PSS, IO, battery/thermal headroom i crash traces; logi bez sekretów/PII.
+- **Mobile Simulation:** OMEGA-Sim/DES/Roofline jako symulator i narzędzie planowania; wyniki symulacji nie zastępują benchmarków na urządzeniach.
+- **Remote Compute:** opcjonalny RPC do stacji roboczej dla ciężkiego bake/render/inference; szyfrowanie, uwierzytelnienie, limity kosztów, retry, cancellation i lokalny fallback.
+
+**Ważne rozdzielenie:** T-MAC/BitNet, TurboQuant, HiRadix, XGrammar-2, MADDNESS, DejaVu/PowerInfer, Winograd i PTX→Vulkan są kandydatami/komponentami badawczymi. Każdy wymaga osobnego ADR, audytu licencji, testu poprawności numerycznej, pomiaru RAM/energii/latencji i porównania z baseline. Deklarowane w PDF przyspieszenia i procenty nie są kryteriami PASS bez reprodukcji.
+
+### 12.5. AI hybrydowe i generowanie zasobów
+
+- Local AI: LiteRT/ML Kit/AICore/Gemini Nano lub kwalifikowane modele lokalne, z capability detection, cold-start handling, memory leases, cancellation i fallback.
+- RAG lokalny: dokumentacja węzłów, API i projektu indeksowana z wersją źródła, licencją i hashami.
+- Model router wybiera backend według prywatności, licencji, capability, RAM/VRAM, termiki, jakości, kosztu i latency; praca deterministyczna nie może zależeć od swobodnego wyniku LLM.
+- Cloud Asset Forge: generowanie modeli 3D, tekstur i audio przez adaptery dostawców; jawny koszt przed uruchomieniem, limity, retry i provenance.
+- Każdy asset przechowuje źródło, model/provider, revision, prompt/parametry, hash, licencję, consent i status review.
+- Fallback manualny/local jest dostępny przy braku sieci, niedostępności modelu lub przekroczeniu budżetu.
+
+**Odbiór:** testy offline/online, provider unavailable/busy, limity pamięci, licencje, reprodukowalność metadanych i import assetów do co najmniej jednego adaptera.
+
+### 12.6. Eksport silników, Cloud Forge i licencje
+
+- **Unity 6:** generowanie czystego projektu C#, profilu URP/Built-in, SpriteAtlas, opcjonalnego DOTS/ECS/Burst i ustawień Android; wymagane uruchomienie Unity Editor/build toolchain w środowisku użytkownika.
+- **Unreal Engine 5.9:** eksport projektu, Blueprint/C++ mappings i Project Stripping tylko po potwierdzeniu konkretnej wersji, toolchain, EULA i legalnej dystrybucji forka.
+- **BYOL:** użytkownik łączy własne repozytorium, konto licencyjne i runner. Factory przechowuje wyłącznie krótkotrwałe, minimalne tokeny w secret store; nie loguje ich i nie współdzieli licencji między tenantami.
+- **Cloud Forge:** workflow jako kod, przypięte obrazy/wersje toolchain, izolacja runnera, SBOM, cache, artefact attestation, podpis i retencja.
+- **Hosted UE build/SaaS:** blokada wdrożenia do czasu weryfikacji pełnego tekstu odpowiedniej EULA (w tym Sekcji 18) i opinii prawnej. Nie opierać decyzji licencyjnej na streszczeniu z PDF.
+- **Google Play DCL:** Sandbox Preview pozostaje deklaratywnym interpreterem; nie pobiera ani nie uruchamia dowolnego DEX/.so. Rozszerzenia natywne wymagają osobnego procesu dystrybucji i zatwierdzonego modelu platformowego.
+- **APK/AAB:** podpisywanie, manifest, ABI splits, shrink/strip, SBOM, dependency/license scan, Data Safety, test instalacji/aktualizacji/rollback. Końcowy etap GF-024 pozostaje bez zmian.
+
+**Odbiór:** dla każdego eksportera test golden project, otwarcie w docelowym edytorze, build, instalacja, uruchomienie offline, zapis/odczyt i dowód pochodzenia artefaktu.
+
+### 12.7. Monetyzacja, multiplayer i dystrybucja
+
+- Opcjonalne node packs: AdMob/AppLovin mediation, rewarded/interstitial/banner, UMP/CMP, consent signals, opt-out i app-ads.txt.
+- In-app purchases i sklepy: Play Billing; weryfikacja zakupów po stronie zaufanego backendu, idempotencja, obsługa pending/refund/chargeback i restore.
+- Dla treści dziecięcych: wyłączanie niezgodnych SDK/targetowania, ograniczenie danych i odrębna polityka bezpieczeństwa.
+- Multiplayer jako adapter: Lobby, Matchmaking, Relay, Leaderboards, Friends, CCD lub alternatywne usługi; limity, SLA i ceny sprawdzane z aktualnych źródeł.
+- Deep links i QR zastępują stare przepływy Instant Apps; link otwiera sandboxowy preview, nie zaufany kod.
+- Freemium/Pro unlock/AI credits/BYOL to propozycje modelu biznesowego, nie zatwierdzona polityka cenowa. Każdy koszt API/runnera musi mieć aktualny cennik, limit i mechanizm budżetu.
+
+**Odbiór:** sandboxowe testy reklam/IAP/multiplayer, zgód, zakupów pending/refund, offline i polityk dziecięcych; brak uruchomienia integracji bez jawnej konfiguracji użytkownika.
+
+### 12.8. Bramy zgodności, bezpieczeństwa i wydajności
+
+- **Android compatibility:** compile/target SDK, AGP/Gradle/NDK i Billing version wybierane jako zweryfikowany zestaw; liczby API 36/37, daty i wymagania z PDF należy potwierdzić w oficjalnych dokumentach przed wdrożeniem.
+- **16 KB pages:** sprawdzenie ELF LOAD alignment wszystkich bibliotek własnych i vendorowych, test na emulatorze/urządzeniu z 16 KB page size, brak hard-coded PAGE_SIZE.
+- **Thermal soak:** minimum 30-minutowe sesje na kilku klasach urządzeń; raport median/p95/p99 frame time, 1% low, RAM/GPU memory, temperatury, energii i throttlingu.
+- **GPU matrix:** Adreno/Mali/Xclipse oraz fallback GLES; testy shader compile, device loss, memory pressure i unsupported extensions.
+- **Native correctness:** testy referencyjne LUT/quantization, tolerancji numerycznej, SPSC race/lifetime, alokatora i JNI; testy fuzz parserów i asset archives.
+- **Security:** sandbox, capability allowlist, path traversal, zip bomb, symlink/TOCTOU, deserialization, plugin supply-chain, SSRF, token leakage, tenant isolation i prompt injection.
+- **Store compliance:** DCL, foreground service, permissions, privacy/consent, child safety, signing, Data Safety i deweloper verification; każdy release ma checklistę z datą i dowodem.
+- **Performance gates:** brak regresji UI, render loop i preview; pomiary na realnych urządzeniach. Symulator jest uzupełnieniem, nie dowodem wydajności.
+
+### 12.9. Mapowanie do istniejącej kolejności GF
+
+| Etap GF | Rozszerzenie |
+|---|---|
+| GF-001 | Inwentaryzacja istniejącego Android UI, dwóch katalogów Android, adapterów, IR i testów; traceability wszystkich MOB/OMX IDs; sprawdzenie zależności i licencji |
+| GF-002 | Wersjonowany Game IR/JSON IR, ECS schemas, scene/node/asset/build manifests, migrations, capability contracts |
+| GF-003 | Offline journal, autosave, sync queue, idempotency, checkpoint/recovery, remote build jobs i artefact lifecycle |
+| GF-004 | Game Wizard agents, AI Copilot, node graph compiler, scopes/approvals, koszt/thermal budgets |
+| GF-008 | Prompt/voice/photo-to-game pipeline, IR compiler, no-code/hybrid authoring i patch-based generation |
+| GF-009 | Android preview/runtime oraz adaptery Unity/Unreal/Godot; capability matrix i typed fallback |
+| GF-010–013 | Smart Assets, 2D/3D, glTF/KTX2, audio/SFX/music/voice i localization |
+| GF-014–015 | Local/cloud model registry, RAG, provider router, source/provenance, Git/BYOL workspace |
+| GF-020–021 | Sandbox, fuzzing, DCL/licensing/privacy, thermal/GPU/performance QA, signing/release governance |
+| GF-022 | Natywny Android Creator Studio, Compose, JNI/NDK, OMEGA-X runtime, sensory, adaptive layouts |
+| GF-023 | Local/remote build workers, Cloud Forge, cache, pinned toolchains, BYOL i remote compute |
+| GF-024 | Ostateczny podpisany APK/AAB oraz finalne buildy platformowe; etap pozostaje ostatni |
+
+Nie dodawać równoległego etapu mobilnego, który omija istniejące GF. Wymagania mobilne są rozszerzeniami przypisanymi do istniejących etapów; GF-001 pozostaje aktywny, a GF-024 ostatnim etapem dostawy.
+
+### 12.10. Kryteria produktu mobilnego — definicja ukończenia
+
+1. Utworzyć na Androidzie co najmniej jedną kompletną grę 2D i jedną 3D bez pisania kodu.
+2. Edytować tę samą grę w trybie No-Code i Hybrid bez utraty danych/ID.
+3. Uruchomić oba projekty w izolowanym preview offline; testy nie mogą wykonywać dowolnego kodu natywnego.
+4. Wyeksportować edytowalny projekt do co najmniej jednego silnika przez rzeczywisty adapter i zbudować go w legalnym środowisku BYOL.
+5. Zainstalować dwie gry jako oddzielne aplikacje, uruchomić offline, zapisać/odtworzyć postęp i wykonać aktualizację bez utraty zapisów.
+6. Potwierdzić 16 KB compatibility, podpisy, SBOM, licencje, bezpieczeństwo, wydajność i termikę na urządzeniach referencyjnych.
+7. Przejść testy awarii: brak sieci, brak miejsca, brak RAM, throttling, crash w trakcie zapisu/builda, niedostępny provider, błędny asset i konflikt synchronizacji.
+
+Każde kryterium ma status SPECIFIED, dopóki nie istnieje kod, uruchomiony test i zachowany dowód. Cele FPS, czasy generacji, rozmiary APK, koszty API i procentowe przyspieszenia z PDF pozostają targetami do pomiaru, nie gwarancjami.
