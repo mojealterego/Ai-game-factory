@@ -296,7 +296,7 @@ export function validateTraceability(manifest, options = {}) {
         }
         if (seenReferences.has(candidate)) addError(errors, (id ?? "requirement") + ": duplicate " + kind + " path " + candidate + ".");
         seenReferences.add(candidate);
-        if (!exists(candidate)) addError(errors, (id ?? "requirement") + ": referenced " + kind + " file does not exist: " + candidate + ".");
+        if (!exists(candidate)) addError(errors, (id ?? "requirement") + ": referenced " + kind + " does not exist: " + candidate + ".");
         if (kind === "test" && !/\.(test|spec)\.[cm]?[jt]sx?$/.test(candidate)) {
           addError(errors, (id ?? "requirement") + ": test path is not a recognized test file: " + candidate + ".");
         }
