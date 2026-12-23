@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "mojealterego/Ai-game-factory",
   "branch": "main",
-  "auditedCommit": "c75a9acd5945b6c16ae62b3ee73806729fa1fa65",
+  "auditedCommit": "26b3f9068d51c1819a1eeb3c8f097b0590fce67f",
   "auditDate": "2026-12-23",
   "activeStage": "GF-001",
   "sourceCoverageRule": "Every page of every provided source PDF must be represented by at least one requirement or source-claim row.",
