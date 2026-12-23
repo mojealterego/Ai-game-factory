@@ -41,4 +41,4 @@ export async function runUnityAdapterContractTests(): Promise<void> {
     "localOnly must route to local GGUF when compatible");
 }
 
-void runUnityAdapterContractTests();
+await runUnityAdapterContractTests();
