@@ -1452,5 +1452,2578 @@
         "No upstream license or benchmark claim is promoted to verified solely from the PDF."
       ]
     }
-  ]
+  ],
+  "legacySourceRegister": {
+    "path": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+    "expectedCount": 126,
+    "entries": [
+      {
+        "id": "OGB-001",
+        "requirement": "Android-first local-first Game Builder",
+        "sourceBundle": [
+          "01_OMEGA_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-022, GF-008",
+        "mappedStages": [
+          "GF-008",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 133,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGB-002",
+        "requirement": "UGDL wspólny dla Pro/No/Hybrid",
+        "sourceBundle": [
+          "01_OMEGA_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-002, GF-008",
+        "mappedStages": [
+          "GF-002",
+          "GF-008"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 134,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGB-003",
+        "requirement": "Isolated preview i podział procesów",
+        "sourceBundle": [
+          "01_OMEGA_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-022, GF-023",
+        "mappedStages": [
+          "GF-021",
+          "GF-022",
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 135,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGB-004",
+        "requirement": "CapabilityMatrix i typed degradation",
+        "sourceBundle": [
+          "01_OMEGA_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009",
+        "mappedStages": [
+          "GF-009"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 136,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGB-005",
+        "requirement": "Offline native build acceptance",
+        "sourceBundle": [
+          "01_OMEGA_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-023, GF-024",
+        "mappedStages": [
+          "GF-023",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 137,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OCG-001",
+        "requirement": "CNDL i Narrative Causality Engine",
+        "sourceBundle": [
+          "02_OMEGA_Cinematic_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-006, GF-007",
+        "mappedStages": [
+          "GF-006",
+          "GF-007"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 138,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OCG-002",
+        "requirement": "ScenePlan/ShotSpec i Camera Director",
+        "sourceBundle": [
+          "02_OMEGA_Cinematic_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-007, GF-016, GF-017",
+        "mappedStages": [
+          "GF-007",
+          "GF-016",
+          "GF-017"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 139,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OCG-003",
+        "requirement": "Performance capture, dubbing, lip-sync",
+        "sourceBundle": [
+          "02_OMEGA_Cinematic_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-013, GF-017, GF-018",
+        "mappedStages": [
+          "GF-013",
+          "GF-017",
+          "GF-018"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 140,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OCG-004",
+        "requirement": "CineMatrix shared Media Fabric",
+        "sourceBundle": [
+          "02_OMEGA_Cinematic_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-010–GF-018",
+        "mappedStages": [
+          "GF-010",
+          "GF-011",
+          "GF-012",
+          "GF-013",
+          "GF-014",
+          "GF-015",
+          "GF-016",
+          "GF-017",
+          "GF-018"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 141,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OCG-005",
+        "requirement": "Book-to-game source map and branching",
+        "sourceBundle": [
+          "02_OMEGA_Cinematic_Game_Builder_Android_v1.1.pdf"
+        ],
+        "sourceRegisterStageText": "GF-006–GF-008",
+        "mappedStages": [
+          "GF-006",
+          "GF-007",
+          "GF-008"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 142,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GLS-001",
+        "requirement": "Geospatial/terrain/open-world adapter",
+        "sourceBundle": [
+          "OMEGA_02_GAME_STUDIO_GLS_GQP.pdf"
+        ],
+        "sourceRegisterStageText": "GF-012",
+        "mappedStages": [
+          "GF-012"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "ARCHITECTURE_PROPOSAL",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 143,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GLS-002",
+        "requirement": "GQP topology/geodesic claims",
+        "sourceBundle": [
+          "OMEGA_02_GAME_STUDIO_GLS_GQP.pdf"
+        ],
+        "sourceRegisterStageText": "GF-012, GF-019",
+        "mappedStages": [
+          "GF-012",
+          "GF-019"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "UNVERIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 144,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GAME-TH-001",
+        "requirement": "MONSTRUM finite-game adapter",
+        "sourceBundle": [
+          "MONSTRUM_GAME_V22_RECONSTRUCTED.md"
+        ],
+        "sourceRegisterStageText": "GF-019",
+        "mappedStages": [
+          "GF-019"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "LIMITED / ISOLATED TESTS",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 145,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GAME-TH-002",
+        "requirement": "ImandraX finite-game adapter",
+        "sourceBundle": [
+          "IMANDRAX_FINITE_GAMES_20261126.md"
+        ],
+        "sourceRegisterStageText": "GF-019",
+        "mappedStages": [
+          "GF-019"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "COMPUTED_EXACT / NOT_FORMALLY_PROVED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 146,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "EDU-001",
+        "requirement": "Pygame educational examples",
+        "sourceBundle": [
+          "MakingGames.pdf"
+        ],
+        "sourceRegisterStageText": "GF-005 / Knowledge Hub",
+        "mappedStages": [
+          "GF-005"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "LICENSE RESTRICTED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 147,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MARKET-001",
+        "requirement": "External AI builder comparison",
+        "sourceBundle": [
+          "Poszukiwanie Najlepszego Game Buildera AI.pdf",
+          "Poszukiwanie Najlepszego Game Buildera AI (1).pdf",
+          "Poszukiwanie Najlepszego Game Buildera AI (2).pdf",
+          "Poszukiwanie Najlepszego Game Buildera AI (3).pdf"
+        ],
+        "sourceRegisterStageText": "GF-005, GF-009, GF-014",
+        "mappedStages": [
+          "GF-005",
+          "GF-009",
+          "GF-014"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "RESEARCH / UNVERIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 148,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "QD-MCP-001",
+        "requirement": "MCP tools/resources i typed capability contract",
+        "sourceBundle": [
+          "Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf"
+        ],
+        "sourceRegisterStageText": "GF-004, GF-009",
+        "mappedStages": [
+          "GF-004",
+          "GF-009"
+        ],
+        "sourceLocator": "PDF 1, s. 2",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 216,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "QD-CI-002",
+        "requirement": "Headless engine workers i profile Godot/Unity/Unreal",
+        "sourceBundle": [
+          "Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-023",
+        "mappedStages": [
+          "GF-009",
+          "GF-023"
+        ],
+        "sourceLocator": "PDF 1, s. 2–4",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 217,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "QD-CI-003",
+        "requirement": "OCI workers, toolchain pinning, Configuration-as-Code, JUnit XML",
+        "sourceBundle": [
+          "Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf"
+        ],
+        "sourceRegisterStageText": "GF-020, GF-023",
+        "mappedStages": [
+          "GF-020",
+          "GF-023"
+        ],
+        "sourceLocator": "PDF 1, s. 2–3",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 218,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "QD-SEC-004",
+        "requirement": "OAuth device flow, local/custom server i scope tokenów",
+        "sourceBundle": [
+          "Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf"
+        ],
+        "sourceRegisterStageText": "GF-021",
+        "mappedStages": [
+          "GF-021"
+        ],
+        "sourceLocator": "PDF 1, s. 4",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 219,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "QD-UE-005",
+        "requirement": "Unreal sidecar/plugin i kompatybilność binarna",
+        "sourceBundle": [
+          "Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009",
+        "mappedStages": [
+          "GF-009"
+        ],
+        "sourceLocator": "PDF 1, s. 3–4",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 220,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "QD-ANIM-006",
+        "requirement": "Body/face/voice performance capture, ROM i timecode",
+        "sourceBundle": [
+          "Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf"
+        ],
+        "sourceRegisterStageText": "GF-017",
+        "mappedStages": [
+          "GF-017"
+        ],
+        "sourceLocator": "PDF 1, s. 5–6",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 221,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "QD-ANIM-007",
+        "requirement": "Capture cleanup, okluzja, jitter, marker loss i kalibracja",
+        "sourceBundle": [
+          "Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf"
+        ],
+        "sourceRegisterStageText": "GF-017",
+        "mappedStages": [
+          "GF-017"
+        ],
+        "sourceLocator": "PDF 1, s. 5–6",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 222,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "QD-RENDER-008",
+        "requirement": "PBR, oświetlenie, Vulkan i testy portowania",
+        "sourceBundle": [
+          "Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-020",
+        "mappedStages": [
+          "GF-009",
+          "GF-020"
+        ],
+        "sourceLocator": "PDF 1, s. 6–7",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 223,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "QD-ORG-009",
+        "requirement": "Rozdzielenie ownership art/capture i multiplayer/tech",
+        "sourceBundle": [
+          "Analiza autorskich technologii Quantic Dream i uniwersalnych architektur.pdf"
+        ],
+        "sourceRegisterStageText": "GF-016, GF-023",
+        "mappedStages": [
+          "GF-016",
+          "GF-023"
+        ],
+        "sourceLocator": "PDF 1, s. 9",
+        "sourceStatus": "RESEARCH",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 224,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "FILM-001",
+        "requirement": "Wieloosiowa taksonomia film/animacja i rating",
+        "sourceBundle": [
+          "01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf"
+        ],
+        "sourceRegisterStageText": "GF-016",
+        "mappedStages": [
+          "GF-016"
+        ],
+        "sourceLocator": "PDF 2, s. 1–3",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 225,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "FILM-002",
+        "requirement": "Role i odpowiedzialności zespołów produkcyjnych",
+        "sourceBundle": [
+          "01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf"
+        ],
+        "sourceRegisterStageText": "GF-016",
+        "mappedStages": [
+          "GF-016"
+        ],
+        "sourceLocator": "PDF 2, s. 3–6",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 226,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "FILM-003",
+        "requirement": "Preproduction/production/postproduction pipeline",
+        "sourceBundle": [
+          "01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf"
+        ],
+        "sourceRegisterStageText": "GF-016–GF-018",
+        "mappedStages": [
+          "GF-016",
+          "GF-017",
+          "GF-018"
+        ],
+        "sourceLocator": "PDF 2, s. 6–8",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 227,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "FILM-004",
+        "requirement": "2D/3D animation, rigging, keyframe i rendering",
+        "sourceBundle": [
+          "01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf"
+        ],
+        "sourceRegisterStageText": "GF-016–GF-018",
+        "mappedStages": [
+          "GF-016",
+          "GF-017",
+          "GF-018"
+        ],
+        "sourceLocator": "PDF 2, s. 4, 6–8",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 228,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "FILM-005",
+        "requirement": "Cutscene pipeline z mocap, retargeting i engine integration",
+        "sourceBundle": [
+          "01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf"
+        ],
+        "sourceRegisterStageText": "GF-007, GF-017, GF-018",
+        "mappedStages": [
+          "GF-007",
+          "GF-017",
+          "GF-018"
+        ],
+        "sourceLocator": "PDF 2, s. 5–8",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 229,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "FILM-006",
+        "requirement": "Audio postproduction, dubbing, Foley, mix/master",
+        "sourceBundle": [
+          "01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf"
+        ],
+        "sourceRegisterStageText": "GF-013, GF-018",
+        "mappedStages": [
+          "GF-013",
+          "GF-018"
+        ],
+        "sourceLocator": "PDF 2, s. 4–8",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 230,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "FILM-007",
+        "requirement": "VFX/CFX, compositing, color grading i QC",
+        "sourceBundle": [
+          "01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf"
+        ],
+        "sourceRegisterStageText": "GF-018, GF-020",
+        "mappedStages": [
+          "GF-018",
+          "GF-020"
+        ],
+        "sourceLocator": "PDF 2, s. 4–8",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 231,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "FILM-008",
+        "requirement": "Wiek odbiorcy, pedagogical review i content suitability",
+        "sourceBundle": [
+          "01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf"
+        ],
+        "sourceRegisterStageText": "GF-016, GF-021",
+        "mappedStages": [
+          "GF-016",
+          "GF-021"
+        ],
+        "sourceLocator": "PDF 2, s. 1–3, 5",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 232,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-001",
+        "requirement": "NS-WGC: oddzielenie neuronowej interpretacji od symbolicznego runtime",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-008",
+        "mappedStages": [
+          "GF-008"
+        ],
+        "sourceLocator": "s. 1, 8–9",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 400,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-002",
+        "requirement": "Typowany Game IR, ECS, PCG, deterministyczne seed/version",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-002, GF-008, GF-012",
+        "mappedStages": [
+          "GF-002",
+          "GF-008",
+          "GF-012"
+        ],
+        "sourceLocator": "s. 8–9",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 401,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-003",
+        "requirement": "Formal checks grafów narracji i stanów gry",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-006, GF-007, GF-020",
+        "mappedStages": [
+          "GF-006",
+          "GF-007",
+          "GF-020"
+        ],
+        "sourceLocator": "s. 8–9, 16",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 402,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-004",
+        "requirement": "Definicje softlock/reachability, proof trace i ograniczenia solvera",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-006, GF-020",
+        "mappedStages": [
+          "GF-006",
+          "GF-020"
+        ],
+        "sourceLocator": "s. 8–9",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 403,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-005",
+        "requirement": "Fotografia/wideo → depth/camera/geometry → grywalny poziom",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-010, GF-011",
+        "mappedStages": [
+          "GF-010",
+          "GF-011"
+        ],
+        "sourceLocator": "s. 9",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 404,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-006",
+        "requirement": "Mesh PBR, colliders, NavMesh; ograniczona rola 3DGS",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-011, GF-012",
+        "mappedStages": [
+          "GF-011",
+          "GF-012"
+        ],
+        "sourceLocator": "s. 9",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 405,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-007",
+        "requirement": "Open World: PCG cells, streaming, HLOD, delta journal",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-003, GF-012",
+        "mappedStages": [
+          "GF-003",
+          "GF-012"
+        ],
+        "sourceLocator": "s. 9",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 406,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-008",
+        "requirement": ".oxg container, wersjonowanie, offline, save/restore",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-002, GF-003, GF-024",
+        "mappedStages": [
+          "GF-002",
+          "GF-003",
+          "GF-024"
+        ],
+        "sourceLocator": "s. 12–13",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 407,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-009",
+        "requirement": "WASI/WIT portable components and mods",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009",
+        "mappedStages": [
+          "GF-009"
+        ],
+        "sourceLocator": "s. 9, 12",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 408,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-010",
+        "requirement": "Native C++20/Vulkan backend per platform",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-023",
+        "mappedStages": [
+          "GF-009",
+          "GF-023"
+        ],
+        "sourceLocator": "s. 1, 9, 11–12",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 409,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-011",
+        "requirement": "WebGPU + WebGL 2 fallback and browser capability matrix",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-024",
+        "mappedStages": [
+          "GF-009",
+          "GF-024"
+        ],
+        "sourceLocator": "s. 9, 17",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 410,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-012",
+        "requirement": "Edge-first creator/player memory profiles",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-014, GF-022, GF-023",
+        "mappedStages": [
+          "GF-014",
+          "GF-022",
+          "GF-023"
+        ],
+        "sourceLocator": "s. 7, 10–11",
+        "sourceStatus": "PROPOSED TARGET",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 411,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-013",
+        "requirement": "Model/weight license allowlist, hashes and territory checks",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-014, GF-021",
+        "mappedStages": [
+          "GF-014",
+          "GF-021"
+        ],
+        "sourceLocator": "s. 6–7",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 412,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-014",
+        "requirement": "Dynamic role registry 175+ and max 6 active agents/node",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-004, GF-016",
+        "mappedStages": [
+          "GF-004",
+          "GF-016"
+        ],
+        "sourceLocator": "s. 10–11",
+        "sourceStatus": "PROPOSED TARGET",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 413,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-015",
+        "requirement": "Human veto and Child Safeguarding Lead",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-004, GF-021",
+        "mappedStages": [
+          "GF-004",
+          "GF-021"
+        ],
+        "sourceLocator": "s. 10–11, 16",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 414,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-016",
+        "requirement": "TTS, dubbing, phonetic normalization, Audio2Face, stems, spatial audio",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-013, GF-017, GF-018",
+        "mappedStages": [
+          "GF-013",
+          "GF-017",
+          "GF-018"
+        ],
+        "sourceLocator": "s. 11–12",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 415,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-017",
+        "requirement": "A/V sync, HRTF/occlusion and loudness QA",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-013, GF-020",
+        "mappedStages": [
+          "GF-013",
+          "GF-020"
+        ],
+        "sourceLocator": "s. 11, 16",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 416,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-018",
+        "requirement": "Android modular IDE, Compose, NDK/Vulkan and optional App Builder",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-022",
+        "mappedStages": [
+          "GF-022"
+        ],
+        "sourceLocator": "s. 11–12",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 417,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-019",
+        "requirement": "Worker CI/CD: formal checks, headless QA, multi-target builds",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-020, GF-023",
+        "mappedStages": [
+          "GF-020",
+          "GF-023"
+        ],
+        "sourceLocator": "s. 7, 12",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 418,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-020",
+        "requirement": "Git/C2PA/provenance ledger and artifact integrity",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-015, GF-021, GF-024",
+        "mappedStages": [
+          "GF-015",
+          "GF-021",
+          "GF-024"
+        ],
+        "sourceLocator": "s. 12, 14–16",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 419,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-021",
+        "requirement": "Creator D2C marketplace and settlement model",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-024",
+        "mappedStages": [
+          "GF-024"
+        ],
+        "sourceLocator": "s. 2–3, 13–14",
+        "sourceStatus": "PROPOSED TARGET",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 420,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-022",
+        "requirement": "Fork World and lineage-preserving remix",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-015, GF-024",
+        "mappedStages": [
+          "GF-015",
+          "GF-024"
+        ],
+        "sourceLocator": "s. 12–13",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 421,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-023",
+        "requirement": "AI Act, Steam, Google Play, Apple and child content gates",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-024",
+        "mappedStages": [
+          "GF-021",
+          "GF-024"
+        ],
+        "sourceLocator": "s. 14–16",
+        "sourceStatus": "SOURCE CLAIM / VERIFY",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 422,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-024",
+        "requirement": "iOS Web/PWA, DMA alternative and native build tracks",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-024",
+        "mappedStages": [
+          "GF-009",
+          "GF-024"
+        ],
+        "sourceLocator": "s. 1, 14–16",
+        "sourceStatus": "SOURCE CLAIM / VERIFY",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 423,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-025",
+        "requirement": "Optional Android XR/OpenXR export",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-022, GF-024",
+        "mappedStages": [
+          "GF-009",
+          "GF-022",
+          "GF-024"
+        ],
+        "sourceLocator": "s. 11, 17",
+        "sourceStatus": "PROPOSED TARGET",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 424,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-026",
+        "requirement": "Tier 0–3 profiles, memory/FPS/draw-call performance budgets",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-020, GF-022",
+        "mappedStages": [
+          "GF-020",
+          "GF-022"
+        ],
+        "sourceLocator": "s. 8, 10, 17",
+        "sourceStatus": "PROPOSED TARGET",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 425,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-027",
+        "requirement": "Offline preservation, save portability and end-of-life operation",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-003, GF-021, GF-024",
+        "mappedStages": [
+          "GF-003",
+          "GF-021",
+          "GF-024"
+        ],
+        "sourceLocator": "s. 1, 4, 12–13",
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 426,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "OGX-028",
+        "requirement": "Edge-first TCO, 92% creator share and 2027 business KPIs",
+        "sourceBundle": [
+          "Przełomowy Game Builder 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-005, GF-023, GF-024",
+        "mappedStages": [
+          "GF-005",
+          "GF-023",
+          "GF-024"
+        ],
+        "sourceLocator": "s. 2–4, 13–17",
+        "sourceStatus": "BUSINESS HYPOTHESIS",
+        "sourcePageLocatorStatus": "PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 427,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-001",
+        "requirement": "Natywne Android Creator Studio Kotlin/Compose, profile phone/tablet/desktop",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-022",
+        "mappedStages": [
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 462,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-002",
+        "requirement": "Game Wizard i archetypy startowe",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-008, GF-022",
+        "mappedStages": [
+          "GF-008",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 463,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-003",
+        "requirement": "Mind Map 2.0, node graph z typowanymi portami i walidacją",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-004, GF-008",
+        "mappedStages": [
+          "GF-004",
+          "GF-008"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 464,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-004",
+        "requirement": "Smart Assets z bezpiecznym przypisywaniem komponentów i patch/undo",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-008, GF-010, GF-011",
+        "mappedStages": [
+          "GF-008",
+          "GF-010",
+          "GF-011"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 465,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-005",
+        "requirement": "Wspólny, wersjonowany JSON/Game IR dla No-Code/Pro/Hybrid",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-002, GF-008",
+        "mappedStages": [
+          "GF-002",
+          "GF-008"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 466,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-006",
+        "requirement": "Izolowany, prekompilowany Sandbox Preview Runtime",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-021",
+        "mappedStages": [
+          "GF-009",
+          "GF-021"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 467,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-007",
+        "requirement": "Offline-first, autosave, snapshot, sync queue i konflikt resolution",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-002, GF-003, GF-015",
+        "mappedStages": [
+          "GF-002",
+          "GF-003",
+          "GF-015"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 468,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-008",
+        "requirement": "Edytowalny eksport do Unity 6 i Unreal Engine 5.9 przez BYOL",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-023",
+        "mappedStages": [
+          "GF-009",
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 469,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-009",
+        "requirement": "Unity URP/Built-in, SpriteAtlas, DOTS/Burst jako opcjonalne profile",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-023",
+        "mappedStages": [
+          "GF-009",
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 470,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-010",
+        "requirement": "Unreal Blueprint/C++ export i Project Stripping",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-023",
+        "mappedStages": [
+          "GF-009",
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 471,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-011",
+        "requirement": "DCL-safe preview; brak pobierania/uruchamiania dowolnych DEX/.so",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-022",
+        "mappedStages": [
+          "GF-021",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 472,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-012",
+        "requirement": "Local AI, RAG, LiteRT/ML Kit/AICore, fallback i budżety pamięci",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-014, GF-022",
+        "mappedStages": [
+          "GF-014",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 473,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-013",
+        "requirement": "Chmurowe generowanie 3D/audio z licencją, provenance i kosztorysem",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-011, GF-013, GF-014",
+        "mappedStages": [
+          "GF-011",
+          "GF-013",
+          "GF-014"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 474,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-014",
+        "requirement": "ADPF, Thermal API, adaptive quality i performance hints",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-020, GF-022",
+        "mappedStages": [
+          "GF-020",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 475,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-015",
+        "requirement": "Vulkan 1.4/SPIR-V, GLES fallback, shader pipeline",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-022",
+        "mappedStages": [
+          "GF-009",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 476,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-016",
+        "requirement": "KTX2/Basis/ASTC, glTF/GLB/Meshopt i asset import",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-011, GF-022",
+        "mappedStages": [
+          "GF-011",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 477,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-017",
+        "requirement": "JNI/NDK, AHardwareBuffer/SPSC i sensoryczny input",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-022",
+        "mappedStages": [
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 478,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-018",
+        "requirement": "Dynamic page size, 16 KB ELF alignment i native allocator",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-022, GF-024",
+        "mappedStages": [
+          "GF-021",
+          "GF-022",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 479,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-019",
+        "requirement": "Perfetto, frame pacing, GPU memory, RSS/PSS i thermal telemetry",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-020, GF-022",
+        "mappedStages": [
+          "GF-020",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 480,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-020",
+        "requirement": "OMEGA-Sim/DES/Roofline jako symulator skalibrowany benchmarkami",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-020, GF-022",
+        "mappedStages": [
+          "GF-020",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 481,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-021",
+        "requirement": "LiteRT/T-MAC/BitNet/TurboQuant/HiRadix/XGrammar/MADDNESS/DejaVu jako kwalifikowane moduły",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-014, GF-022",
+        "mappedStages": [
+          "GF-014",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "PROPOSED / VERIFY",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 482,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-022",
+        "requirement": "Opcjonalny Remote Workstation Compute przez bezpieczne RPC",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-023",
+        "mappedStages": [
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 483,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-023",
+        "requirement": "On-device APK/AAB builder i podpisywanie",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-024",
+        "mappedStages": [
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 484,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-024",
+        "requirement": "AppLovin MAX/AdMob, UMP/CMP, consent i app-ads.txt",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-024",
+        "mappedStages": [
+          "GF-021",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 485,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-025",
+        "requirement": "Play Billing, IAP, pending/refund/restore i backend verification",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-024",
+        "mappedStages": [
+          "GF-021",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 486,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-026",
+        "requirement": "Multiplayer adaptery, Lobby/Relay/Matchmaking/CCD",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-023",
+        "mappedStages": [
+          "GF-009",
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 487,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-027",
+        "requirement": "Deep links/QR do uruchamiania prototypu w sandboxie",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-022, GF-024",
+        "mappedStages": [
+          "GF-022",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 488,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-028",
+        "requirement": "BYOL, Cloud Forge, izolowane runner-y i kosztorys buildów",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-015, GF-023",
+        "mappedStages": [
+          "GF-015",
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 489,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-029",
+        "requirement": "Unity/Unreal EULA, hosted build legal gate i DCL compliance",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-023, GF-024",
+        "mappedStages": [
+          "GF-021",
+          "GF-023",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED / LEGAL REVIEW",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 490,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "MOB-030",
+        "requirement": "Testy 2D/3D offline, osobne pakiety, save migration i update",
+        "sourceBundle": [
+          "Mobilny Silnik No-Code na Androida.pdf",
+          "Mobilny Kreator Gier OMEGA-X.pdf"
+        ],
+        "sourceRegisterStageText": "GF-020, GF-024",
+        "mappedStages": [
+          "GF-020",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "ACCEPTANCE CRITERIA",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 491,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-001",
+        "requirement": "Rust workspace z crate core/render/agent/editor i jedną binarką edytora",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-022",
+        "mappedStages": [
+          "GF-009",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "PROPOSED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 514,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-002",
+        "requirement": "Deterministyczny ECS, typed entities/components i serializacja sceny",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-002, GF-009",
+        "mappedStages": [
+          "GF-002",
+          "GF-009"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 515,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-003",
+        "requirement": "Hashowanie zasobów i stanu; FNV tylko dla cache, SHA-256 dla integralności",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-015, GF-021",
+        "mappedStages": [
+          "GF-015",
+          "GF-021"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 516,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-004",
+        "requirement": "Transakcyjny journal, snapshot, undo/redo, recovery i konflikt detection",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-003, GF-008",
+        "mappedStages": [
+          "GF-003",
+          "GF-008"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 517,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-005",
+        "requirement": "RQL z gramatyką, parserem typowanym, limitami i bez eval",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-004, GF-009",
+        "mappedStages": [
+          "GF-004",
+          "GF-009"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 518,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-006",
+        "requirement": "Renderer wgpu/WGSL, camera, scene graph, GPU telemetry",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-020",
+        "mappedStages": [
+          "GF-009",
+          "GF-020"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "PROPOSED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 519,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-007",
+        "requirement": "3D Gaussian Splatting jako odrębna ścieżka preview/background",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-011, GF-012",
+        "mappedStages": [
+          "GF-011",
+          "GF-012"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "PROPOSED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 520,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-008",
+        "requirement": "Agent roles Planner/SceneArchitect/ShaderEngineer/QaAuditor przez wspólny Agent OS",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-004",
+        "mappedStages": [
+          "GF-004"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 521,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-009",
+        "requirement": "MCP JSON-RPC 2.0 stdio z allowlist, scopes, limits i bezpiecznym loggingiem",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-004, GF-021",
+        "mappedStages": [
+          "GF-004",
+          "GF-021"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 522,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-010",
+        "requirement": "Bezpieczny tool registry z typowanymi input/output, timeout i idempotencją",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-004",
+        "mappedStages": [
+          "GF-004"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 523,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-011",
+        "requirement": "Integracja Aetheris przez Engine Adapter Fabric, bez konkurencyjnego Game IR",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-002, GF-009",
+        "mappedStages": [
+          "GF-002",
+          "GF-009"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 524,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-012",
+        "requirement": "Testy ECS/RQL/transaction/MCP, fuzz, fault injection i concurrency",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-020",
+        "mappedStages": [
+          "GF-020"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "ACCEPTANCE",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 525,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-013",
+        "requirement": "PBR/RT/physics produkcyjne jako osobne bramki, nie deklaracja prototypu",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-020",
+        "mappedStages": [
+          "GF-009",
+          "GF-020"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "ACCEPTANCE",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 526,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-014",
+        "requirement": "Kompatybilność wersji Rust/wgpu/egui/tokio/rmcp z lockfile i CI",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-023",
+        "mappedStages": [
+          "GF-009",
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "ACCEPTANCE",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 527,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "AET-015",
+        "requirement": "Round-trip import/export Game IR bez utraty semantyki",
+        "sourceBundle": [
+          "Architektura Nowego Silnika AI 2027.pdf"
+        ],
+        "sourceRegisterStageText": "GF-002, GF-009",
+        "mappedStages": [
+          "GF-002",
+          "GF-009"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "ACCEPTANCE",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 528,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-001",
+        "requirement": "Android Project Hub i Game Wizard z profilami Indie/AA/AAA",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-008, GF-022",
+        "mappedStages": [
+          "GF-008",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 534,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-002",
+        "requirement": "Agent Studio: czat, role, status, approvals, MCP i historia",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-004, GF-022",
+        "mappedStages": [
+          "GF-004",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 535,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-003",
+        "requirement": "Branching Flowchart Editor: DAG, persistent state, QTE, ending resolver",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-006, GF-007",
+        "mappedStages": [
+          "GF-006",
+          "GF-007"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 536,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-004",
+        "requirement": "Cinematic Studio: timeline, virtual camera, shot list i sequencer",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-007, GF-017, GF-018",
+        "mappedStages": [
+          "GF-007",
+          "GF-017",
+          "GF-018"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 537,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-005",
+        "requirement": "Dubbing/Lip-Sync: dialog tracks, fonemy, blendshapes i lokalizacja",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-013, GF-017, GF-018",
+        "mappedStages": [
+          "GF-013",
+          "GF-017",
+          "GF-018"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 538,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-006",
+        "requirement": "SFX/Audio Studio z niską latencją, miksowaniem i spatial audio",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-013, GF-018",
+        "mappedStages": [
+          "GF-013",
+          "GF-018"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 539,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-007",
+        "requirement": "Scene Viewport glTF/GLB, PBR preview, inspector i asset budgets",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-011, GF-022",
+        "mappedStages": [
+          "GF-011",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 540,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-008",
+        "requirement": "Exporter z oddzielnymi adapterami Godot/Unity/Unreal i legal gates",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-009, GF-021, GF-023",
+        "mappedStages": [
+          "GF-009",
+          "GF-021",
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 541,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-009",
+        "requirement": "Policy & Safety: provenance, licencje, report, approvals i child safety",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-021",
+        "mappedStages": [
+          "GF-021"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 542,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-010",
+        "requirement": "Knowledge Base z wersjonowaniem i proweniencją",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-015",
+        "mappedStages": [
+          "GF-015"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 543,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-011",
+        "requirement": "Profile Indie/AA/AAA sterują budżetem zasobów, rolami i pipeline",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-004, GF-020, GF-022",
+        "mappedStages": [
+          "GF-004",
+          "GF-020",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "PROPOSED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 544,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-012",
+        "requirement": "Android NDK/JNI, 16 KB ELF/ZIP alignment i dynamic page size",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-022, GF-024",
+        "mappedStages": [
+          "GF-021",
+          "GF-022",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "ACCEPTANCE",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 545,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-013",
+        "requirement": "WorkManager/UIDT dla dużych pobrań, resume/cancel i storage errors",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-003, GF-022",
+        "mappedStages": [
+          "GF-003",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 546,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-014",
+        "requirement": "Android Keystore + Tink/DataStore lub zatwierdzony secure storage",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-022",
+        "mappedStages": [
+          "GF-021",
+          "GF-022"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "PROPOSED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 547,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-015",
+        "requirement": "GGUF untrusted-input validation, checksums, quarantine i parser isolation",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-014, GF-021",
+        "mappedStages": [
+          "GF-014",
+          "GF-021"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 548,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-016",
+        "requirement": "AI packs rozdzielają wagi od kodu wykonywalnego i bibliotek natywnych",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-014, GF-021, GF-024",
+        "mappedStages": [
+          "GF-014",
+          "GF-021",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 549,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-017",
+        "requirement": "Prompt/content safety, report dialog, audit tests i reviewer access",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-021, GF-024",
+        "mappedStages": [
+          "GF-021",
+          "GF-024"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 550,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-018",
+        "requirement": "Quantic Dream-inspired narrative/camera/performance capture patterns",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-006, GF-007, GF-017",
+        "mappedStages": [
+          "GF-006",
+          "GF-007",
+          "GF-017"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "REFERENCE ONLY",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 551,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-019",
+        "requirement": "Consent, access control, retention i provenance dla voice/face/body capture",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-017, GF-021",
+        "mappedStages": [
+          "GF-017",
+          "GF-021"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "SPECIFIED",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 552,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      },
+      {
+        "id": "GBS-020",
+        "requirement": "End-to-end mobile flow create→preview→QA→real engine export",
+        "sourceBundle": [
+          "Struktura Game Builder Studio PRO (1).pdf"
+        ],
+        "sourceRegisterStageText": "GF-008, GF-020, GF-022, GF-023",
+        "mappedStages": [
+          "GF-008",
+          "GF-020",
+          "GF-022",
+          "GF-023"
+        ],
+        "sourceLocator": null,
+        "sourceStatus": "ACCEPTANCE",
+        "sourcePageLocatorStatus": "NOT_PRESERVED_IN_REGISTER",
+        "registerPath": "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "registerLine": 553,
+        "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
+        "relatedRequirementIds": [],
+        "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row."
+      }
+    ]
+  }
 }
