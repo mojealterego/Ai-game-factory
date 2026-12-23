@@ -501,3 +501,78 @@ Oba dokumenty opisują jeden spójny kierunek produktu. Pierwszy definiuje warst
 - Model reklamowy, ceny Pro, kredyty AI i koszty runnerów są propozycją biznesową, nie zatwierdzonym cennikiem.
 - Wszystkie MOB-001–MOB-030 pozostają SPECIFIED/PROPOSED do czasu implementacji, testów i dowodów. Sam dokument, diagram, benchmark producenta lub symulacja nie oznacza statusu IMPLEMENTED/TESTED/INTEGRATED.
 
+
+
+## 11. Aetheris Engine i Game Builder Studio PRO — rejestr wymagań
+
+**Źródła:** `Architektura Nowego Silnika AI 2027.pdf` (65 stron), `Struktura Game Builder Studio PRO (1).pdf` (13 stron), `Analiza autorskich technologii Quantic Dream i uni...PDF` (11 stron). Status poniższych pozycji: SPECIFIED / ARCHITECTURE_PROPOSAL, chyba że wskazano inaczej.
+
+### 11.1. Aetheris Engine
+
+| ID | Wymaganie | Etap GF | Status |
+|---|---|---|---|
+| AET-001 | Rust workspace z crate core/render/agent/editor i jedną binarką edytora | GF-009, GF-022 | PROPOSED |
+| AET-002 | Deterministyczny ECS, typed entities/components i serializacja sceny | GF-002, GF-009 | SPECIFIED |
+| AET-003 | Hashowanie zasobów i stanu; FNV tylko dla cache, SHA-256 dla integralności | GF-015, GF-021 | SPECIFIED |
+| AET-004 | Transakcyjny journal, snapshot, undo/redo, recovery i konflikt detection | GF-003, GF-008 | SPECIFIED |
+| AET-005 | RQL z gramatyką, parserem typowanym, limitami i bez eval | GF-004, GF-009 | SPECIFIED |
+| AET-006 | Renderer wgpu/WGSL, camera, scene graph, GPU telemetry | GF-009, GF-020 | PROPOSED |
+| AET-007 | 3D Gaussian Splatting jako odrębna ścieżka preview/background | GF-011, GF-012 | PROPOSED |
+| AET-008 | Agent roles Planner/SceneArchitect/ShaderEngineer/QaAuditor przez wspólny Agent OS | GF-004 | SPECIFIED |
+| AET-009 | MCP JSON-RPC 2.0 stdio z allowlist, scopes, limits i bezpiecznym loggingiem | GF-004, GF-021 | SPECIFIED |
+| AET-010 | Bezpieczny tool registry z typowanymi input/output, timeout i idempotencją | GF-004 | SPECIFIED |
+| AET-011 | Integracja Aetheris przez Engine Adapter Fabric, bez konkurencyjnego Game IR | GF-002, GF-009 | SPECIFIED |
+| AET-012 | Testy ECS/RQL/transaction/MCP, fuzz, fault injection i concurrency | GF-020 | ACCEPTANCE |
+| AET-013 | PBR/RT/physics produkcyjne jako osobne bramki, nie deklaracja prototypu | GF-009, GF-020 | ACCEPTANCE |
+| AET-014 | Kompatybilność wersji Rust/wgpu/egui/tokio/rmcp z lockfile i CI | GF-009, GF-023 | ACCEPTANCE |
+| AET-015 | Round-trip import/export Game IR bez utraty semantyki | GF-002, GF-009 | ACCEPTANCE |
+
+### 11.2. Game Builder Studio PRO
+
+| ID | Wymaganie | Etap GF | Status |
+|---|---|---|---|
+| GBS-001 | Android Project Hub i Game Wizard z profilami Indie/AA/AAA | GF-008, GF-022 | SPECIFIED |
+| GBS-002 | Agent Studio: czat, role, status, approvals, MCP i historia | GF-004, GF-022 | SPECIFIED |
+| GBS-003 | Branching Flowchart Editor: DAG, persistent state, QTE, ending resolver | GF-006, GF-007 | SPECIFIED |
+| GBS-004 | Cinematic Studio: timeline, virtual camera, shot list i sequencer | GF-007, GF-017, GF-018 | SPECIFIED |
+| GBS-005 | Dubbing/Lip-Sync: dialog tracks, fonemy, blendshapes i lokalizacja | GF-013, GF-017, GF-018 | SPECIFIED |
+| GBS-006 | SFX/Audio Studio z niską latencją, miksowaniem i spatial audio | GF-013, GF-018 | SPECIFIED |
+| GBS-007 | Scene Viewport glTF/GLB, PBR preview, inspector i asset budgets | GF-011, GF-022 | SPECIFIED |
+| GBS-008 | Exporter z oddzielnymi adapterami Godot/Unity/Unreal i legal gates | GF-009, GF-021, GF-023 | SPECIFIED |
+| GBS-009 | Policy & Safety: provenance, licencje, report, approvals i child safety | GF-021 | SPECIFIED |
+| GBS-010 | Knowledge Base z wersjonowaniem i proweniencją | GF-015 | SPECIFIED |
+| GBS-011 | Profile Indie/AA/AAA sterują budżetem zasobów, rolami i pipeline | GF-004, GF-020, GF-022 | PROPOSED |
+| GBS-012 | Android NDK/JNI, 16 KB ELF/ZIP alignment i dynamic page size | GF-021, GF-022, GF-024 | ACCEPTANCE |
+| GBS-013 | WorkManager/UIDT dla dużych pobrań, resume/cancel i storage errors | GF-003, GF-022 | SPECIFIED |
+| GBS-014 | Android Keystore + Tink/DataStore lub zatwierdzony secure storage | GF-021, GF-022 | PROPOSED |
+| GBS-015 | GGUF untrusted-input validation, checksums, quarantine i parser isolation | GF-014, GF-021 | SPECIFIED |
+| GBS-016 | AI packs rozdzielają wagi od kodu wykonywalnego i bibliotek natywnych | GF-014, GF-021, GF-024 | SPECIFIED |
+| GBS-017 | Prompt/content safety, report dialog, audit tests i reviewer access | GF-021, GF-024 | SPECIFIED |
+| GBS-018 | Quantic Dream-inspired narrative/camera/performance capture patterns | GF-006, GF-007, GF-017 | REFERENCE ONLY |
+| GBS-019 | Consent, access control, retention i provenance dla voice/face/body capture | GF-017, GF-021 | SPECIFIED |
+| GBS-020 | End-to-end mobile flow create→preview→QA→real engine export | GF-008, GF-020, GF-022, GF-023 | ACCEPTANCE |
+
+### 11.3. Ograniczenia źródeł
+
+1. Aetheris w PDF jest projektem referencyjnym v0.1. Sam kod w dokumencie nie dowodzi obecności, kompilacji ani jakości w repozytorium AI Game Factory.
+2. FNV-1a nie jest kryptograficznym mechanizmem integralności. Nie używać go do podpisów, bezpieczeństwa ani trust decisions.
+3. MCP, RQL i agent tools wymagają testów bezpieczeństwa; zakaz eval nie zastępuje sandboxa, capability modelu i kontroli uprawnień.
+4. Prosty renderer z prymitywami i splatami nie jest pełnym silnikiem AAA; PBR, fizyka, kolizje, NavMesh, streaming i platform support wymagają osobnych dowodów.
+5. Game Builder Studio PRO zawiera rozbudowaną strukturę modułów i przykładowe konfiguracje. Wersje API/SDK, ceny, limity, licencje, statusy bibliotek i terminy polityk sklepów są twierdzeniami źródłowymi do weryfikacji.
+6. Wzorce Quantic Dream służą wyłącznie jako analiza funkcjonalna. Nie kopiować kodu, danych, materiałów, nazw chronionych ani niepublicznych technologii.
+7. Wymagania GBS częściowo pokrywają się z MOB-001–MOB-030 i OGX-001–OGX-028. Wspólne wymagania mają być implementowane raz, w istniejących bounded contexts.
+8. Wszystkie identyfikatory AET/GBS pozostają SPECIFIED/PROPOSED/ACCEPTANCE; brak dowodów implementacji i testów w tej aktualizacji.
+
+### 11.4. Mapowanie do etapów GF
+
+- GF-002: Game IR, ECS, transakcje i kompatybilność serializacji.
+- GF-003: trwałość transakcji, pobieranie/wznawianie, kolejka i recovery.
+- GF-004: agent registry, RQL tools, MCP i policy scopes.
+- GF-006–008: branching narrative, cinematic flow i Game Wizard/compiler.
+- GF-009: Aetheris jako adapter silnika, renderer i formaty wymiany.
+- GF-011–013: viewport, 3D, audio, dubbing i lip-sync.
+- GF-015: knowledge/provenance/asset lineage.
+- GF-017–018: performance capture, virtual camera i postprodukcja.
+- GF-020–021: testy, bezpieczeństwo, zgody, licencje i AI safety.
+- GF-022–023: Android Studio, NDK, build worker i profile sprzętowe.
+- GF-024: końcowy podpisany APK/AAB i dystrybucja.
