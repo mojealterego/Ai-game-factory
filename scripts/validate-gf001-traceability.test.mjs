@@ -50,7 +50,9 @@ const validManifest = () => ({
       registerPath: "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
       registerLine: 3,
       auditStatus: "PENDING_IMPLEMENTATION_EVIDENCE",
-      relatedRequirementIds: [],
+      relatedRequirementIds: ["PDF-A-001"],
+      mappingDisposition: "CROSS_CUTTING_RELATED",
+      mappingEvidence: "The short fixture description overlaps the primary fixture requirement; no implementation claim is made.",
       evidence: "Preserved legacy source-register row; implementation not audited."
     }]
   }
@@ -158,4 +160,25 @@ test("rejects an invalid legacy source page locator status", () => {
   manifest.legacySourceRegister.entries[0].sourcePageLocatorStatus = "PAGE_VERIFIED";
   const result = validateTraceability(manifest, validationOptions);
   assert.ok(result.errors.some(error => error.includes("invalid sourcePageLocatorStatus")));
+});
+
+test("rejects a legacy requirement without an explicit mapping decision", () => {
+  const manifest = validManifest();
+  delete manifest.legacySourceRegister.entries[0].mappingDisposition;
+  const result = validateTraceability(manifest, validationOptions);
+  assert.ok(result.errors.some(error => error.includes("invalid mappingDisposition")));
+});
+
+test("rejects a distinct requirement linked to another requirement group", () => {
+  const manifest = validManifest();
+  manifest.legacySourceRegister.entries[0].mappingDisposition = "DISTINCT_REQUIREMENT";
+  const result = validateTraceability(manifest, validationOptions);
+  assert.ok(result.errors.some(error => error.includes("DISTINCT_REQUIREMENT cannot point")));
+});
+
+test("rejects an empty semantic mapping explanation", () => {
+  const manifest = validManifest();
+  manifest.legacySourceRegister.entries[0].mappingEvidence = " ";
+  const result = validateTraceability(manifest, validationOptions);
+  assert.ok(result.errors.some(error => error.includes("mappingEvidence is required")));
 });
