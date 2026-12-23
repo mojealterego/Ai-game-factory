@@ -3,7 +3,7 @@
 **Stan:** AUDYT W TOKU — GF-001 pozostaje aktywny  
 **Repozytorium:** `mojealterego/Ai-game-factory`  
 **Gałąź:** `main`  
-**Snapshot kodu objęty audytem:** `c75a9acd5945b6c16ae62b3ee73806729fa1fa65`  
+**Snapshot kodu objęty audytem:** `26b3f9068d51c1819a1eeb3c8f097b0590fce67f`  
 **Data audytu:** 2026-12-23
 
 ## 1. Źródła i pokrycie stron
