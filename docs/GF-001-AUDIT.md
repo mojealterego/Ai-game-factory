@@ -31,11 +31,16 @@ Odtworzono maszynowy indeks wszystkich **126 wierszy wymagań** z `docs/SOURCE_R
 
 | Kontrola historycznego rejestru | Wynik |
 |---|---:|
-| Wiersze wymagań zindeksowane | 126/126 |
-| Zgodność ID i linii z rejestrem | 126/126 |
+| Wiersze wymagań zindeksowane i sprawdzone z rejestrem | 126/126 |
+| Przypisane do istniejących grup macierzy | 121/126 |
+| Odrębne wymagania specjalistyczne | 5/126 |
+| Relacje legacy → istniejąca grupa | 263 |
+| Powiązania wstępne z powodu niedostępnego PDF | 42 |
 | Wpisy z zachowanym locator-em strony źródłowej | 45/126 |
 | Wpisy bez locator-a strony w starym rejestrze | 81/126 |
 | Wpisy z audytem implementacji/testów oczekującym | 126/126 |
+
+Dla 121 historycznych pozycji powiązania do obecnej macierzy mają status relacji przekrojowej, a nie twierdzenia o identyczności wszystkich szczegółów. 42 z tych powiązań są wstępne, ponieważ oryginalny PDF nie był dostępny do ponownego odczytu. Pięć pozycji (GLS/GQP, MONSTRUM, ImandraX i edukacyjny Pygame) zachowano jako odrębne wymagania; nie wciskano ich na siłę do ogólnej architektury. Wiersz MARKET-001 jest wyłącznie powiązany z grupami weryfikacji twierdzeń źródłowych.
 
 Ważne ograniczenie: indeks 126 pozycji nie oznacza jeszcze pełnego sprawdzenia kodu i testów dla wszystkich tych wymagań. Dla 81 wierszy stary rejestr nie zachował numeru strony PDF; nie wolno dopowiadać tych numerów. Oryginały części historycznych PDF-ów (m.in. duży pakiet GLS/GQP, OMEGA Game Builder/Cinematic, raporty rynku i Aetheris) nie były dostępne w bieżącym wyszukiwaniu plików, dlatego ich pełne ponowne odczytanie i page-level mapping pozostają otwarte. Odtworzone cztery starsze PDF-y (67 stron) są już włączone do głównej macierzy.
 
@@ -76,14 +81,14 @@ Macierz zawiera **174 odwołania do plików i testów** (137 plików implementac
 
 Dodano:
 - `npm run validate:gf001` — walidację zakresów stron, duplikatów, referencji plików/testów, bezpieczeństwa ścieżek, dozwolonych etapów GF oraz zgodności 126 historycznych wpisów z konkretnymi liniami rejestru;
-- `npm run test:gf001` — 14 testów Node.js `node:test` sprawdzających walidator, w tym testy historycznych ID, linii źródłowych, mapowania etapów i bezpiecznych ścieżek;
+- `npm run test:gf001` — 17 testów Node.js `node:test` sprawdzających walidator, w tym testy historycznych ID, linii źródłowych, mapowania semantycznego, mapowania etapów i bezpiecznych ścieżek;
 - `.github/workflows/gf001-traceability.yml` — workflow uruchamiający powyższe komendy na zmianach GF-001.
 
 **Wynik weryfikacji danych w tej sesji:** wykonano niezależną kontrolę w pamięci na podstawie bieżącego drzewa GitHub i treści rejestru: 144/144 stron, 126/126 ID historycznych, zero rozbieżności tekstu/linii/etapów, 174/174 ścieżki plików/testów istnieją, zero nieprawidłowych powiązań. Jest to kontrola danych, nie wykonanie plików `.mjs`.
 
-**Wykonanie testów jednostkowych walidatora:** `npm run test:gf001` zakończyło się lokalnie wynikiem **14/14 PASS** na Node 22.16.0. Pliki `scripts/validate-gf001-traceability.mjs` i `scripts/validate-gf001-traceability.test.mjs` uruchomione lokalnie były kopiami bajt-w-bajt aktualnych plików z `main`; ich wyliczone Git blob SHA zgadzają się z SHA zwróconymi przez GitHub. Testy obejmują fixtures i kontrakty walidatora, nie pełny produkt Factory Core.
+**Wykonanie testów jednostkowych walidatora:** `npm run test:gf001` zakończyło się lokalnie wynikiem **17/17 PASS** na Node 22.16.0. Pliki `scripts/validate-gf001-traceability.mjs` i `scripts/validate-gf001-traceability.test.mjs` uruchomione lokalnie były kopiami bajt-w-bajt aktualnych plików z `main`; ich wyliczone Git blob SHA zgadzają się z SHA zwróconymi przez GitHub. Testy obejmują fixtures i kontrakty walidatora, nie pełny produkt Factory Core.
 
-`npm run validate:gf001` przeszło na lokalnym zestawie fixture. Pełny manifest repozytorium przeszedł odrębną kontrolę danych in-memory: strony, legacy rows, etapy i pliki wskazane w macierzy bez rozbieżności. Nie uruchomiono jednak CLI walidatora na pełnym produkcyjnym JSON w lokalnym checkout, ponieważ DNS uniemożliwił klon repozytorium. GitHub Actions dla najnowszych pushy kończył job bez kroków (`steps=[]`), a logi joba nie są dostępne (404); nie jest to wynik testów kodu.
+`npm run validate:gf001` przeszło na lokalnym zestawie fixture. Pełny manifest repozytorium przeszedł odrębną kontrolę danych in-memory: strony, legacy rows, etapy i pliki wskazane w macierzy bez rozbieżności. Nie uruchomiono jednak CLI walidatora na pełnym produkcyjnym JSON w lokalnym checkout, ponieważ DNS uniemożliwił klon repozytorium. GitHub Actions dla ostatnich pushy kończył job bez kroków (`steps=[]`), a logi joba nie są dostępne (404); nie jest to wynik testów kodu. Pełnego produkcyjnego manifestu nie uruchomiono lokalnie przez CLI z powodu braku DNS do GitHub.
 
 11 plików testowych walidatora same nie pokrywają 100% logiki krytycznej Factory Core. W GF-001 wymagane jest udokumentowanie obecnego zasięgu testów krytycznych i braków; właściwe rozszerzanie testów produktu ma pozostać przypisane do właściwych etapów GF, bez rozpoczynania przyszłych etapów.
 
