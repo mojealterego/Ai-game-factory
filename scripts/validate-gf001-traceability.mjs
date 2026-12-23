@@ -9,6 +9,7 @@ const VALID_STATUSES = new Set(["SPECIFIED", "IMPLEMENTED", "TESTED", "INTEGRATE
 const VALID_COVERAGE = new Set(["NONE", "PARTIAL", "COMPLETE"]);
 const VALID_TEST_EXECUTION = new Set(["NOT_AVAILABLE", "NOT_EXECUTED", "EXECUTED"]);
 const VALID_LEGACY_AUDIT_STATUSES = new Set(["PENDING_IMPLEMENTATION_EVIDENCE", "AUDITED_WITH_EVIDENCE"]);
+const VALID_MAPPING_DISPOSITIONS = new Set(["CROSS_CUTTING_RELATED", "SOURCE_CLAIM_ONLY", "DISTINCT_REQUIREMENT"]);
 const VALID_GF_STAGE = /^GF-(00[1-9]|01[0-9]|02[0-4])$/;
 
 function isRecord(value) {
@@ -164,7 +165,18 @@ function validateLegacyRegister(manifest, requirementIds, options, errors) {
       for (const relatedId of entry.relatedRequirementIds) {
         if (!requirementIds.has(relatedId)) addError(errors, id + ": relatedRequirementId does not exist: " + relatedId + ".");
       }
+      if (entry.mappingDisposition === "CROSS_CUTTING_RELATED" && entry.relatedRequirementIds.length === 0) {
+        addError(errors, id + ": CROSS_CUTTING_RELATED requires at least one relatedRequirementId.");
+      }
+      if (entry.mappingDisposition === "SOURCE_CLAIM_ONLY" && entry.relatedRequirementIds.length === 0) {
+        addError(errors, id + ": SOURCE_CLAIM_ONLY requires at least one claim-verification group.");
+      }
+      if (entry.mappingDisposition === "DISTINCT_REQUIREMENT" && entry.relatedRequirementIds.length !== 0) {
+        addError(errors, id + ": DISTINCT_REQUIREMENT cannot point to an existing equivalent group.");
+      }
     }
+    if (!VALID_MAPPING_DISPOSITIONS.has(entry.mappingDisposition)) addError(errors, id + ": invalid mappingDisposition.");
+    if (typeof entry.mappingEvidence !== "string" || !entry.mappingEvidence.trim()) addError(errors, id + ": mappingEvidence is required.");
     if (typeof entry.evidence !== "string" || !entry.evidence.trim()) addError(errors, id + ": evidence note is required.");
     if (entry.sourceLocator === null) sourceLocatorMissing += 1;
     else sourceLocatorCount += 1;
