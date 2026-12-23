@@ -44,6 +44,7 @@ Nie budujemy kopii Unity, Unreal, Godot, Ludo, Rosebud, Fable, Quantic Dream ani
 - `Struktura Game Builder Studio PRO (1).pdf` — modułowa aplikacja Android, hybrydowy on-device/companion-cloud, wieloagentowe studio, flowchart/cinematic/audio/dubbing/viewport/exporter, wzorce Quantic Dream, Android native i testy bezpieczeństwa.
 - `Architektura Game Builder Studio PRO (2).pdf` — 19 stron: hybrydowe Studio Android + Godot/Filament/Unreal, Tier 1–4, LangGraph/CrewAI/MCP, durable checkpoints/HITL, Room/offline queue, OpenUSD/glTF, generowanie i retopologia 3D, polski dubbing/TTS/Audio2Face, SFX/spatial audio, haptyka, koszty GPU/API oraz bramki Android 16 KB, FGS, licencji i Google Play. Wersje, ceny, terminy i warunki dostawców pozostają twierdzeniami źródłowymi do weryfikacji.
 - `Analiza autorskich technologii Quantic Dream i uni...PDF` — analiza MCP/CLI/headless/CI-CD i udokumentowanych wzorców narracji, performance capture, kamery oraz renderingu; nie stanowi licencji na zamknięte technologie ani dane.
+- `Raport: Architektura, Optymalizacja i Wybór Najlepszych Narzędzi AI Game Builder w 2026 Roku.pdf` — 11 stron: porównanie Rosebud AI, Revolt AI, World Labs/Marble, Makko AI i Reblin; TTG i koszty lokalne/chmurowe; ryzyka IP/UGC; benchmarkowanie modeli; wzorce projektowe; koncepcja ApexForge dla Unreal (narracja/questy, Memento saves, world generation, editor automation, cinematic, dubbing/lip-sync i telemetria). Dostawcy, wersje, ceny, TTG, wyniki benchmarków i twierdzenia rynkowe są hipotezami wymagającymi aktualnej weryfikacji i reprodukcji.
 
 ### 2.2 Klasy dowodów
 
@@ -101,6 +102,11 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Zinwentaryzować istniejące moduły Android i ustalić jeden kanoniczny projekt; porównać je z proponowanym monorepo (app/core/feature/native/orchestrator/schemas/templates/ci), bez tworzenia drugiej aplikacji ani dublowania Factory Core.
 - Zmapować wszystkie obszary dokumentu: Tier 1–4, Godot/Filament/Unreal, LangGraph/CrewAI/MCP, Room/offline queue, OpenUSD/glTF, 3D retopology, dubbing/voice consent, Audio2Face, Wwise/FMOD/MetaSounds, haptics, Android 16 KB/FGS, GPU workers, cost budgets i release checks.
 
+- Dodać raport „Architektura, Optymalizacja i Wybór Najlepszych Narzędzi AI Game Builder w 2026 Roku” (11 stron) do requirement traceability. Rozdzielić: (a) udokumentowane możliwości produktu, (b) twierdzenia dostawców, (c) hipotezy raportu, (d) wymagania architektoniczne możliwe do wdrożenia niezależnie od dostawcy.
+- Zweryfikować dostępność, oficjalne API/SDK, eksport źródeł, lokalne wykonanie, licencje komercyjne, politykę treningu na danych, retencję, ceny i limity dla Rosebud AI, Revolt AI, World Labs/Marble, Makko AI, Reblin oraz wskazanych narzędzi Unreal. Nie zakładać, że nazwa produktu lub opis raportu oznacza działające API.
+- Dodać macierz benchmarków TTG, jakości kodu, poprawności integracji, kosztu, pamięci i prywatności; wartości z raportu (m.in. czasy 3–10 s i 25 s–2 min, 87% adopcji, ceny API i wyniki modeli) oznaczyć UNVERIFIED do czasu reprodukowalnego pomiaru.
+- Sprawdzić istniejące zapisy logiki, wzorców projektowych, save system, telemetry i editor adapters; mapować luki do istniejących GF, bez tworzenia osobnego produktu ApexForge.
+
 **Odbiór:** kompletna macierz wymagań, audyt drzewa repozytorium i raport różnic; testy walidatora macierzy.
 
 ### GF-002 — Factory Core i kontrakty
@@ -118,6 +124,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Tier profile (1–4) jest typowaną konfiguracją capabilities/budżetów/targetów: Tier 1–2 mogą wskazywać Godot/Filament, Tier 3–4 Unreal/remote GPU, ale profil nie oznacza dostępności ani licencji danego toolchainu.
 - Manifest postaci i głosu oddziela dane fabularne od danych biometrycznych/wizerunkowych; zgody, zakres, cel, region, czas obowiązywania i wycofanie są osobnym rekordem z kontrolą dostępu.
 
+- Rozszerzyć Game IR o typowane definicje `GameplayState`, `StateTransition`, `GameplayEvent`, `QuestDefinition`, `DialogueNode`, `InventoryDefinition`, `WeaponDefinition`, `DifficultyProfile`, `SaveSchema` i `TelemetryEventSchema`; wszystkie encje otrzymują stable ID, wersję, walidację referencji i migracje.
+- Definicje broni, przeciwników, przedmiotów i interakcji przechowywać jako dane/komponenty, a nie hard-coded instrukcje switch/case. Fabryki obiektów mają być typed factories z rejestrem konstruktorów i capability validation; nie dopuszczać dowolnego reflection/eval.
+- Save schema przechowuje wyłącznie stabilne identyfikatory i serializowalny stan progresji (np. quest ID, odblokowane zdolności, inventory, transform/checkpoint), a nie surowe instancje całego świata. Wersjonowanie i migracje muszą być jawne.
+
 **Odbiór:** contract tests, migracje, deterministyczne round-trip serialization.
 
 ### GF-003 — Job Runtime i orkiestracja
@@ -134,6 +144,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Operacje 3D, dubbing, SFX, bake i build mają bramkę HITL przed poniesieniem kosztu lub modyfikacją projektu; odmowa kończy gałąź bez uruchamiania downstream jobs. Wznowienie musi być możliwe po restarcie procesu.
 - Generowanie 3D/audio może działać równolegle wyłącznie w niezależnych, limitowanych jobach; kontrolować concurrency, provider rate limits, retry budget, koszty, cancellation i cleanup osieroconych zasobów.
 - Długie zadania mobilne nie mogą polegać na nieograniczonym Foreground Service; transfery i prace w tle mają trwałą kolejkę, resumable chunks, checksum, backoff i odzyskiwanie po timeout.
+
+- Dla edycji przez agentów dodać patch journal i Rewind: każdy patch ma bazową rewizję, payload hash, autora/agent ID, zakres plików, walidację i odwracalny inverse patch. Cofnięcie nie może kasować cudzych późniejszych zmian; wykrywać konflikty i wymagać merge/approval.
+- Zapisy stanu gry i postępu produkcji muszą być atomowe: snapshot + journal, checksum, fsync/transaction semantics właściwe dla storage, recovery po crashu i testy migracji. Operacje save/load są idempotentne i odporne na duplikaty.
 
 **Odbiór:** testy crash/restart, exactly-once effect przy at-least-once delivery, brak utraty zaakceptowanych jobów.
 
@@ -153,6 +166,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Zdefiniować zespoły: Narrative/GDD & QTE; 3D/retopology; Character/Animation/Lip-Sync; Polish Dubbing; SFX/Music; Engine/Build; QA/Release/License. Każdy ma typed input/output, ograniczone narzędzia, region policy, koszt/timeout i raport dowodów.
 - Agent nie może sam potwierdzić zgody na głos, licencji assetu, budżetu, eksportu ani destrukcyjnej zmiany sceny. Approval jest podpisanym zdarzeniem użytkownika przypisanym do wersji joba i payload hash.
 
+- Agent coding ma działać w pętli plan → typed patch → static checks → unit/integration tests → engine validation → preview/playtest → evidence report. Model nie może oznaczyć zadania jako zakończonego na podstawie samego wygenerowania kodu.
+- Wymusić architektoniczne polityki generowania: małe moduły, separację danych od logiki, dependency inversion, SOLID/Open-Closed, typed events, ograniczone zależności i testowalność. Agent wybiera wzorzec z katalogu zatwierdzonych rozwiązań i uzasadnia go; nie narzuca wzorca bez kontekstu.
+- Dostęp do terminala/editor automation jest przez izolowane, typowane narzędzia z allowlist, ograniczeniem katalogu roboczego, timeoutem, limitem zasobów, audytem i approval dla operacji destrukcyjnych. Rewind/Git są mechanizmem odzyskiwania, nie substytutem testów.
+
 **Odbiór:** contract, policy, concurrency, prompt-injection i adversarial tests.
 
 ### GF-005 — Research Lab, Reference & Ideation
@@ -161,6 +178,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Warianty, mieszanie mechanik/gatunków, scoring i wybór.
 - Research z cytowanymi źródłami, datą, confidence i prawami użycia.
 - Eksport do GDD i Game DNA.
+
+- Rozszerzyć research scoring o perspektywę kamery, styl artystyczny, sterowanie/game feel, docelową platformę, rozmiar zespołu, dostęp do kodu źródłowego, wymagania multiplayer i model dystrybucji. Brak danych wejściowych ma być jawnie oznaczony jako unknown, nie zgadywany.
+- Katalogować AI Game Buildery według kategorii: web-native prototyping, natywne/hybrydowe IDE, spatial/world generation, 2D sprite/animation, mobile-first i engine-native agent. Wyniki porównania muszą zawierać datę weryfikacji i źródła.
 
 **Odbiór:** odtwarzalne zestawy idei, traceability źródeł i testy zgodności ograniczeń.
 
@@ -174,6 +194,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 
 - Rozszerzyć NarrativeGraph o duże DAG-i rozgałęzień, zmienne stanu, wybory jawne/ukryte, konsekwencje odroczone, warunki QTE i wiele zakończeń; wartości liczbowe z materiałów są przykładami referencyjnymi, nie twardym limitem ani kryterium ukończenia.
 - Narrative Agent wykonuje reachability, wykrywanie ślepych uliczek, nieosiągalnych zakończeń, cykli, sprzeczności kanonu i regresji ścieżek; `UNKNOWN`/timeout nie jest PASS.
+
+- Narracja jako kod: typed quest/dialogue graph z warunkami, zmiennymi, eventami, wymaganiami, nagrodami i konsekwencjami. Walidować reachability, brakujące referencje, cykle, softlocki, niewykonalne warunki i spójność kanonu.
+- Questy i dialogi eksportować do adapterów silnika jako dane/asset definitions; nie generować bezpośrednio niekontrolowanych skryptów. Zmiany agenta muszą przejść diff, walidację i playtest ścieżek.
 
 **Odbiór:** seed + event log daje ten sam state hash; wymagane zakończenia osiągalne; brak niezamierzonych soft-locków.
 
@@ -192,6 +215,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - QTE i sensoryczne sygnały mają profile dostępności: remap input, hold-instead-of-tap, regulacja intensywności haptyki, opcja wyłączenia, brak obowiązkowego gestu/żyroskopu; logika rozgrywki musi pozostać poprawna bez wibratora.
 - Projekt referencyjny „Człowiek Roku / Cieszyn Noir” traktować jako vertical slice i fixture walidacyjny (4 akty/70 rozdziałów/>50 profili według źródła), a nie jako automatycznie zatwierdzoną treść ani limit produktu. Oddzielić szablon od prywatnych danych i zapewnić redakcję/zgody.
 
+- Rozszerzyć reżyserię o timeline zdarzeń gameplay/cinematic, triggerowane sekwencje, shot/camera tracks i synchronizację z quest state. Project Avalanche i Narrative Pro z raportu są wyłącznie nazwami kandydatów/adapters do weryfikacji, nie wymaganymi zależnościami.
+- Weryfikować przejście cinematic ↔ gameplay, pomijanie/przerywanie scen, save/load w checkpointach, lokalizację dialogów i synchronizację audio/animacji.
+
 **Odbiór:** testy ścieżek, kamer, synchronizacji i continuity; demonstrator interaktywnego dramatu.
 
 ### GF-008 — AI Game Builder & Game Compiler
@@ -208,6 +234,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Game Builder Studio PRO dostarcza dashboard Tier 1–4, Project Hub, AI Director, narrative flowchart, asset/character creator, dubbing lab, cutscene sequencer, SFX/music lab, settings architect i build/deploy. Moduły są powierzchniami jednego produktu, współdzielą Game IR, policy, jobs i asset registry.
 - Tier 1: proste 2D; Tier 2: mobilne 3D; Tier 3: narracyjne AA; Tier 4: interaktywny dramat AAA. Profile sterują silnikiem, asset budgets, jakością, audio, cutscenes, platformą i trybem compute; nie stanowią deklaracji jakości AAA.
 - Szablon projektu referencyjnego jest fixture end-to-end: manifest GDD, rozdziały/akty, character bible, QTE, menu/settings, post-game/DLC, audio events i build profile. Wszystkie dane testowe muszą być jawnie oznaczone jako sample i posiadać prawa do użycia.
+
+- Włączyć workflow „ApexForge” jako zestaw funkcji w istniejącym AI Game Builder: brief fabularny → GDD/Game DNA → quest/dialogue graph → gameplay systems → scene/world plan → asset requests → engine patches → build/preview → QA. Nie tworzyć oddzielnej aplikacji ani drugiego kompilatora.
+- Dodać iteracyjny Vibe Coding z ograniczeniem do Game IR i patch-based changes. Każdy prompt jest wejściem do planowania; rezultat musi być kompilowalnym, testowalnym artefaktem. Live reload jest optymalizacją adaptera, a nie gwarantowanym zachowaniem każdego silnika.
+- Definiować TTG jako pomiar od przyjęcia żądania do działającej, zweryfikowanej mechaniki w preview, z osobnymi etapami planowania, generowania, transferu, kompilacji, testów i uruchomienia. Raportować p50/p95/p99, cache-hit, błędy i koszt.
 
 **Odbiór:** E2E od opisu do uruchamialnego prototypu w jednym wspieranym silniku.
 
@@ -227,6 +257,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Adapter Unreal MCP/HTTP i Blender MCP działają przez localhost lub uwierzytelniony, izolowany tunel; domyślnie brak publicznego bindu. Weryfikować dostępność narzędzi dla dokładnej wersji UE, trybu headless, testów PIE i wejścia gracza; brak funkcji zwraca typed unsupported, nie PASS.
 - Pipeline 3D: generator → walidacja → retopology/cleanup → UV → PBR textures → LOD/collision → OpenUSD jako authoring/exchange → glTF 2.0/GLB jako mobile preview. Quadify/QuadRemesher i dostawcy generatorów są opcjonalnymi adapterami, nie wymaganymi zależnościami.
 
+- Dodać Engine Adapter capabilities dla hot reload/live coding, editor scripting, headless build, source export, debugger, profiler, asset import i save APIs. Adapter ma zwracać typed `UNSUPPORTED`/`FAILED`, nigdy fikcyjny sukces.
+- Unreal Engine 5 jest jednym z targetów Tier 3–4 przez legalny BYOL/editor/runner. Automatyzacja edytora (Blueprint, Behavior Trees, Sequencer, Narrative Pro lub alternatywy) musi korzystać z oficjalnych API/pluginów, ograniczonego RPC/MCP lub skryptów zatwierdzonych dla konkretnej wersji; zakaz surowego T3D injection/niekontrolowanego wstrzykiwania tekstu.
+- World Labs/Marble Gaussian Splats mogą być importowanym formatem środowiska/preview, ale wymagane są walidacja skali, kolizji, nawigacji, streaming i konwersja do siatek tam, gdzie gra wymaga interakcji. Splaty nie zastępują colliderów/NavMesh.
+
 **Odbiór:** contract suite per adapter, brak fałszywego PASS dla nieobsługiwanej capability.
 
 ### GF-010 — Asset Factory 2D
@@ -236,6 +270,8 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Asset manifest z licencją, providerem, modelem, prompt revision, checksum i prawami komercyjnymi.
 
 - Asset requests uwzględniają tier, target resolution, format, provenance, provider/model revision, koszt maksymalny, licencję komercyjną/terytorialną, moderation i human review; batch generation ma jawny limit prób i kosztu odrzuconych wariantów.
+
+- Dla sprite sheetów 2D dodać temporal consistency checks: stały rozmiar klatek, pivot/anchor, silhouette, palette/style profile, kierunek ruchu, frame ordering i metadata manifest. Generowanie klatek musi wykrywać dryf postaci i niespójne klatki; Makko AI pozostaje opcjonalnym adapterem do sprawdzenia.
 
 **Odbiór:** importowalne assety z metadanymi i walidacją formatu/licencji.
 
@@ -252,6 +288,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Walidacja mesh przed importem: non-manifold, normals, topology, UV overlap, texel density, material slots, triangle/vertex budget, skeleton/weights, blendshape compatibility, LOD chain, collision proxy i rozmiar tekstur. Retopology nie może bezwarunkowo ufać deklarowanemu procentowi quadów dostawcy.
 - Wspólny przepływ authoring OpenUSD oraz mobilny preview glTF/GLB z kompresją; round-trip zachowuje transformacje, materiały, tekstury, rig, animacje i metadane. Filament nie kompiluje shaderów dowolnego dostawcy w runtime; materiały są prekompilowane i wersjonowane.
 
+- World generation z tekstu/obrazu/wideo wymaga pipeline depth/camera/geometry → mesh cleanup → topology/normals/UV/materials → LOD/collision/NavMesh → import. Gaussian Splats zachować jako osobny typ assetu; nie oznaczać ich jako gotowej geometrii kolizyjnej.
+- Retopology i asset generation muszą zachować provenance, licencję, źródłowe obrazy i prawa do materiału. Automatyczny wynik wymaga walidacji geometrii i budżetów platformy.
+
 **Odbiór:** referencyjne assety, raporty metryk, testy importu/eksportu i profili Android/PC.
 
 ### GF-012 — World & Environment Production
@@ -264,6 +303,8 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Scene Viewport i pipeline środowiskowy obsługują hierarchię scen, inspektor, kamerę, oświetlenie fotometryczne, materiały PBR, streaming i profile jakości; splaty 3DGS pozostają osobnym typem zasobu z własną walidacją.
 
 - Filament viewport: osobny render surface i lifecycle; obsługa PBR glTF, HDR/wide-gamut tylko po capability detection, offline compiled materials, scene selection, inspector i budżety GPU. Render loop nie może blokować Compose/UI.
+
+- Generowanie przestrzeni (w tym Marble lub równoważne World Models) traktować jako opcjonalny upstream environment provider. Wymagać manifestu world cells, bounds, scale, coordinate system, streaming chunks, collision/navigation representation i testów ciągłości przestrzennej.
 
 **Odbiór:** powtarzalne sceny testowe, raport błędu rekonstrukcji i budżetów.
 
@@ -282,6 +323,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Routing TTS: provider cloud vs lokalne Chatterbox/Qwen3-TTS wybierany po licencji, języku, jakości, latency, RAM/VRAM, prywatności i koszcie. XTTS-v2/CPML i inne niekomercyjne modele są blokowane w komercyjnych buildach, chyba że udokumentowana licencja właściwa dla konkretnej wersji stanowi inaczej.
 - SFX/music: adaptery Stable Audio, Wwise, FMOD, MetaSounds i Steam Audio; obsługiwać SoundBank, RTPC, HRTF/binaural, occlusion/portals oraz procedural DSP. Dostawca wycofywany/nieobsługiwany musi zostać odłączony przed terminem, po weryfikacji oficjalnego statusu API.
 
+- Dubbing/lip-sync: dialog line IDs ↔ speaker/voice ID ↔ locale ↔ audio take ↔ phoneme/viseme timing ↔ facial animation track. Przechowywać sample rate, timebase, duration, loudness i wersję głosu; testować A/V sync i brak driftu.
+- ElevenLabs lub inny TTS/voice provider jest opcjonalnym adapterem. Wymagać jawnej zgody na klonowanie/odtworzenie głosu, praw do nagrania, purpose/territory/duration, revocation i audytu; brak zgody blokuje generację głosu podobnego do konkretnej osoby.
+
 **Odbiór:** synchronizacja timecode, poprawne licencje/zgody i testy jakości audio.
 
 ### GF-014 — AI Model Factory & Hugging Face Hub
@@ -298,6 +342,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Model/provider registry przechowuje exact model revision, weights hash, license text/version, commercial/territorial constraints, voice/face restrictions, data residency, provider terms, price timestamp i allowed purposes. Nie wystarcza sama nazwa modelu ani etykieta „open source”.
 - Region policy jest wykonywana przed pobraniem i generowaniem; przykładowe blokady modeli (np. Hunyuan3D) z dokumentu traktować jako źródłową propozycję do potwierdzenia aktualną licencją i warunkami dostawcy, nie jako globalną prawdę zakodowaną na stałe.
 
+- Model router porównuje modele chmurowe i lokalne według zadania (reasoning/code/vision/audio), jakości na wewnętrznym benchmarku, latencji, RAM/VRAM, poboru energii, prywatności, licencji, kosztu i dostępności. Preferować lokalny backend dla danych poufnych, jeśli model spełnia próg jakości.
+- Lokalne modele coder (np. rodziny Qwen Coder wskazane w raporcie) są kandydatami do kwalifikacji, nie zatwierdzonymi zwycięzcami. Przypiąć dokładną rewizję, hash wag, kwantyzację, licencję kodu/wag/danych i testy na docelowym sprzęcie.
+- Router musi mieć fallback, circuit breaker, limity kosztu i tokenów, timeout, cache, cancellation i jawne ostrzeżenie o przesyłaniu danych do chmury. Nie deklarować „unlimited local” bez pomiaru zasobów.
+
 **Odbiór:** testy integralności, licencji, routingu, timeoutów i awarii providerów.
 
 ### GF-015 — Game Knowledge Hub & Git Workspace
@@ -312,6 +360,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 
 - Zarejestrować źródła techniczne i operacyjne dostawców z datą pozyskania, wersją API, URL, warunkami, licencją i confidence. Cenniki 3D/TTS/SFX/GPU z PDF są szacunkami z IV kw. 2026, nie cenami aktualnymi ani gwarantowanymi.
 
+- Git workspace obsługuje checkpointy agentów, branchless patch stack lub krótkotrwałe rewizje, diff, revert i conflict-aware rewind. Współbieżne zmiany nie mogą być cofane przez reset całego repozytorium; każda operacja ma zakres i bazowy commit.
+- Rejestr dostawców AI Game Builder przechowuje oficjalny URL, wersję/API, datę sprawdzenia, pricing snapshot, limity, komercyjne prawa do outputu, input retention/training policy, export format i wyniki testu adaptera.
+
 **Odbiór:** odtworzenie projektu ze snapshotu, audyt proweniencji i testy konfliktów synchronizacji.
 
 ### GF-016 — Film & Animation Production Studio
@@ -320,6 +371,8 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Production planning: producent, reżyseria, scenariusz, casting, lokacje, DoP/camera, DIT/data wrangling, lighting/grip, scenografia, kostium, make-up, aktorzy, stunt, dźwięk, montaż, VFX, color, mastering i dystrybucja.
 - Role/crew, call sheets, shooting schedule, shot lists, budgets, breakdowns, continuity, asset tracking i approvals.
 - Dziecięce treści: workflow age-appropriate i review bezpieczeństwa treści; klasyfikacja produkcyjna nie zastępuje wymogów prawnych.
+
+- Dla sekwencji filmowych i gier zachować oddzielne modele czasu: timeline liniowy dla filmu i warunkowy graf dla gameplay. Udostępnić wspólne stable IDs dla postaci, scen, props i źródeł mediów, bez utożsamiania eksportu filmu z grywalnym buildem.
 
 **Odbiór:** demonstrator planu produkcyjnego filmu/odcinka z rolami, harmonogramem, budżetem i continuity report.
 
@@ -332,6 +385,8 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 
 - Rozszerzyć capture o wspólny timecode dla obrazu, dźwięku, body/face, kalibrację, cleanup, retargeting i mapowanie blendshapes; dane aktorów mają consent, role-based access, retencję i audit trail.
 
+- Performance capture i dubbing wymagają mapowania aktor/postać, take, timecode, audio sample clock, facial/body rig, retarget profile i consent reference. Każdy take ma provenance i status review.
+
 **Odbiór:** testowy pipeline od capture/recording do zsynchronizowanej sceny silnika.
 
 ### GF-018 — Cinematic Postproduction & Delivery
@@ -341,6 +396,8 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Różne targety: cutscene realtime, pre-rendered cinematic, film/serial i social promo.
 
 - Timeline i sekwencer wspierają wersjonowanie cutów, shot/camera tracks, audio/dialogue, napisy, dubbing, review i eksport metadanych/timecode do docelowego pipeline.
+
+- Postprodukcja musi zachować synchronizację obrazu, dialogu, fonemów/visemów, animacji i napisów po zmianie frame rate, sample rate lub locale. Dodaj walidator driftu oraz raport rozbieżności dla każdej ścieżki.
 
 **Odbiór:** kompletna próbna sekwencja z obrazem, dźwiękiem, napisami, metadanymi i raportem QC.
 
@@ -369,6 +426,12 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Performance: 60 FPS / 16,66 ms jest targetem wyłącznie dla zdefiniowanego profilu i urządzenia; mierzyć median/p95/p99 frame time, 1% low, CPU/GPU, RAM/VRAM, termikę i energię. Nie przyjmować pojedynczego średniego FPS jako dowodu.
 - Koszt E2E raportować jako rzeczywisty koszt per job/asset/minuta audio/GPU-hour wraz z próbami, odrzutami, storage, LLM tokens, podatkami i opłatami licencyjnymi; kalkulacje źródłowe nie są kryterium PASS.
 
+- Benchmark suite modeli i agentów: zadania z rzeczywistych zmian w repozytorium, kompilacji, naprawy błędów, generowania mechaniki, refaktoryzacji i testów. Mierzyć pass rate, regresje, halucynowane API, security findings, TTG, tokeny, koszt, p50/p95/p99 i zużycie pamięci. HumanEval/GPQA z raportu nie zastępują benchmarku zadań Game Factory.
+- Benchmark dostawców i modeli musi mieć stały dataset, seed, wersję promptów/toolchain, hardware profile, liczbę prób, confidence intervals i surowe logi z redakcją sekretów. Raportowane w PDF wartości HumanEval, GPQA, hallucination rate i kosztów są UNVERIFIED; nie używać ich do automatycznego routingu.
+- Testy gameplay obejmują object pooling i lifecycle, event-driven Observer zamiast niepotrzebnego per-frame polling, state machines dla stanów postaci, typed factories dla obiektów, Memento/save migration i deterministic replay. Wzorce są dobierane według profilu silnika i mierzone pod kątem GC, frame time, pamięci i złożoności.
+- Dynamic difficulty/telemetry: zbierać tylko zatwierdzone, minimalne zdarzenia (zone completion time, accuracy, deaths/failure causes, resource usage) z pseudonimizacją i opt-out; tuning przeciwników działa w kontrolowanych granicach, z fairness/accessibility checks, replay i możliwością wyłączenia. Bez telemetry nie zmieniać trudności w sposób nieprzewidywalny.
+- Dodać symulacje TTG dla web hot-reload i native compile, z kontrolą opóźnień, awarii kompilatora, transferu, cache i restartów; nie przyjmować czasów z raportu jako SLA.
+
 **Odbiór:** raporty z dowodami, brak regresji w holdout suite, replay i fault-injection tests.
 
 ### GF-021 — Security, IP, Consent & Governance
@@ -387,6 +450,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - UE/UK/region-specific policy blokuje generację/eksport naruszający licencje lub warunki; blokada nie może opierać się wyłącznie na nazwie dostawcy. Zachować powód decyzji i źródło warunku.
 - MCP: localhost-only default, token scopes, allowlisted toolsets, request size/time limits, schema validation, no arbitrary filesystem/command access, approval before destructive scene mutation, audit logs with secret/PII redaction.
 - Weryfikować wymogi AI Act, oznaczanie treści syntetycznych, C2PA/watermarking, privacy i Google Play na podstawie oficjalnych tekstów i dat; PDF nie jest samodzielnym źródłem wiążącej interpretacji prawa.
+
+- IP/data governance dla zewnętrznych builderów: rozróżniać prawa do inputów, outputów, modeli, promptów, kodu i assetów; rejestrować warunki komercyjne, retencję, trening na danych, sublicencje, terytorium i procedurę usunięcia. Poufne GDD/kod/asset nie mogą trafiać do providera bez jawnej polityki i zgody.
+- Ochrona przed slopware/manipulacją recenzjami: zakaz generowania fałszywych ocen, recenzji, kont i engagement; pipeline release ma przechowywać prawdziwe provenance i disclosures wymagane przez platformę.
+- Editor automation i build scripts: walidować ścieżki, argumenty, typy i rozmiary; zakaz shell interpolation z promptów; sandboxować procesy i blokować SSRF/path traversal/zip bombs/symlink attacks. T3D injection i dowolne komendy edytora są zabronione bez parsera/allowlist.
 
 **Odbiór:** negative tests, secret scans, license gate tests, tenant isolation i audit evidence.
 
@@ -427,6 +494,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Build UE headless UAT/Android ASTC i bake zasobów uruchamiać na BYOL runnerze z kontrolą licencji; upload/download ma chunking, checksum, retry, quota, cancellation i provenance. Nie zakładać, że aplikacja Android może lokalnie zbudować pełny projekt UE AAA.
 - Kosztorys przed uruchomieniem pokazuje widełki i założenia; po wykonaniu raportuje faktyczny koszt. Wymaga potwierdzenia użytkownika po przekroczeniu progu i ponownej akceptacji po zmianie zakresu.
 
+- Remote Unreal/engine workers: typed build job z engine version, plugin manifest, project revision, target platform, hardware class, max cost, timeout, cache key i artifact checksums. BYOL i izolacja tenantów są obowiązkowe; brak licencji/toolchain kończy job jako BLOCKED/UNSUPPORTED, nie SUCCEEDED.
+- Porównywać całkowity koszt chmury z lokalnym compute: amortyzacja sprzętu, energia, chłodzenie, aktualizacje, awarie, czas dewelopera, API, transfer i storage. ROI (np. „zwrot po 4 miesiącach”) nie jest faktem bez danych konkretnego profilu i okresu.
+
 **Odbiór:** build rzeczywistego projektu, instalacja/test urządzenia, worker fault tests i provenance artefaktu.
 
 ### GF-024 — Release, Store Compliance & Final APK/AAB **OSTATNI ETAP**
@@ -440,6 +510,9 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 
 - Końcowa bramka: 16 KB compatibility wszystkich natywnych zależności, FGS timeout tests, target SDK/permissions, Data Safety/privacy, consent, licencje modeli/assetów/audio, C2PA/watermarking gdy wymagane, SBOM, podpis, install/upgrade/rollback i test offline.
 - Dla aplikacji i eksportowanych gier osobno generować release attestations; sukces builda nie oznacza automatycznie zaliczenia QA, licencji ani publikacji w sklepie.
+
+- Release gates dla gier generowanych przez AI obejmują provenance/attribution, prawa do kodu/assetów/głosów, polityki treści, disclosure AI tam, gdzie wymagane, autentyczność telemetrii i zakaz sztucznych recenzji/engagement.
+- Finalny build Unreal/Unity/Godot musi mieć dowód otwarcia w docelowym edytorze, kompilacji, uruchomienia, save/load, offline smoke test, podpis, SBOM, licencje i raport QA. Eksport plików źródłowych bez zbudowanej gry nie jest ukończonym wydaniem.
 
 **Odbiór:** odtwarzalny podpisany artefakt, potwierdzona instalacja/aktualizacja i sprawdzony rollback.
 
