@@ -62,4 +62,4 @@ export async function runQAContractTests(): Promise<void> {
   assert(suite.results.length === 16, "complete suite must return all QA results");
 }
 
-runQAContractTests();
+await runQAContractTests();
