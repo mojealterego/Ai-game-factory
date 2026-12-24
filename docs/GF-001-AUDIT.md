@@ -155,3 +155,29 @@ Dodano 11 rekordów wymagań do config/gf001-agent-skills-inventory.json. Godot 
 Nowy walidator ewidencji ma 8 testów Node.js node:test; lokalne uruchomienie na Node 22.16.0: 8/8 PASS. Są to testy walidatora z kontrolowanym fixture ścieżek, a nie testy całego produktu ani dowód działania routingu. Nie uruchomiono pełnego npm run validate:gf001 na checkout całego repo i nie uruchomiono ponownie 17 testów Factory Core.
 
 Pliki źródłowe i wyniki: docs/GF-001-AGENT-SKILLS-ASSESSMENT.md, config/gf001-agent-skills-inventory.json, scripts/validate-gf001-agent-skills.mjs i scripts/validate-gf001-agent-skills.test.mjs. Status GF-001 pozostaje W TOKU; nie rozpoczynać GF-002.
+
+
+## 10. Uzupełnienie audytu — kolejne archiwa Game Dev (24.12.2026)
+
+Przeanalizowano cztery nowe archiwa: everything-game-dev-code, GameFactory-3A, opengame oraz serverless-gaming-agent. Dwa archiwa multipart porównano bajt po bajcie z odpowiadającymi im pełnymi ZIP-ami. Wszystkie cztery pełne ZIP-y przeszły kontrolę CRC; nie wykryto symlinków ani ścieżek absolutnych/parent traversal. Sumy SHA-256, rozmiary, liczby wpisów i części zapisano w `config/gf001-source-archives.json`.
+
+### Wyniki źródeł
+
+- **everything-game-dev-code (MIT):** wieloharnessowy scaffold z rules/agents/commands/skills/contexts/hooks/manifests/schemas, progressive disclosure, engine isolation, workflow ownership i provenance/cost controls. Zidentyfikowano 109 plików SKILL.md. Wzorce do adaptacji; nie tworzyć drugiego systemu agentów/skills.
+- **GameFactory-3A (Apache-2.0):** konkretne granice models → operators → pipeline, oddzielne run/eval, GPU-free stub harness, per-project artifact paths i adaptery UE5/Blender/Unity/Godot/three.js. 195 plików modeli, 136 operatorów, 472 pliki adapterów, 33 pliki testów Python, 2 pliki harness. Kandydat na wzorce kontraktów i conformance, nie automatycznie kod do vendoringu.
+- **opengame (root Apache-2.0, licencje vendorowane osobno):** rozbudowany wspólny ekosystem OpenMotion/OpenGame z Studio, gateway, services, DB, MCP, workers, templates, skills i desktop. Root package name to openmotion. Udokumentowano Read/Write/Admin scopes, OAuth scopes, requestId, expectedVersionId, conflict merge, versioned project files, preview i publish approval. 377 SKILL.md w całym archiwum nie oznacza 377 game skills: 8 w skills/, 8 w skills-v2/, 332 w library. Nie kopiować monorepo ani biblioteki mediów.
+- **serverless-gaming-agent (ISC deklarowane w package metadata):** mały Spin/WASI demo z Ollama i dwoma narzędziami dice/coin. Brak testów; package test script kończy się błędem no test specified; logger serializuje exception. Wyłącznie ograniczony wzorzec workloadu WASI.
+
+Statyczna kontrola `.env.development` w OpenGame wykazała jedną zmienną APP_TEMPLATE_ENV i brak nie-placeholderowych przypisań nazwanych API_KEY/TOKEN/SECRET/PASSWORD. Wartość nie została ujawniona ani przeniesiona.
+
+### Decyzja architektoniczna
+
+Źródła mapują się do istniejących wymagań AGFS/AGF-ENGINE/AGF-CONTROL i nie tworzą nowego etapu:
+- Everything Game Dev Code → format skills, progressive disclosure, engine isolation i workflow contracts.
+- GameFactory-3A → model/operator/runner/eval, adapter contracts i GPU-free conformance.
+- OpenGame → project lifecycle, MCP governance, optimistic concurrency, idempotency, preview, playtest i publish approval.
+- serverless-gaming-agent → ograniczony przykład WASI; nie produkcyjny agent.
+
+Żadnego repozytorium nie zainstalowano, nie wykonano, nie zbudowano ani nie połączono z usługami zewnętrznymi. Root license nie zastępuje kontroli licencji plików vendorowanych, modeli, fontów, mediów i poszczególnych skills. Szczegóły: `docs/GF-001-EXTERNAL-ARCHIVES-ASSESSMENT.md`.
+
+Nowy walidator sprawdza spójność metadanych, SHA-256, sumy rozmiarów części, flagi CRC/safety i jawne granice audytu. Testy walidatora zostały dodane, ale nie są deklarowane jako wykonane; GitHub Actions w tym repo nadal nie przydziela runnerów (runner_id=0, brak steps/logs).

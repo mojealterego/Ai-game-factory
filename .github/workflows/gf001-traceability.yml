@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - "config/gf001-traceability.json"
-      - "config/gf001-agent-skills-inventory.json"
+      - "config/gf001-agent-skills-inventory.json"\n      - "config/gf001-source-archives.json"\n      - "scripts/validate-gf001-source-archives.mjs"\n      - "scripts/validate-gf001-source-archives.test.mjs"\n      - "docs/GF-001-EXTERNAL-ARCHIVES-ASSESSMENT.md"
       - "scripts/validate-gf001-agent-skills.mjs"
       - "scripts/validate-gf001-agent-skills.test.mjs"
       - "docs/GF-001-AGENT-SKILLS-ASSESSMENT.md"
@@ -23,7 +23,7 @@ on:
   pull_request:
     paths:
       - "config/gf001-traceability.json"
-      - "config/gf001-agent-skills-inventory.json"
+      - "config/gf001-agent-skills-inventory.json"\n      - "config/gf001-source-archives.json"\n      - "scripts/validate-gf001-source-archives.mjs"\n      - "scripts/validate-gf001-source-archives.test.mjs"\n      - "docs/GF-001-EXTERNAL-ARCHIVES-ASSESSMENT.md"
       - "scripts/validate-gf001-agent-skills.mjs"
       - "scripts/validate-gf001-agent-skills.test.mjs"
       - "docs/GF-001-AGENT-SKILLS-ASSESSMENT.md"

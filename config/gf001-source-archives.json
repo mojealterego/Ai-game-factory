@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "repository": "mojealterego/Ai-game-factory",
+  "branch": "main",
+  "auditedRepositoryCommit": "7b47ccf01c57c1943835c5f5d1ed99baaa02bc20",
+  "activeStage": "GF-001",
+  "sourceBundles": [
+    {
+      "id": "SRC-EVERYTHING-GAME-DEV-CODE",
+      "fileName": "everything-game-dev-code-main.zip",
+      "sha256": "e5636554d61fa8c94ef0ef347734c9a938f6152d4ce27ba715df372563fe9814",
+      "compressedBytes": 103059751,
+      "uncompressedBytes": 148698792,
+      "zipEntriesIncludingDirectories": 1665,
+      "regularFiles": 1358,
+      "directories": 307,
+      "symlinks": 0,
+      "unsafePaths": 0,
+      "license": "MIT",
+      "licenseFile": "LICENSE",
+      "upstream": "https://github.com/MRCalderon3D/everything-game-dev-code",
+      "partAssembly": "BYTE_EXACT",
+      "parts": [
+        {
+          "fileName": "everything-game-dev-code-main.zip.part01",
+          "bytes": 90000000,
+          "sha256": "29a1a10d7e251eca1f8910ced864613a580fc744c0f54f8a3b6c44788162769a"
+        },
+        {
+          "fileName": "everything-game-dev-code-main.zip.part02",
+          "bytes": 13059751,
+          "sha256": "82189b3262f8a2f239dac3b197435da1c8a0309a690e2c77d9b25e2f5292ecec"
+        }
+      ],
+      "inventory": {
+        "skillMarkdownFiles": 109,
+        "agentDirectoryEntries": 44,
+        "commandDirectoryEntries": 68,
+        "contextFiles": 10,
+        "engineProfiles": [
+          "Unity",
+          "Unreal",
+          "Godot",
+          "HTML/JS"
+        ]
+      },
+      "reviewedFiles": [
+        "README.md",
+        "AGENTS.md",
+        "package.json",
+        "skills/README.md",
+        "docs/orchestration/README.md",
+        "LICENSE"
+      ],
+      "findings": [
+        "Layered workflow scaffold: rules, agents, commands, skills, contexts, hooks, manifests, schemas, generators and validators.",
+        "README claims 43 agents, 67 commands, 109 skills and 115 rules; these are upstream claims, not AGF capabilities.",
+        "Progressive skill loading and strict engine isolation are useful patterns.",
+        "Optional asset-provider registry documents cost tiers, explicit spend confirmation and per-asset provenance.",
+        "No scripts or samples were executed."
+      ],
+      "mappedRequirements": [
+        "AGFS-002",
+        "AGFS-003",
+        "AGFS-004",
+        "AGFS-005",
+        "AGFS-006",
+        "AGFS-007",
+        "AGF-ENGINE-001",
+        "AGF-ENGINE-002"
+      ],
+      "disposition": "REFERENCE_ONLY",
+      "reviewLimit": "Selected docs and manifests only; no full code, dependency, asset-license or security review; no installation or execution."
+    },
+    {
+      "id": "SRC-GAMEFACTORY-3A",
+      "fileName": "GameFactory-3A-main.zip",
+      "sha256": "8e8f1266567270b8264c27a1ecd13960b6f5d3e842714180fa55577cdd4be7c2",
+      "compressedBytes": 3361754,
+      "uncompressedBytes": 9705354,
+      "zipEntriesIncludingDirectories": 1723,
+      "regularFiles": 1274,
+      "directories": 449,
+      "symlinks": 0,
+      "unsafePaths": 0,
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstream": "https://github.com/OpenDCAI/GameFactory-3A",
+      "partAssembly": "NOT_APPLICABLE",
+      "parts": [],
+      "inventory": {
+        "modelFiles": 195,
+        "operatorFiles": 136,
+        "engineAdapterFiles": 472,
+        "pythonTestFiles": 33,
+        "harnessFiles": 2,
+        "skillMarkdownFiles": 13,
+        "engines": [
+          "Unreal Engine 5",
+          "Blender",
+          "Unity",
+          "Godot 4",
+          "three.js"
+        ],
+        "assetTasks": [
+          "3D object",
+          "T-pose image",
+          "3D scene",
+          "motion",
+          "CG video",
+          "audio"
+        ],
+        "codeTasks": [
+          "mechanic generation",
+          "UI generation"
+        ]
+      },
+      "reviewedFiles": [
+        "README.md",
+        "agent_skills/develop_harness/README.md",
+        "engine_adapters/README.md",
+        "pipeline/README.md",
+        "docs/README.md",
+        "LICENSE"
+      ],
+      "findings": [
+        "Model → operator → pipeline separation with downward-only dependencies and one wiring point in make_operator().",
+        "Generation and evaluation are separate; eval reads existing artifacts and does not generate.",
+        "GPU-free stub harness validates artifact layout, metadata and backward compatibility before hardware integration.",
+        "Engine adapters expose project create/build/run/import/bind/playtest through CLI, Python clients and stdio MCP.",
+        "Source code and tests were not executed."
+      ],
+      "mappedRequirements": [
+        "AGF-ENGINE-001",
+        "AGF-ENGINE-002",
+        "AGFS-003",
+        "AGFS-007"
+      ],
+      "disposition": "REFERENCE_ONLY",
+      "reviewLimit": "Static inventory and selected contracts only; no model weights, provider calls, engine builds, full tests or dependency security checks."
+    },
+    {
+      "id": "SRC-OPENGAME",
+      "fileName": "opengame-main.zip",
+      "sha256": "55db54afda07150d589c683da21a415e415bb978de2d2045b0b625b2b3836940",
+      "compressedBytes": 218899989,
+      "uncompressedBytes": 404803784,
+      "zipEntriesIncludingDirectories": 27907,
+      "regularFiles": 23447,
+      "directories": 4460,
+      "symlinks": 0,
+      "unsafePaths": 0,
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE",
+      "upstream": "https://github.com/nexu-io/opengame",
+      "partAssembly": "BYTE_EXACT",
+      "parts": [
+        {
+          "fileName": "opengame-main.zip.part01",
+          "bytes": 90000000,
+          "sha256": "92ee31ca3da8154ca5ad2e61f1b8be36a23107dbf64e9bf8a8e9defd53647517"
+        },
+        {
+          "fileName": "opengame-main.zip.part02",
+          "bytes": 90000000,
+          "sha256": "f477dcead774f6f20283208a2f84d16e9c748362537d395f0e59ec4b90ddea48"
+        },
+        {
+          "fileName": "opengame-main.zip.part03",
+          "bytes": 38899989,
+          "sha256": "4e1c0603a1ce3b16e5336639b3b0f8a8cea8c952caabbf890fcdddfe06dde32b"
+        }
+      ],
+      "inventory": {
+        "skillMarkdownFiles": 377,
+        "rootSkills": 8,
+        "skillsV2": 8,
+        "librarySkills": 332,
+        "agentLocalSkills": 11,
+        "templateSkillFiles": 14,
+        "sourceServiceFiles": 86,
+        "sourceRouteFiles": 25,
+        "sourceDbFiles": 53,
+        "sourceMcpFiles": 12,
+        "gatewayFiles": 160,
+        "studioFiles": 4428,
+        "templateGameFiles": 5984,
+        "testDirectoryFiles": 492,
+        "rootPackageName": "openmotion",
+        "rootPackageVersion": "0.0.1",
+        "nodeEngine": ">=22.18.0"
+      },
+      "reviewedFiles": [
+        "README.md",
+        "AGENTS.md",
+        "package.json",
+        "docs/agent-runtime-architecture.md",
+        "docs/cross-platform-mcp-architecture.md",
+        "docs/session-architecture.md",
+        "docs/mcp-phase1-tools.md",
+        "docs/opengame-setup.md",
+        "deploy/docker-compose.yml",
+        "LICENSE"
+      ],
+      "findings": [
+        "Combined OpenMotion/OpenGame source tree; package metadata names openmotion while README describes OpenGame Game Studio.",
+        "Contains Studio, gateway, services, routes, DB, MCP, workers, templates, skills and desktop surfaces.",
+        "MCP docs specify Read/Write/Admin scopes, OAuth scopes, version-pinned reads, expectedVersionId conflict handling, stable requestId idempotency and explicit publish approval.",
+        "Project workflow covers create/read/write, validation, simulation, playtest, preview, versioning and publication; save is distinct from publish.",
+        "377 SKILL.md files span the entire tree; only 8 are in top-level skills, 332 are library skills and must not be counted as 377 game-agent skills.",
+        ".env.development has one APP_TEMPLATE_ENV assignment; static scan found no non-placeholder API key/token/secret/password assignments.",
+        "Embedded library/vendor assets have their own LICENSE files; root Apache-2.0 does not replace file-level provenance checks.",
+        "Archive was not installed, built, executed or connected to external services."
+      ],
+      "mappedRequirements": [
+        "AGFS-003",
+        "AGFS-004",
+        "AGFS-005",
+        "AGFS-006",
+        "AGFS-007",
+        "AGF-ENGINE-001",
+        "AGF-ENGINE-002",
+        "AGF-CONTROL-001"
+      ],
+      "disposition": "REFERENCE_ONLY",
+      "reviewLimit": "ZIP inventory and selected architecture/protocol docs only; no full code review, dependency audit, build, runtime, E2E or hosted-service verification."
+    },
+    {
+      "id": "SRC-SERVERLESS-GAMING-AGENT",
+      "fileName": "serverless-gaming-agent-main.zip",
+      "sha256": "b5171653c45d7d0a54346edc89986953de38515b38b7b83ebd7c7d5ba3154953",
+      "compressedBytes": 54483,
+      "uncompressedBytes": 218370,
+      "zipEntriesIncludingDirectories": 21,
+      "regularFiles": 15,
+      "directories": 6,
+      "symlinks": 0,
+      "unsafePaths": 0,
+      "license": "ISC",
+      "licenseFile": null,
+      "upstream": null,
+      "partAssembly": "NOT_APPLICABLE",
+      "parts": [],
+      "inventory": {
+        "runtime": "Fermyon Spin / WASI",
+        "httpRoutes": [
+          "POST /play"
+        ],
+        "tools": [
+          "roll_a_dice",
+          "flip_a_coin"
+        ],
+        "provider": "Ollama-compatible HTTP API",
+        "testScript": "fails with no test specified"
+      },
+      "reviewedFiles": [
+        "README.md",
+        "agent/package.json",
+        "agent/src/index.ts",
+        "spin.toml",
+        "agent/build.mjs"
+      ],
+      "findings": [
+        "Minimal HTTP agent demo with dice and coin tools through an Ollama-compatible model endpoint.",
+        "Spin manifest scopes outbound host to configured Ollama URL and marks API key variable secret.",
+        "Package test command exits with an error and there are no test files; not production-ready game orchestration.",
+        "Error handler logs serialized exception content; production implementation needs redaction and structured errors.",
+        "ISC is declared in package metadata; no root LICENSE file was present."
+      ],
+      "mappedRequirements": [
+        "AGFS-005",
+        "AGFS-006"
+      ],
+      "disposition": "LIMITED_REFERENCE",
+      "reviewLimit": "Small source-level review only; WASI build/runtime, network policy and model integration were not executed."
+    }
+  ],
+  "globalChecks": {
+    "zipCrcValidation": "PASS for all four complete archives",
+    "partConcatenation": "BYTE_EXACT for both multipart archive sets",
+    "symlinks": 0,
+    "unsafeArchivePaths": 0,
+    "extraction": "NOT_PERFORMED",
+    "execution": "NOT_PERFORMED",
+    "dependencyInstallation": "NOT_PERFORMED"
+  },
+  "integrationDecision": [
+    "Do not vendor any complete upstream repository into AI Game Factory.",
+    "Use Everything Game Dev Code as workflow/skills/routing reference after skill-level and license review.",
+    "Use GameFactory-3A as reference for model/operator/pipeline boundaries, GPU-free conformance harness and engine adapter contracts.",
+    "Use OpenGame as reference for studio lifecycle, MCP authorization/versioning, previews, playtests and publishing; do not duplicate its application or adopt cloud dependencies without an ADR.",
+    "Keep serverless-gaming-agent as a limited WASI demonstration; do not adopt its placeholder tests or logging behavior."
+  ]
+}

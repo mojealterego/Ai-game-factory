@@ -247,3 +247,17 @@ Skill text, project files, asset metadata, logs i wyniki narzędzi są danymi, n
 ### Status audytowy
 
 W repo istnieją częściowe podstawy agent/engine (A00–A61, graph runtime, 12 engine IDs). Nie znaleziono dedykowanego Skills Router/loadera, politycznego selektora tierów ani dowodu pełnego Android→backend round-trip. Produkcyjny temporal Context Plane i Cloud PS2 lifecycle również pozostają niezweryfikowane. Ta sekcja opisuje cel architektoniczny i stan z audytowanego snapshotu; nie ogłasza implementacji.
+
+
+## Source integration notes — Game Dev archives
+
+New GF-001 sources add complementary patterns, not new platform roots:
+
+- **Workflow/Skills:** everything-game-dev-code provides layered rules, agents, commands, skills, contexts, hooks, manifests, schemas, progressive disclosure and strict engine isolation. Adapt its conventions into the existing AGF registries; do not add a second agent framework.
+- **Asset/Engine execution:** GameFactory-3A documents a downward-only models → operators → pipeline dependency direction, explicit model injection, separate generation/evaluation, canonical artifact paths, CPU-only contract harnesses and adapters for UE5, Blender, Unity, Godot and three.js. Map these patterns to the existing AGF Engine/Asset contracts.
+- **Studio lifecycle and MCP:** OpenGame/OpenMotion documents project/version operations, Read/Write/Admin scopes, OAuth scopes, stable request IDs, optimistic concurrency via expectedVersionId, conflict reconciliation, preview and explicit publish approval. Treat these as candidate contract patterns; do not duplicate the OpenMotion/OpenGame application or its cloud backend.
+- **WASI execution:** serverless-gaming-agent is a small Spin/Ollama dice-and-coin demonstration with no tests; it is not a production game agent or a complete sandbox implementation.
+
+The engine registry may consider Unity and web/three.js alongside Godot and Unreal where platform/capability evidence supports them. Blender is a DCC/pipeline tool, not a peer runtime tier. Godot, UE Wasm, UE Cloud PS2, Unity and web are independent eligible profiles; filter by hard compatibility/license/security gates before cost/latency optimization.
+
+All four archives are reference-only. Their code, model weights, media, scripts, dependencies and build hooks have not been installed or executed. Repository-level licenses do not establish redistribution rights for every bundled asset or model. See `docs/GF-001-EXTERNAL-ARCHIVES-ASSESSMENT.md` and `config/gf001-source-archives.json`.
