@@ -60,3 +60,25 @@ test("rejects an active roadmap stage change", () => {
   data.activeStage = "GF-002";
   assert.ok(validateMissingSources(data).errors.some(error => error.includes("only active stage")));
 });
+
+
+test("rejects primary source/page/requirement counts that diverge from the live matrix", () => {
+  const data = structuredClone(fixture);
+  const matrix = JSON.parse(readFileSync(path.join(ROOT, "config", "gf001-traceability.json"), "utf8"));
+  matrix.requirements.pop();
+  assert.ok(validateMissingSources(data, { matrix }).errors.some(error => error.includes("primaryMatrix.requirementCount")));
+});
+
+test("rejects missing-source relations to unknown primary source IDs", () => {
+  const data = structuredClone(fixture);
+  data.sources.find(source => source.id === "MISS-OGB-V11").relatedSourceIds.push("UNKNOWN-SOURCE");
+  assert.ok(validateMissingSources(data).errors.some(error => error.includes("relatedSourceId is not in the primary matrix")));
+});
+
+test("accepts only the live GF-001 matrix revision and page coverage counts", () => {
+  const data = structuredClone(fixture);
+  const result = validateMissingSources(data);
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.stats.primarySourcePages, 391);
+  assert.equal(result.stats.activeStage, "GF-001");
+});
