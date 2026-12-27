@@ -1,0 +1,1296 @@
+{
+  "schemaVersion": 1,
+  "catalogId": "AGF-MCP-ECOSYSTEM",
+  "repository": "mojealterego/Ai-game-factory",
+  "branch": "main",
+  "reviewedAt": "2026-12-27",
+  "activeStage": "GF-001",
+  "scope": {
+    "description": "Publicly discoverable MCP servers, native editor MCP endpoints, shared MCP hosts, and DCC/game-production adapters reviewed for AI Game Factory.",
+    "completeness": "CURATED_DISCOVERY_NOT_EXHAUSTIVE",
+    "policy": "Every entry is a source candidate unless separately marked vendor-native. Presence in this catalogue does not mean installed, integrated, tested, licensed for redistribution, or production-ready.",
+    "coveredDomains": [
+      "GAME_ENGINE",
+      "DCC_3D",
+      "MATERIAL_AUTHORING",
+      "AUDIO_AUTHORING",
+      "LEVEL_DESIGN",
+      "2D_ASSET_AUTHORING",
+      "RUNTIME_QA",
+      "SHARED_MCP_HOST"
+    ]
+  },
+  "integrationPolicy": {
+    "architecture": "One MCP Integration Fabric behind Governance Control Plane and Engine/DCC Adapter interfaces.",
+    "projectBinding": [
+      "tenant_id",
+      "project_id",
+      "job_id",
+      "session_id",
+      "editor_instance_id",
+      "revision_id",
+      "trace_id",
+      "idempotency_key"
+    ],
+    "oneMutatorPerSession": true,
+    "readOnlyConcurrency": "Only where the upstream server and editor API explicitly support concurrent reads; otherwise serialize all calls per editor session.",
+    "toolDiscovery": "Progressive search -> describe schema -> authorize typed operation -> call -> normalize result. Do not expose every discovered tool schema to every agent by default.",
+    "secretBoundary": "Credentials and MCP tokens remain in worker-side secret storage. Never place tokens in Android, browser code, model prompts, project files or source control.",
+    "retryPolicy": "Read-before-retry and state reconciliation for non-idempotent editor mutations; never blindly repeat a timed-out destructive or script-execution call.",
+    "installationPolicy": "No upstream server is installed by this inventory update. Pin release/version and artifact digest before installation; verify application version, licence and dependency provenance.",
+    "mobilePolicy": "Android is a Control Center only. Editor MCP servers run beside the relevant desktop/editor/worker, not on the Android client."
+  },
+  "servers": [
+    {
+      "id": "unity-cli-native",
+      "name": "Unity CLI MCP",
+      "domain": "GAME_ENGINE",
+      "authority": "OFFICIAL_VENDOR",
+      "maturity": "OFFICIAL_SUPPORTED",
+      "decision": "PRIMARY_CANDIDATE",
+      "engine": "Unity",
+      "repository": "https://github.com/Unity-Technologies/skills",
+      "documentation": "https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli",
+      "version": null,
+      "versionPolicy": "Resolve from the installed Unity CLI; pin the exact CLI release in the worker image.",
+      "transports": [
+        "stdio"
+      ],
+      "runtime": "Unity CLI executable; exposes commands from a connected Unity Editor through the Unity Pipeline package.",
+      "capabilities": [
+        "editor command discovery",
+        "editor actions",
+        "project operations",
+        "agent configuration"
+      ],
+      "requirements": [
+        "Unity CLI installed",
+        "Unity Editor/project compatible with the installed Pipeline package"
+      ],
+      "security": [
+        "Local child process over stdio; restrict client command allowlist and project path."
+      ],
+      "reviewNotes": [
+        "Unity states that the MCP server inside com.unity.ai.assistant is deprecated and replaced by unity mcp.",
+        "MCP mode remains supported; unity command/eval are direct CLI alternatives when shell execution is available."
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli",
+          "source": "Official Unity deprecation and replacement guidance."
+        },
+        {
+          "url": "https://github.com/Unity-Technologies/skills/blob/main/skills/unity-cli/references/integration-advanced.md",
+          "source": "Official Unity CLI skill documents unity mcp stdio server."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "unity-ai-assistant-embedded",
+      "name": "Unity AI Assistant embedded MCP server",
+      "domain": "GAME_ENGINE",
+      "authority": "OFFICIAL_VENDOR",
+      "maturity": "DEPRECATED",
+      "decision": "DEPRECATED",
+      "engine": "Unity",
+      "repository": "https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli",
+      "documentation": "https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli",
+      "version": null,
+      "transports": [
+        "editor-embedded"
+      ],
+      "runtime": "MCP server previously bundled in com.unity.ai.assistant.",
+      "capabilities": [
+        "Unity Editor context and operations"
+      ],
+      "requirements": [
+        "Legacy AI Assistant package"
+      ],
+      "security": [
+        "Do not select for new integrations; migrate to Unity CLI MCP."
+      ],
+      "reviewNotes": [
+        "Officially deprecated by Unity; retained only so the registry can detect and reject stale configurations."
+      ],
+      "evidence": [
+        {
+          "url": "https://docs.unity.com/en-us/unity-cli/replace-mcp-server-unity-cli",
+          "source": "Official deprecation notice."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "unity-mcp-ivanmurzak",
+      "name": "Unity-MCP / AI Game Developer",
+      "domain": "GAME_ENGINE",
+      "authority": "THIRD_PARTY_PLUGIN_AUTHOR",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "PRIMARY_CANDIDATE",
+      "engine": "Unity",
+      "repository": "https://github.com/IvanMurzak/Unity-MCP",
+      "documentation": "https://github.com/IvanMurzak/Unity-MCP",
+      "version": "2.2.1",
+      "transports": [
+        "stdio",
+        "streamableHttp"
+      ],
+      "runtime": "Unity Editor plugin connected by SignalR to GameDev-MCP-Server; the MCP client connects to that shared host.",
+      "capabilities": [
+        "RQL read/mutate/schema",
+        "C# execution",
+        "EditMode/PlayMode tests",
+        "screenshots",
+        "packages",
+        "Asset Store"
+      ],
+      "requirements": [
+        "Unity 2022.3+",
+        "Node.js 22.14+ for unity-mcp-cli"
+      ],
+      "security": [
+        "Use Custom/local loopback plus token auth on shared machines.",
+        "C# execution and package/asset mutations require separate AGF scopes.",
+        "Cloud relay is opt-in after privacy review."
+      ],
+      "licensing": {
+        "plugin": "Apache-2.0",
+        "rqlAndCodeExec": "PolyForm Shield 1.0.0",
+        "sharedServer": "Separate component; review its exact release and dependencies."
+      },
+      "reviewNotes": [
+        "Existing GF-001 source record SRC-UNITY-MCP-IVANMURZAK remains authoritative.",
+        "Do not duplicate the plugin or expose raw RQL to every agent."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/IvanMurzak/Unity-MCP/blob/main/Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json",
+          "source": "Package manifest 2.2.1, Unity 2022.3, Apache-2.0."
+        },
+        {
+          "url": "https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/default-mcp-tools.md",
+          "source": "RQL and current tool catalog."
+        },
+        {
+          "url": "https://github.com/IvanMurzak/Unity-MCP/blob/main/docs/mcp-server.md",
+          "source": "Server topology, transports and authentication."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED",
+      "linkedSourceRecord": "SRC-UNITY-MCP-IVANMURZAK"
+    },
+    {
+      "id": "unreal-epic-native",
+      "name": "Unreal MCP (Epic native Editor plugin)",
+      "domain": "GAME_ENGINE",
+      "authority": "OFFICIAL_VENDOR",
+      "maturity": "OFFICIAL_EXPERIMENTAL",
+      "decision": "PRIMARY_CANDIDATE",
+      "engine": "Unreal Engine",
+      "repository": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor",
+      "documentation": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor",
+      "version": "UE 5.9",
+      "transports": [
+        "streamableHttp",
+        "SSE"
+      ],
+      "runtime": "Embedded in Unreal Editor; Toolset Registry discovers C++ and Python toolsets.",
+      "defaultEndpoint": "http://127.0.0.1:8000/mcp",
+      "capabilities": [
+        "Actors and levels",
+        "Blueprints and Widget Blueprints",
+        "materials",
+        "MetaSounds",
+        "PCG",
+        "Niagara",
+        "Sequencer",
+        "profiling",
+        "automation tests",
+        "toolset discovery"
+      ],
+      "requirements": [
+        "Unreal Engine 5.9 with Unreal MCP and selected Toolset Registry plugins enabled"
+      ],
+      "security": [
+        "No authentication layer in the native server.",
+        "Loopback-only by default; never expose publicly.",
+        "Tool calls run one at a time on the game thread; serialize mutations."
+      ],
+      "reviewNotes": [
+        "Epic labels the feature Experimental.",
+        "Supports tool discovery meta-tools and Resources; Prompts are not supported.",
+        "stdio and WebSocket transports are not supported by this native server."
+      ],
+      "evidence": [
+        {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor",
+          "source": "Epic UE 5.9 native MCP guide, endpoint, transport limitations and security model."
+        },
+        {
+          "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes",
+          "source": "Epic UE 5.9 release notes list production toolsets as Experimental."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "unreal-mcp-ivanmurzak",
+      "name": "Unreal-MCP / AI Game Developer",
+      "domain": "GAME_ENGINE",
+      "authority": "THIRD_PARTY_PLUGIN_AUTHOR",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "PRIMARY_CANDIDATE",
+      "engine": "Unreal Engine",
+      "repository": "https://github.com/IvanMurzak/Unreal-MCP",
+      "documentation": "https://github.com/IvanMurzak/Unreal-MCP",
+      "version": null,
+      "versionPolicy": "Pin matching plugin, sidecar and CLI release; upstream README states they share one version.",
+      "transports": [
+        "stdio",
+        "streamableHttp"
+      ],
+      "runtime": "C++ Unreal plugin plus .NET sidecar bridge; shared GameDev-MCP-Server or local host.",
+      "capabilities": [
+        "RQL",
+        "C++ source authoring/compile",
+        "Blueprint authoring/compile",
+        "Python",
+        "screenshots",
+        "Fab",
+        "extensions",
+        "tests",
+        "runtime mode"
+      ],
+      "requirements": [
+        "Unreal Engine 5.5-5.9 Preview per observed README",
+        "C++ project",
+        "Node.js 22.14+ for unreal-mcp-cli",
+        ".NET 10 only when building the sidecar from source"
+      ],
+      "security": [
+        "Use local token-authenticated host; scope Python/C++/runtime execution.",
+        "Runtime mode remains disabled unless separately approved."
+      ],
+      "licensing": {
+        "plugin": "Apache-2.0",
+        "rqlAndCodeExec": "PolyForm Shield 1.0.0"
+      },
+      "reviewNotes": [
+        "Uses the same GameDev-MCP-Server family as Unity-MCP and Godot-MCP.",
+        "Do not use as a second concurrent mutating bridge when Epic native MCP owns the same Editor session."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/IvanMurzak/Unreal-MCP/blob/main/README.md",
+          "source": "Version, supported UE releases, plugin/sidecar/CLI and tool capabilities."
+        },
+        {
+          "url": "https://github.com/IvanMurzak/Unreal-MCP/blob/main/cli/README.md",
+          "source": "Install, CLI and agent configuration."
+        },
+        {
+          "url": "https://github.com/IvanMurzak/Unreal-MCP/blob/main/LICENSE",
+          "source": "Apache-2.0 license text."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "godot-mcp-ivanmurzak",
+      "name": "Godot-MCP / AI Game Developer",
+      "domain": "GAME_ENGINE",
+      "authority": "THIRD_PARTY_PLUGIN_AUTHOR",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "PRIMARY_CANDIDATE",
+      "engine": "Godot",
+      "repository": "https://github.com/IvanMurzak/Godot-MCP",
+      "documentation": "https://github.com/IvanMurzak/Godot-MCP",
+      "version": null,
+      "transports": [
+        "stdio",
+        "streamableHttp"
+      ],
+      "runtime": "Godot Editor addon plus godot-cli and shared GameDev-MCP-Server host.",
+      "capabilities": [
+        "Scenes",
+        "nodes",
+        "resources",
+        "scripts",
+        "C# build/run",
+        "screenshots",
+        "tests",
+        "optional navigation/particles/camera/terrain/tilemap extensions"
+      ],
+      "requirements": [
+        "Godot 4.3+ .NET editor build",
+        ".NET 8 supported; .NET 10 recommended",
+        "Node.js 22.14+ for godot-cli"
+      ],
+      "security": [
+        "Use a local token-authenticated shared host.",
+        "Keep script execution, project edits and extensions behind AGF capability scopes."
+      ],
+      "licensing": {
+        "repository": "Apache-2.0",
+        "rqlAndCodeExec": "PolyForm Shield 1.0.0"
+      },
+      "reviewNotes": [
+        "Sister plugin to Unity-MCP and Unreal-MCP; same shared server family reduces infrastructure duplication."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/IvanMurzak/Godot-MCP/blob/main/README.md",
+          "source": "Engine requirements, features and extensions."
+        },
+        {
+          "url": "https://github.com/IvanMurzak/Godot-MCP/blob/main/LICENSE",
+          "source": "Apache-2.0 license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "godot-mcp-sods2",
+      "name": "Godot MCP (Sods2)",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "SECONDARY_CANDIDATE",
+      "engine": "Godot",
+      "repository": "https://github.com/Sods2/godot-mcp",
+      "documentation": "https://github.com/Sods2/godot-mcp",
+      "version": "1.3.0",
+      "transports": [
+        "stdio",
+        "TCP loopback bridge"
+      ],
+      "runtime": "Node.js MCP server plus Godot @tool plugin over 127.0.0.1:6008.",
+      "capabilities": [
+        "84 tools / 16 categories per upstream README",
+        "scene file read/write",
+        "live editor changes",
+        "scripts",
+        "signals",
+        "animation",
+        "debugger",
+        "profiler",
+        "screenshots",
+        "export",
+        "tests"
+      ],
+      "requirements": [
+        "Node.js 18+",
+        "Godot 4.3-4.7; README reports tested 4.6.3 and 4.7.2"
+      ],
+      "security": [
+        "Local project file write/delete capability; enforce project-root sandbox.",
+        "Editor bridge loopback; reject foreign project paths."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "Includes Node unit tests, headless GDScript tests and a real editor bridge E2E harness.",
+        "Alternative to the IvanMurzak Godot adapter; choose one primary mutator per editor session."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/Sods2/godot-mcp/blob/main/README.md",
+          "source": "Architecture, features, tests and prerequisites."
+        },
+        {
+          "url": "https://github.com/Sods2/godot-mcp/blob/main/package.json",
+          "source": "Version 1.3.0 and test scripts."
+        },
+        {
+          "url": "https://github.com/Sods2/godot-mcp/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "godot-mcp-coding-solo",
+      "name": "Godot MCP (Coding-Solo)",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "RESEARCH_ONLY",
+      "engine": "Godot",
+      "repository": "https://github.com/Coding-Solo/godot-mcp",
+      "documentation": "https://github.com/Coding-Solo/godot-mcp",
+      "version": "0.1.1",
+      "transports": [
+        "stdio"
+      ],
+      "runtime": "Node.js/TypeScript MCP server launching Godot and reading editor/project output.",
+      "capabilities": [
+        "launch editor",
+        "run projects",
+        "capture debug output",
+        "project scanning",
+        "basic scene management"
+      ],
+      "requirements": [
+        "Godot executable",
+        "Node.js 18+",
+        "npm"
+      ],
+      "security": [
+        "Limit filesystem root and command execution; no full security review performed."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "Basic engine control candidate; lower capability surface than the newer Sods2 and IvanMurzak alternatives."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/Coding-Solo/godot-mcp/blob/main/README.md",
+          "source": "Features and basic integration."
+        },
+        {
+          "url": "https://github.com/Coding-Solo/godot-mcp/blob/main/package.json",
+          "source": "Package version 0.1.1 and MIT declaration."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "gamedev-mcp-server-shared",
+      "name": "GameDev-MCP-Server shared host",
+      "domain": "SHARED_MCP_HOST",
+      "authority": "THIRD_PARTY_PLUGIN_AUTHOR",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "UMBRELLA_DEPENDENCY",
+      "engine": [
+        "Unity",
+        "Godot",
+        "Unreal"
+      ],
+      "repository": "https://github.com/IvanMurzak/GameDev-MCP-Server",
+      "documentation": "https://github.com/IvanMurzak/GameDev-MCP-Server",
+      "version": null,
+      "transports": [
+        "stdio",
+        "streamableHttp"
+      ],
+      "runtime": ".NET 10 ASP.NET Core host; engine plugins connect using SignalR.",
+      "capabilities": [
+        "one MCP host for Unity/Godot/Unreal plugin family",
+        "token/none/oauth auth",
+        "Docker",
+        "Redis-backed session persistence"
+      ],
+      "requirements": [
+        ".NET 10 runtime if using global tool",
+        "or matching bundled executable / Docker image"
+      ],
+      "security": [
+        "Local default auth is none; use token auth outside single-user trusted development.",
+        "Keep loopback binding and never expose unauthenticated server publicly."
+      ],
+      "licensing": {
+        "server": "Separate from engine plugin licenses; exact dependency and SBOM audit required."
+      },
+      "reviewNotes": [
+        "Usually started and version-matched by its engine plugins; do not install duplicate host binaries independently unless required.",
+        "Not an engine adapter and must not be listed as three separate MCP servers."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/IvanMurzak/GameDev-MCP-Server/blob/main/README.md",
+          "source": "Shared host topology, transports, auth and installation."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "blender-lab-official",
+      "name": "Blender Lab MCP Server",
+      "domain": "DCC_3D",
+      "authority": "OFFICIAL_VENDOR_LAB",
+      "maturity": "OFFICIAL_EXPERIMENTAL",
+      "decision": "QUARANTINE_UNTIL_ISOLATED",
+      "engine": "Blender",
+      "repository": "https://www.blender.org/lab/mcp-server/",
+      "documentation": "https://www.blender.org/lab/mcp-server/",
+      "version": null,
+      "transports": [
+        "MCP transport depends on client deployment; source/setup required"
+      ],
+      "runtime": "Blender add-on plus separately installed MCP server and MCP client.",
+      "capabilities": [
+        "Blender Python API",
+        "natural-language scene authoring",
+        "documentation assistance"
+      ],
+      "requirements": [
+        "Blender 5.1+"
+      ],
+      "security": [
+        "Official Blender page warns LLM-generated code executes without guards.",
+        "Run only in disposable VM/container/workstation without sensitive data; deny network egress and protect backups."
+      ],
+      "reviewNotes": [
+        "Blender states there is no built-in LLM connection; this is a separate add-on/server workflow.",
+        "Do not auto-enable or expose to production data."
+      ],
+      "evidence": [
+        {
+          "url": "https://www.blender.org/lab/mcp-server/",
+          "source": "Official Blender Lab requirements and explicit code-execution warning."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "dcc-mcp-core",
+      "name": "DCC-MCP Core / DCC Buddy",
+      "domain": "SHARED_MCP_HOST",
+      "authority": "COMMUNITY_AGGREGATOR",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "PRIMARY_CANDIDATE_FOR_DCC_DISCOVERY",
+      "engine": [
+        "Maya",
+        "Blender",
+        "Houdini",
+        "3ds Max",
+        "Photoshop",
+        "Unreal",
+        "Unity",
+        "Godot",
+        "RenderDoc",
+        "and other catalogued hosts"
+      ],
+      "repository": "https://github.com/dcc-mcp/dcc-mcp-core",
+      "documentation": "https://github.com/dcc-mcp/dcc-mcp-core",
+      "version": ">=0.22.2 observed in adapter requirements; resolve exact current release before installation",
+      "transports": [
+        "MCP",
+        "REST",
+        "per-DCC MCP endpoints",
+        "gateway"
+      ],
+      "runtime": "Rust core with Python bindings and per-host adapters; dccmcp search/describe/call gateway.",
+      "capabilities": [
+        "progressive skill/tool discovery",
+        "typed adapter routing",
+        "per-DCC tool schemas",
+        "MCP/REST",
+        "51 host adapters reported by upstream catalog documentation"
+      ],
+      "requirements": [
+        "Python 3.7-3.14 per current README",
+        "dccmcp CLI",
+        "host-specific application and adapter prerequisites"
+      ],
+      "security": [
+        "Treat adapter tools as untrusted until their host-specific threat model is reviewed.",
+        "Apply project/tenant binding and per-tool capability authorization.",
+        "Adapter catalog entry does not imply install availability or tested status."
+      ],
+      "licensing": {
+        "core": "MIT",
+        "adapters": "Individual adapter license and installation policy must be checked separately."
+      },
+      "reviewNotes": [
+        "The catalog file has infrastructure and adapter entries; the README explicitly reports 51 host adapters, not 51 independently validated production integrations.",
+        "Strong candidate for cross-DCC discovery, not a replacement for the AGF Governance Control Plane."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/dcc-mcp/dcc-mcp-core/blob/main/README.md",
+          "source": "Rust/Python architecture, MCP/REST and supported host family."
+        },
+        {
+          "url": "https://github.com/dcc-mcp/dcc-mcp-core/blob/main/dcc-mcp-catalog.yml",
+          "source": "Dynamic adapter catalog; entries declare installation policy and prerequisites."
+        },
+        {
+          "url": "https://github.com/dcc-mcp/dcc-mcp-core/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "dcc-mcp-unity",
+      "name": "DCC Buddy Unity adapter",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY_AGGREGATOR_ADAPTER",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "SECONDARY_CANDIDATE",
+      "engine": "Unity",
+      "repository": "https://github.com/dcc-mcp/dcc-mcp-unity",
+      "documentation": "https://github.com/dcc-mcp/dcc-mcp-unity",
+      "version": null,
+      "transports": [
+        "MCP",
+        "loopback WebSocket bridge"
+      ],
+      "runtime": "UPM Editor package plus loopback WebSocket bridge and typed project/scene/build/diagnostic tools.",
+      "capabilities": [
+        "project",
+        "scene",
+        "build",
+        "diagnostics",
+        "typed skills"
+      ],
+      "requirements": [
+        "dcc-mcp-core >=0.22.2",
+        "Unity Editor 2018.4.25f1+ per upstream README"
+      ],
+      "security": [
+        "Project-specific bridge authorization and path controls require review.",
+        "Do not run as an additional writer beside Unity CLI or IvanMurzak Unity-MCP."
+      ],
+      "licensing": {
+        "adapter": "MIT",
+        "core": "MIT"
+      },
+      "reviewNotes": [
+        "Alternative Unity adapter in the DCC-MCP ecosystem; choose one primary Unity mutator per editor instance."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/dcc-mcp/dcc-mcp-unity/blob/main/README.md",
+          "source": "Adapter architecture and supported Unity baseline."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "dcc-mcp-unreal",
+      "name": "DCC Buddy Unreal adapter",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY_AGGREGATOR_ADAPTER",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "SECONDARY_CANDIDATE",
+      "engine": "Unreal Engine",
+      "repository": "https://github.com/dcc-mcp/dcc-mcp-unreal",
+      "documentation": "https://github.com/dcc-mcp/dcc-mcp-unreal",
+      "version": null,
+      "transports": [
+        "MCP via DCC-MCP Core",
+        "embedded Python or native sidecar"
+      ],
+      "runtime": "Unreal Editor embedded Python server or standalone sidecar using DCC-MCP Core.",
+      "capabilities": [
+        "actors",
+        "assets",
+        "Blueprints",
+        "cinematics",
+        "effects",
+        "PIE",
+        "Automation tests"
+      ],
+      "requirements": [
+        "dcc-mcp-core >=0.22.2 and <0.23.0",
+        "UE version capability-gated; Python 3.9+ for Python skills"
+      ],
+      "security": [
+        "Treat tool mutability and sidecar egress as privileged.",
+        "Do not compete with Epic native MCP or IvanMurzak Unreal-MCP on the same Editor session."
+      ],
+      "licensing": {
+        "adapter": "MIT",
+        "core": "MIT"
+      },
+      "reviewNotes": [
+        "README describes UE 5.8 official MCP composition and UE 5.9 Canvas integration paths; these remain adapter-specific claims to validate at runtime."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/dcc-mcp/dcc-mcp-unreal/blob/main/README.md",
+          "source": "Adapter architecture, dependencies and version compatibility tiers."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "playcanvas-editor-mcp",
+      "name": "PlayCanvas Editor MCP Server",
+      "domain": "GAME_ENGINE",
+      "authority": "VENDOR_ORG",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "APPROVED_FOR_DISCOVERY",
+      "engine": "PlayCanvas",
+      "repository": "https://github.com/playcanvas/editor-mcp-server",
+      "documentation": "https://developer.playcanvas.com/user-manual/editor/mcp-server/",
+      "version": "0.8.0 observed in package.json",
+      "transports": [
+        "stdio"
+      ],
+      "runtime": "Node.js MCP server launched by the client; connects to the open PlayCanvas Editor session.",
+      "defaultEndpoint": "127.0.0.1:52000",
+      "capabilities": [
+        "project lifecycle",
+        "entities",
+        "scripts",
+        "assets",
+        "templates",
+        "animation",
+        "processing",
+        "runtime verification"
+      ],
+      "requirements": [
+        "Node.js 22.18+",
+        "PlayCanvas Editor session"
+      ],
+      "security": [
+        "One Editor instance owns the server port at a time.",
+        "Browser Apps-on-device permission is required for Editor connection in supported Chromium versions."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "README claims viewport/runtime verification; one editor instance per server/port at a time."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/playcanvas/editor-mcp-server/blob/main/README.md",
+          "source": "Installation, tool coverage and prerequisites."
+        },
+        {
+          "url": "https://github.com/playcanvas/editor-mcp-server/blob/main/package.json",
+          "source": "Package version 0.8.0 and MIT license."
+        },
+        {
+          "url": "https://developer.playcanvas.com/user-manual/editor/mcp-server/",
+          "source": "Official PlayCanvas editor connection guide."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "roblox-studio-native-mcp",
+      "name": "Roblox Studio built-in MCP Server",
+      "domain": "GAME_ENGINE",
+      "authority": "OFFICIAL_VENDOR",
+      "maturity": "OFFICIAL_SUPPORTED",
+      "decision": "APPROVED_FOR_DISCOVERY",
+      "engine": "Roblox Studio",
+      "repository": "https://github.com/Roblox/creator-docs",
+      "documentation": "https://create.roblox.com/docs/studio/mcp",
+      "version": null,
+      "transports": [
+        "stdio"
+      ],
+      "runtime": "Local process built into Roblox Studio, connected to a specific Studio instance using studio_id.",
+      "capabilities": [
+        "script read/edit",
+        "DataModel inspection",
+        "Luau execution",
+        "asset/model insertion",
+        "play mode",
+        "playtest output"
+      ],
+      "requirements": [
+        "Latest Roblox Studio",
+        "MCP-compatible client"
+      ],
+      "security": [
+        "Only connect trusted agents; tools can read and modify any place accessible to the connected Studio session.",
+        "Use the explicit studio_id and reacquire it after a place closes."
+      ],
+      "reviewNotes": [
+        "Official Roblox docs state the server is built into Studio and uses stdio.",
+        "Do not confuse native Roblox Studio MCP with standalone third-party servers."
+      ],
+      "evidence": [
+        {
+          "url": "https://create.roblox.com/docs/studio/mcp",
+          "source": "Official Roblox setup and tool catalog."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "cocos-creator-mcp",
+      "name": "Cocos Creator MCP Server",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "QUARANTINE_LICENSE_AND_SECURITY_REVIEW",
+      "engine": "Cocos Creator",
+      "repository": "https://github.com/caravanglory/cocos-mcp-server",
+      "documentation": "https://github.com/caravanglory/cocos-mcp-server",
+      "version": "1.0.0 observed in package.json",
+      "transports": [
+        "HTTP"
+      ],
+      "defaultEndpoint": "http://127.0.0.1:3000/mcp",
+      "runtime": "Cocos Creator extension with a local MCP endpoint and Vue control panel.",
+      "capabilities": [
+        "130+ tools claimed",
+        "scenes",
+        "nodes",
+        "components",
+        "prefabs",
+        "assets",
+        "project operations"
+      ],
+      "requirements": [
+        "Cocos Creator 3.8.x",
+        "Node/TypeScript build"
+      ],
+      "security": [
+        "License file not found at repository root in this audit; do not redistribute until license is established.",
+        "Review HTTP auth/origin/path controls before use."
+      ],
+      "licensing": {
+        "repository": "UNKNOWN_LICENSE_FILE_NOT_FOUND"
+      },
+      "reviewNotes": [
+        "Package manifest supports editor >=3.8.0; README says 3.8.x fully supported and 3.7.x untested."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/caravanglory/cocos-mcp-server/blob/main/README.md",
+          "source": "Features, install and local HTTP endpoint."
+        },
+        {
+          "url": "https://github.com/caravanglory/cocos-mcp-server/blob/main/package.json",
+          "source": "Version 1.0.0 and editor >=3.8.0."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "ue5-mcp-cutehusky",
+      "name": "UE5 MCP (cutehusky)",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "RESEARCH_ONLY",
+      "engine": "Unreal Engine",
+      "repository": "https://github.com/cutehusky/ue5-mcp",
+      "documentation": "https://github.com/cutehusky/ue5-mcp",
+      "version": null,
+      "transports": [
+        "streamableHttp"
+      ],
+      "defaultEndpoint": "http://localhost:9000/mcp",
+      "runtime": "FastMCP Python server -> REST bridge -> UE5 editor plugin.",
+      "capabilities": [
+        "Blueprints",
+        "assets",
+        "levels",
+        "animation",
+        "AI",
+        "audio",
+        "VFX",
+        "cinematics",
+        "playtesting",
+        "packaging"
+      ],
+      "requirements": [
+        "UE 5.7.1 tested",
+        "Python 3.10-3.13",
+        "compile editor plugin; Windows development/test path"
+      ],
+      "security": [
+        "Upstream exposes an extensive tool surface; retain search/describe/call discovery and avoid --all-tools by default.",
+        "Review REST bridge binding/auth before enabling."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "README advertises 1,732 tools and 144 default discovery/core tools; tool-count claim is upstream metadata, not AGF verification.",
+        "Alternative Unreal implementation; not installed alongside Epic/Ivan/DCC writers."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/cutehusky/ue5-mcp/blob/main/README.md",
+          "source": "Architecture, requirements and tool discovery model."
+        },
+        {
+          "url": "https://github.com/cutehusky/ue5-mcp/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "dcc-mcp-adapter-family",
+      "name": "DCC-MCP host adapter family",
+      "domain": "DCC_3D",
+      "authority": "COMMUNITY_AGGREGATOR_ADAPTER",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "DISCOVERY_ONLY_UNTIL_PER_ADAPTER_REVIEW",
+      "engine": [
+        "Maya",
+        "Blender",
+        "Houdini",
+        "3ds Max",
+        "Photoshop",
+        "Nuke",
+        "ZBrush",
+        "Premiere",
+        "After Effects",
+        "Illustrator",
+        "GIMP",
+        "RenderDoc",
+        "Unreal",
+        "Unity",
+        "Godot",
+        "Tuanjie and others"
+      ],
+      "repository": "https://github.com/dcc-mcp/dcc-mcp-core",
+      "documentation": "https://github.com/dcc-mcp/dcc-mcp-core/blob/main/dcc-mcp-catalog.yml",
+      "version": "Catalogued by dcc-mcp-core; each adapter has its own version and install policy.",
+      "transports": [
+        "MCP",
+        "REST via DCC-MCP gateway"
+      ],
+      "runtime": "Per-host packages/agents discovered through dcc-mcp-core catalog; not all entries are installable or release-qualified.",
+      "capabilities": [
+        "host discovery",
+        "typed tool search",
+        "parameter/schema inspection",
+        "adapter install planning",
+        "call/result verification"
+      ],
+      "requirements": [
+        "Check each adapter's install policy, pinned version, host application, Python/runtime and license separately."
+      ],
+      "security": [
+        "Do not treat catalog presence as approval.",
+        "No automatic installation before adapter package, artifact digest and Install SOP are qualified."
+      ],
+      "licensing": {
+        "perAdapter": "Varies; inspect each adapter license. DCC-MCP Core MIT does not license every adapter."
+      },
+      "reviewNotes": [
+        "README reports 51 host adapters; dynamic catalog also contains infrastructure and discovery-only records.",
+        "Maya, Blender, Houdini, 3ds Max and similar toolchains become separately governed DCC adapters, not new game engines."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/dcc-mcp/dcc-mcp-core/blob/main/dcc-mcp-catalog.yml",
+          "source": "Canonical dynamic adapter catalogue."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "substance-mcp-family",
+      "name": "Cavi Substance MCP",
+      "domain": "MATERIAL_AUTHORING",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "APPROVED_FOR_DISCOVERY",
+      "engine": [
+        "Adobe Substance 3D Painter",
+        "Adobe Substance 3D Designer",
+        "Adobe Substance 3D Sampler"
+      ],
+      "repository": "https://github.com/cavi-ai/substance-mcp",
+      "documentation": "https://github.com/cavi-ai/substance-mcp",
+      "version": null,
+      "transports": [
+        "stdio (three separate servers)"
+      ],
+      "runtime": "Three local servers for Painter, Designer and Sampler; shared asset workspace and receipt verifier.",
+      "capabilities": [
+        "Painter layer/project authoring",
+        "Designer editable material graphs and headless cooking/rendering",
+        "Sampler scripting/batch",
+        "texture map export"
+      ],
+      "requirements": [
+        "Python 3.15+",
+        "uv",
+        "separately installed and licensed Adobe applications"
+      ],
+      "security": [
+        "Tools write only inside configured workspace according to upstream docs.",
+        "Application files and plugins remain under user's own Adobe license."
+      ],
+      "licensing": {
+        "repository": "MIT",
+        "vendorApps": "Separate Adobe licenses required; not included or redistributed."
+      },
+      "reviewNotes": [
+        "Separate servers for Painter, Designer and Sampler; do not assume one server process provides all three apps."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/cavi-ai/substance-mcp/blob/main/README.md",
+          "source": "Application workflow, setup, license and security."
+        },
+        {
+          "url": "https://github.com/cavi-ai/substance-mcp/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "wwise-mcp",
+      "name": "Wwise-MCP",
+      "domain": "AUDIO_AUTHORING",
+      "authority": "COMMUNITY",
+      "maturity": "EXPERIMENTAL_THIRD_PARTY",
+      "decision": "RESEARCH_ONLY",
+      "engine": "Audiokinetic Wwise",
+      "repository": "https://github.com/BilkentAudio/Wwise-MCP",
+      "documentation": "https://github.com/BilkentAudio/Wwise-MCP",
+      "version": null,
+      "transports": [
+        "stdio (client config per upstream install guide; confirm exact release)"
+      ],
+      "runtime": "Python WAAPI library connecting to a Wwise Authoring session.",
+      "capabilities": [
+        "Wwise hierarchy and object creation",
+        "events",
+        "containers",
+        "buses",
+        "RTPC",
+        "attenuation",
+        "interactive music authoring"
+      ],
+      "requirements": [
+        "Wwise 2024.1+"
+      ],
+      "security": [
+        "WAAPI session grants broad authoring capabilities; restrict to dedicated Wwise project/workspace and require approval for destructive writes."
+      ],
+      "licensing": {
+        "repository": "Apache-2.0"
+      },
+      "reviewNotes": [
+        "Upstream explicitly labels the project EXPERIMENTAL and not recommended for production projects."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/BilkentAudio/Wwise-MCP/blob/main/README.md",
+          "source": "Experimental status, Wwise version and WAAPI capabilities."
+        },
+        {
+          "url": "https://github.com/BilkentAudio/Wwise-MCP/blob/main/LICENSE",
+          "source": "Apache-2.0 license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "tiled-mcp-pro",
+      "name": "TiledMCP Pro",
+      "domain": "LEVEL_DESIGN",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "APPROVED_FOR_DISCOVERY",
+      "engine": "Tiled Map Editor",
+      "repository": "https://github.com/sitapix/tiled-mcp-pro",
+      "documentation": "https://github.com/sitapix/tiled-mcp-pro",
+      "version": null,
+      "transports": [
+        "stdio"
+      ],
+      "runtime": "Local file-oriented MCP server for .tmj/.tsj projects.",
+      "capabilities": [
+        "read/edit/generate/render/validate tile maps",
+        "preview -> approval -> apply",
+        "revision-guarded writes",
+        "hard project directory sandbox"
+      ],
+      "requirements": [
+        "Node.js 22.15+"
+      ],
+      "security": [
+        "Workspace sandbox",
+        "human approval before applying most writes",
+        "revision guards and fail-closed undefined semantics."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "Tiled integration can feed Godot/Unity/other game projects through asset importers; no editor plugin is required for primary map operations."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/sitapix/tiled-mcp-pro/blob/main/README.md",
+          "source": "Safety model, installation and file formats."
+        },
+        {
+          "url": "https://github.com/sitapix/tiled-mcp-pro/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "aseprite-mcp",
+      "name": "Aseprite MCP (MalloyTheDev)",
+      "domain": "2D_ASSET_AUTHORING",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "APPROVED_FOR_DISCOVERY",
+      "engine": "Aseprite",
+      "repository": "https://github.com/MalloyTheDev/aseprite-mcp",
+      "documentation": "https://github.com/MalloyTheDev/aseprite-mcp",
+      "version": null,
+      "transports": [
+        "stdio"
+      ],
+      "runtime": "Python MCP server calling local Aseprite scripting API and managing image/sprite files.",
+      "capabilities": [
+        "sprite creation",
+        "drawing/shading",
+        "frames/layers/palettes",
+        "animation",
+        "sprite-sheet export",
+        "asset QA and image-diff evidence"
+      ],
+      "requirements": [
+        "Python 3.10+",
+        "uv",
+        "Aseprite 1.3+ installed and licensed"
+      ],
+      "security": [
+        "Workspace-sandboxed paths and no-clobber by default per upstream threat model.",
+        "Aseprite binary/Lua execution itself is not sandboxed; do not assume process isolation."
+      ],
+      "licensing": {
+        "repository": "MIT",
+        "application": "User must supply a licensed Aseprite installation."
+      },
+      "reviewNotes": [
+        "Separate from independent aseprite-live-mcp and other server variants; catalog only one candidate here to avoid duplicate route discovery."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/MalloyTheDev/aseprite-mcp/blob/main/README.md",
+          "source": "Requirements, test tiers and workspace security."
+        },
+        {
+          "url": "https://github.com/MalloyTheDev/aseprite-mcp/blob/main/LICENSE",
+          "source": "MIT license."
+        },
+        {
+          "url": "https://github.com/MalloyTheDev/aseprite-mcp/security",
+          "source": "Threat model and supported release line."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "godot-mcp-bridge-reza",
+      "name": "Godot MCP Bridge (rezaahmadn)",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "RESEARCH_ONLY",
+      "engine": "Godot",
+      "repository": "https://github.com/rezaahmadn/godot-mcp-bridge",
+      "documentation": "https://github.com/rezaahmadn/godot-mcp-bridge",
+      "version": null,
+      "transports": [
+        "stdio",
+        "WebSocket loopback bridge"
+      ],
+      "runtime": "Node MCP server plus Godot addon; addon connects to localhost bridge.",
+      "capabilities": [
+        "editor and runtime interaction",
+        "scene/script authoring",
+        "simulated input",
+        "screenshots",
+        "test scenarios"
+      ],
+      "requirements": [
+        "Godot 4.x; README reports verification against 4.6",
+        "Node.js"
+      ],
+      "security": [
+        "Runtime game interaction and script write require project sandbox and tool scopes.",
+        "Single editor session and loopback bridge must be access-controlled."
+      ],
+      "licensing": {
+        "repository": "MIT (as claimed by upstream README; verify LICENSE before install)"
+      },
+      "reviewNotes": [
+        "Community alternative with a reported E2E playable-game demonstration; not independently reproduced in AGF."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/rezaahmadn/godot-mcp-bridge/blob/main/README.md",
+          "source": "Architecture, claimed tool surface and reported test demonstration."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    }
+  ],
+  "coverageNotes": [
+    {
+      "domain": "DCC",
+      "observation": "DCC-MCP Core README reports 51 host adapters; the checked-in catalog mixes host adapters, infrastructure and discovery-only entries.",
+      "rule": "Enumerate available adapters from the upstream catalogue at discovery time and individually validate installation policy, package version, license and host runtime before activation."
+    },
+    {
+      "domain": "Blender",
+      "observation": "Official Blender Lab MCP page is documented; it warns that LLM-generated code runs without protective guards.",
+      "rule": "Quarantine on sensitive workstations; only enable in an isolated disposable worker with restricted egress and backups."
+    },
+    {
+      "domain": "FMOD",
+      "observation": "No verified first-party FMOD MCP server was identified in this review pass.",
+      "rule": "Keep FMOD on discovery backlog; use supported FMOD APIs/CLI only through an explicitly reviewed adapter, do not infer an MCP server exists."
+    },
+    {
+      "domain": "Other DCC/media apps",
+      "observation": "The DCC-MCP catalog and family pages point to Maya, 3ds Max, Houdini, Photoshop, Nuke, ZBrush, Premiere, After Effects, Illustrator, GIMP and RenderDoc integrations.",
+      "rule": "These remain per-adapter discoveries rather than one installed aggregate server; no license or runtime claim is inherited from DCC-MCP Core."
+    }
+  ],
+  "summary": {
+    "totalEntries": 19,
+    "installed": 0,
+    "runtimeVerified": 0,
+    "primaryCandidates": [
+      "unity-cli-native",
+      "unity-mcp-ivanmurzak",
+      "unreal-epic-native",
+      "unreal-mcp-ivanmurzak",
+      "godot-mcp-ivanmurzak"
+    ],
+    "quarantined": [
+      "blender-lab-official",
+      "cocos-creator-mcp"
+    ],
+    "experimental": [
+      "unreal-epic-native",
+      "wwise-mcp"
+    ],
+    "rule": "No two independent mutating MCP servers may own the same editor session simultaneously."
+  }
+}
