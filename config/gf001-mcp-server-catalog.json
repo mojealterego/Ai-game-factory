@@ -6,7 +6,7 @@
   "reviewedAt": "2026-12-27",
   "activeStage": "GF-001",
   "scope": {
-    "description": "Publicly discoverable MCP servers, native editor MCP endpoints, shared MCP hosts, and DCC/game-production adapters reviewed for AI Game Factory.",
+    "description": "30 reviewed MCP candidates plus dynamic discovery sources: official MCP Registry, DCC-MCP catalog, upstream GitHub orgs and community directories.",
     "completeness": "CURATED_DISCOVERY_NOT_EXHAUSTIVE",
     "policy": "Every entry is a source candidate unless separately marked vendor-native. Presence in this catalogue does not mean installed, integrated, tested, licensed for redistribution, or production-ready.",
     "coveredDomains": [
@@ -1697,6 +1697,137 @@
       "wwise-mcp",
       "funplay-cocos-mcp",
       "gamefork-remote-mcp"
-    ]
-  }
+    ],
+    "discoverySources": 4
+  },
+  "discoverySources": [
+    {
+      "id": "official-mcp-registry",
+      "authority": "OFFICIAL_MCP_ECOSYSTEM",
+      "type": "REST_REGISTRY",
+      "url": "https://registry.modelcontextprotocol.io",
+      "listingEndpoint": "https://registry.modelcontextprotocol.io/v0.1/servers?limit=100",
+      "detailPattern": "https://registry.modelcontextprotocol.io/v0.1/servers/{urlEncodedServerName}/versions/{version}",
+      "version": "v0.1",
+      "pagination": "Cursor-based; preserve nextCursor opaquely; continue until empty.",
+      "refreshPolicy": "Suggested discovery poll no more frequently than hourly; cache metadata locally and tolerate outages.",
+      "coverage": "All public MCP servers submitted to the official registry; client should filter names/descriptions/package metadata for game engines, DCC, audio, assets, QA and publishing.",
+      "limitations": [
+        "Registry is in preview and may have breaking changes or data resets.",
+        "Registry is metadata only; it does not host package artifacts.",
+        "No uptime or data durability guarantee.",
+        "Registry presence does not verify security, compatibility, license correctness or runtime behavior."
+      ],
+      "autoInstall": false,
+      "evidence": [
+        {
+          "url": "https://modelcontextprotocol.io/registry/about",
+          "source": "Official Registry overview, preview state, metadata role and ecosystem."
+        },
+        {
+          "url": "https://github.com/modelcontextprotocol/registry/blob/main/docs/reference/api/official-registry-api.md",
+          "source": "Official REST endpoints and filtering."
+        },
+        {
+          "url": "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/registry-aggregators.mdx",
+          "source": "Pagination and aggregator polling guidance."
+        }
+      ]
+    },
+    {
+      "id": "dcc-mcp-host-catalog",
+      "authority": "COMMUNITY_AGGREGATOR",
+      "type": "GIT_CATALOG",
+      "url": "https://github.com/dcc-mcp/dcc-mcp-core/blob/main/dcc-mcp-catalog.yml",
+      "rawUrl": "https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/dcc-mcp-catalog.yml",
+      "version": "schema 1",
+      "refreshPolicy": "Re-read on each discovery refresh; pin catalog commit SHA in each snapshot.",
+      "coverage": "Host/DCC adapters across Unity, Unreal, Godot, Blender, Maya, Houdini, 3ds Max, Photoshop, Nuke and other creative applications.",
+      "limitations": [
+        "README reports 51 host adapters; catalog also contains infrastructure/discovery entries.",
+        "Each item defines independent install policy and license; core MIT is not inherited."
+      ],
+      "autoInstall": false,
+      "evidence": [
+        {
+          "url": "https://github.com/dcc-mcp/dcc-mcp-core/blob/main/README.md",
+          "source": "Core architecture and 51 host adapter statement."
+        },
+        {
+          "url": "https://github.com/dcc-mcp/dcc-mcp-core/blob/main/dcc-mcp-catalog.yml",
+          "source": "Per-adapter discovery/install catalog."
+        }
+      ]
+    },
+    {
+      "id": "github-upstream-engine-organizations",
+      "authority": "UPSTREAM_GITHUB_REPOSITORIES",
+      "type": "SOURCE_REPOSITORY_DISCOVERY",
+      "urls": [
+        "https://github.com/IvanMurzak",
+        "https://github.com/FunplayAI",
+        "https://github.com/dcc-mcp",
+        "https://github.com/Unity-Technologies",
+        "https://github.com/Roblox",
+        "https://github.com/EpicGames"
+      ],
+      "refreshPolicy": "Use repository search and release/change history; preserve repository, release/tag and blob hashes in review record.",
+      "coverage": "Vendor and maintainer repositories for editor plugins, MCP servers, CLIs, bridges and extensions.",
+      "limitations": [
+        "GitHub search results are discovery leads, not proof of official status or safety.",
+        "Repository metadata and README claims require package/license/source verification."
+      ],
+      "autoInstall": false,
+      "evidence": [
+        {
+          "url": "https://github.com/IvanMurzak/Unity-MCP",
+          "source": "Engine adapter maintainer repository family."
+        },
+        {
+          "url": "https://github.com/FunplayAI/funplay-unity-mcp",
+          "source": "Alternative game editor server family."
+        },
+        {
+          "url": "https://github.com/dcc-mcp/dcc-mcp-core",
+          "source": "Aggregator adapter family."
+        }
+      ]
+    },
+    {
+      "id": "community-mcp-aggregators",
+      "authority": "THIRD_PARTY_DIRECTORY",
+      "type": "DISCOVERY_DIRECTORY",
+      "urls": [
+        "https://mcpskull.com/gaming",
+        "https://mcp.so/collections/gamedev-3d-engines-mcp-servers",
+        "https://www.agentsidekick.dev/capabilities/game-engine-integration/",
+        "https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/gaming.md"
+      ],
+      "refreshPolicy": "Consult for lead generation; confirm each server from its canonical upstream source and package metadata.",
+      "coverage": "Community-indexed game-engine, runtime, game-world and creative-application MCP projects.",
+      "limitations": [
+        "Directories may contain stale, duplicate, low-quality or partially profiled listings.",
+        "Never copy their rankings, counts or ratings into the AGF registry as verified data."
+      ],
+      "autoInstall": false,
+      "evidence": [
+        {
+          "url": "https://mcpskull.com/gaming",
+          "source": "Community gaming category index."
+        },
+        {
+          "url": "https://mcp.so/collections/gamedev-3d-engines-mcp-servers",
+          "source": "Community curated server collection."
+        },
+        {
+          "url": "https://www.agentsidekick.dev/capabilities/game-engine-integration/",
+          "source": "Community product directory."
+        },
+        {
+          "url": "https://github.com/TensorBlock/awesome-mcp-servers/blob/main/docs/gaming.md",
+          "source": "Curated open-source gaming MCP list."
+        }
+      ]
+    }
+  ]
 }
