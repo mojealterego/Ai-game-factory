@@ -113,6 +113,21 @@ Obsługiwane identyfikatory:
 
 Integracja Unity MCP może zostać podłączona jako adapter/editor bridge. Nie staje się częścią Factory Core.
 
+### Oficjalny Unity-MCP — zewnętrzny adapter edytora
+
+Repozytorium: [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP). Oceniona na `main` wersja pakietu `com.ivanmurzak.unity.mcp` to **2.2.1** (2026-12-26); minimum Unity 2022.3. To wersja zaobserwowana podczas przeglądu, nie przypięta jeszcze wersja produkcyjna. Rejestr i ocena: `config/gf001-unity-mcp-source.json`, `docs/GF-001-UNITY-MCP-ASSESSMENT.md`.
+
+- Adapter `UnityMcpEngineAdapter` działa za istniejącym `EngineAdapter` i Governance Control Plane. Nie vendoringować pełnego repo i nie łączyć bezpośrednio agentów z serwerem edytora.
+- Aktualny interfejs upstream: `rql-query`, `rql-mutate`, `rql-schema`, `csharp-exec`, `tests-run`, screenshoty i narzędzia pakietów. Nie używać wycofanych identyfikatorów przed RQL.
+- Transport klient→serwer: `stdio` lub `streamableHttp`; plugin→GameDev-MCP-Server: SignalR. Serwer jest osobnym komponentem upstream.
+- Wymagane scopes: `unity.read`, `unity.mutate`, `unity.execute_csharp`, `unity.package.install`, `unity.tests.run`, `unity.screenshot`. C# execution, package install, Asset Store import i szerokie mutacje pozostają domyślnie zablokowane.
+- Mutacje edytora są serializowane per projekt/sesję Unity. Po timeout nie ponawiać w ciemno `rql-mutate` ani C#; najpierw odczytać stan i uzgodnić rezultat.
+- Preferowany profil prywatności: Custom/local + token, loopback; nie wystawiać serwera publicznie. Cloud relay jest opt-in po ocenie prywatności, ponieważ logi błędów mogą zawierać fragmenty danych projektu.
+- `UNITY_MCP_RUNTIME` pozostaje wyłączony w buildach Player. Standardowe CI bez testowania MCP uruchamia Unity z `UNITY_MCP_DISABLE=1`; dedykowany job MCP jest osobny.
+- Licencja pluginu: Apache-2.0; RQL i Code-Exec: PolyForm Shield 1.0.0. Serwer i extensions wymagają odrębnej kontroli licencji oraz SBOM.
+
+Instalacja upstream (nie wykonana przez ten audyt): `openupm add com.ivanmurzak.unity.mcp` albo `unity-mcp-cli install-plugin <project>` (Node.js 22.14+). Przed instalacją do projektu użytkownika wymagane są wybrany projekt Unity, zgodna wersja edytora i przypięty release.
+
 ## Wspólne warstwy
 
 Jeden lifecycle wykorzystuje wspólne usługi:
