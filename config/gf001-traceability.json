@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "mojealterego/Ai-game-factory",
   "branch": "main",
-  "auditedCommit": "3d67132c8c3043a8fa7873382561091ac7fece17",
+  "auditedCommit": "aa428e119cb92d731452d3994c2aea530f5355ed",
   "auditDate": "2026-12-27",
   "activeStage": "GF-001",
   "sourceCoverageRule": "Every page of every provided source PDF must be represented by at least one requirement or source-claim row.",
@@ -158,6 +158,24 @@
         ]
       ],
       "claimClass": "GAME_BUILDER_ARCHITECTURE_SAVE_CINEMATIC_AND_TELEMETRY_CLAIMS"
+    },
+    {
+      "id": "OMEGAV27",
+      "title": "OMEGA_MASTER_V27_SPEC.pdf (OMEGA MASTER v27.0 — Specyfikacja)",
+      "pageCount": 135,
+      "reviewedPageRanges": [
+        [
+          1,
+          135
+        ]
+      ],
+      "claimClass": "SUPERSEDING_SYSTEM_SPECIFICATION_AND_REFERENCE_CODE",
+      "fileSha256": "4f6df873a01b389e2af536f1e23c3a81a8b6647c36e1f11efc172a8d1d2f3968",
+      "sourceFileId": "file_0000000050208210bdc1cc29c9385db9",
+      "sourceVersion": "Library version 1",
+      "reviewMethod": "PDF metadata/preflight + full-page text extraction + 135-page render and visual page review",
+      "sourceDate": "2026-12-09",
+      "note": "Later consolidated successor/reference document. Not byte-identical to legacy 01_OMEGA_Game_Builder_Android_v1.1.pdf or 02_OMEGA_Cinematic_Game_Builder_Android_v1.1.pdf."
     }
   ],
   "requirements": [
@@ -2948,6 +2966,632 @@
       "evidence": "AGF has a categorized MCP catalogue, cinematic/narrative contracts, audio pipeline stages and QA check definitions. No Autonomix/T3D execution, Unreal Motion Design automation, MetaHuman/ElevenLabs lip-sync output or telemetry-backed DDA loop is proven.",
       "blockers": [
         "No live upstream plugin execution or cross-engine cinematic/audio/QA conformance evidence is recorded."
+      ]
+    },
+    {
+      "id": "OVG-001",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-002",
+        "GF-003",
+        "GF-014",
+        "GF-021"
+      ],
+      "requirement": "Preserve the v27 system mandate: one controlled Android ARM64 platform with separately exportable App/Game/Cinematic products, Clean Architecture, offline-first state, security, cost and evidence status discipline; independently qualify all future SDK/protocol claims.",
+      "claimType": "ARCHITECTURE",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "docs/AI-GAME-FACTORY-ARCHITECTURE.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "OMEGA v27 pp.1-9 define product list, Clean Architecture, offline-first, idempotency, privacy, MCP/A2A, cost guard, licensing and release evidence. Page 2 explicitly states the document does not itself prove build/integration/device or production pass.",
+      "blockers": [
+        "These are requirements/reference rules from a different OMEGA/NewGPT product; each must be deliberately mapped to AGF rather than imported wholesale.",
+        "Time-sensitive SDK/API/MCP/A2A versions in the dated document require independent primary-source verification before implementation."
+      ]
+    },
+    {
+      "id": "OVG-002",
+      "pages": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-002",
+        "GF-008",
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Resolve product boundary, one canonical Android workspace, acyclic module graph, versioned native ABI and build-toolchain ownership before creating separate Game/Cinematic product distributions.",
+      "claimType": "ARCHITECTURE",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "android-native/settings.gradle.kts",
+        "apps/android-native/settings.gradle.kts",
+        "package.json"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "OMEGA v27 pp.10-18 set out shared core, three distinct app packages, OM-01 C-ABI/JNI and an additive Gradle/Rust/C++ structure. The AGF tree contains two Gradle roots (`android-native` and `apps/android-native`) and does not establish a canonical product/export owner or OM-01 native ABI.",
+      "blockers": [
+        "Two Android Gradle roots exist and no canonical root decision is recorded.",
+        "No dedicated `products/game-builder` and `products/cinematic-builder` application package/build owner is present.",
+        "No Rust/C++ native ABI manifest or generated signature parity proof exists in AGF."
+      ]
+    },
+    {
+      "id": "OVG-003",
+      "pages": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-002",
+        "GF-003",
+        "GF-020"
+      ],
+      "requirement": "Persist project state with atomic replace, recoverable backup-only migration, CAS revisions, content-addressed SHA-256 blobs, authenticated encrypted backups and crash/fault-injection recovery.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "packages/factory-core/src/checkpoints.ts",
+        "packages/factory-core/src/task-queue.ts",
+        "packages/factory-core/src/state.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/factory-execution-runtime.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has process-local checkpoint/state/task abstractions. They do not prove OMEGA ProjectStore atomic file recovery, CAS, CAS store, encrypted backup, or device crash recovery.",
+      "blockers": [
+        "Current checkpoint manager is process-memory based; no durable atomic file store or encrypted backup/migration proof is present.",
+        "No test execution evidence for interruption at each write/recovery stage."
+      ]
+    },
+    {
+      "id": "OVG-004",
+      "pages": [
+        28,
+        29,
+        30,
+        31
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-003",
+        "GF-021",
+        "GF-023"
+      ],
+      "requirement": "Protect secrets and project data with encrypted vault storage, key separation, platform Keystore/StrongBox, biometric authorization, rotation, and accurately scoped secure erase.",
+      "claimType": "SECURITY_AND_COST",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "packages/factory-core/src/security-ip.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "The AGF security/IP module models licensing, secrets and policy constraints, but does not implement Room/SQLCipher/Keystore/StrongBox vault, BiometricPrompt or Android key rotation.",
+      "blockers": [
+        "No Android encrypted vault/SQLCipher persistence or Keystore-backed key lifecycle is evidenced in this repo snapshot."
+      ]
+    },
+    {
+      "id": "OVG-005",
+      "pages": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-002",
+        "GF-003",
+        "GF-020"
+      ],
+      "requirement": "Route all project mutations through a typed command bus with authorization, transaction history, undo/redo, immutable operation IDs, idempotency and recovery semantics.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "packages/factory-core/src/state.ts",
+        "packages/factory-core/src/task-queue.ts",
+        "packages/factory-core/src/approvals.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/factory-execution-runtime.test.ts",
+        "packages/factory-core/src/ai-game-factory-pipeline.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has typed state, task queue and approval primitives; this is partial command/workflow infrastructure rather than a durable append-only command bus with complete undo/redo across all mutation paths.",
+      "blockers": [
+        "No complete transaction journal and durable mutation history across every engine/editor mutation path is evidenced.",
+        "Referenced tests have not been executed in this audit pass."
+      ]
+    },
+    {
+      "id": "OVG-006",
+      "pages": [
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-005",
+        "GF-014",
+        "GF-021"
+      ],
+      "requirement": "Qualify the local model hub, GGUF v3 parsing, model provenance, device-profile routing, RAM/thermal budget, quantization and secure gated/private model downloads.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "packages/factory-core/src/model-factory.ts",
+        "packages/factory-core/src/provider-router.ts",
+        "packages/factory-core/src/huggingface-hub.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/model-factory.test.ts",
+        "packages/factory-core/src/huggingface-hub.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has model/provider routing and Hugging Face hub abstractions, but no complete OMEGA GGUF v3 native parser, ARM64 Vulkan/NNAPI inference runtime, thermal governance or device benchmark is evidenced.",
+      "blockers": [
+        "No GGUF parser native runtime or reproducible S24 Ultra memory/thermal/inference benchmark is attached.",
+        "Test references are present but not executed during this audit pass."
+      ]
+    },
+    {
+      "id": "OVG-007",
+      "pages": [
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-004",
+        "GF-005",
+        "GF-021"
+      ],
+      "requirement": "Use stateless MCP/client-server communication with strict local endpoint restrictions, Host/Origin checks, per-tool authorization, capability gating, rate limits and credential redaction.",
+      "claimType": "SECURITY_AND_COST",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "config/gf001-mcp-server-catalog.json",
+        "scripts/validate-gf001-mcp-catalog.mjs",
+        "packages/factory-core/src/permissions.ts",
+        "packages/factory-core/src/approvals.ts"
+      ],
+      "tests": [
+        "scripts/validate-gf001-mcp-catalog.test.mjs",
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has an MCP server catalogue, discovery policy, Governance and scoped permission/approval primitives. It does not have an OMEGA stateless MCP client and hardened local MCP server runtime deployed to the Android application.",
+      "blockers": [
+        "No live MCP endpoint/session handshake or mobile local server is runtime-verified.",
+        "No Host/Origin, CSRF/session-token, port-rebind and request-rate tests have been executed for an AGF server."
+      ]
+    },
+    {
+      "id": "OVG-008",
+      "pages": [
+        60,
+        61,
+        62,
+        63
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-004",
+        "GF-021"
+      ],
+      "requirement": "Model agent interoperability with authenticated Agent Cards, canonical JSON/JCS, task state machine, principal/context binding, bounded deadlines, artifacts, cancellation and SSRF/replay protections.",
+      "claimType": "ARCHITECTURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "packages/factory-core/src/agent-registry.ts",
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/approvals.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/factory-execution-runtime.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has an agent registry/runtime, approvals and task lifecycle abstractions; it does not demonstrate a complete A2A 1.0.1 endpoint, signed Agent Card, JCS/JWS interoperability or security conformance.",
+      "blockers": [
+        "No A2A protocol server/client conformance execution or signed Agent Card artifact is present."
+      ]
+    },
+    {
+      "id": "OVG-009",
+      "pages": [
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-004",
+        "GF-005",
+        "GF-009",
+        "GF-023"
+      ],
+      "requirement": "Provide isolated editor/terminal sessions, safe LSP/DAP operations, path-confined stream actions, Git/worktree coordination and governed multi-state build scheduling.",
+      "claimType": "WORKFLOW",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "packages/factory-core/src/github-git.ts",
+        "packages/factory-core/src/build-orchestrator.ts",
+        "packages/factory-core/src/engine-build-worker.ts",
+        "packages/factory-core/src/task-queue.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/github-git.test.ts",
+        "packages/factory-core/src/build-center.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF contains Git integration, build orchestration, engine worker and task queue abstractions. It does not contain OMEGA PRoot/PTY, Android on-device LSP/DAP, the NativeStreamingActionParser or the documented 11-state BuildFactoryScheduler.",
+      "blockers": [
+        "No isolated Android terminal/PRoot/LSP/DAP runtime or process-level tool sandbox is evidenced.",
+        "No complete Build Factory state machine with signed SBOM, device build artifact and rollback execution is recorded."
+      ]
+    },
+    {
+      "id": "OVG-010",
+      "pages": [
+        72,
+        73,
+        74
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-006",
+        "GF-009",
+        "GF-013"
+      ],
+      "requirement": "Define typed UADL/UGDL/CNDL inputs, Compose/code generation, information-loss reporting, narrative choice/state transitions, monotonic idempotent QTE, SCC cycle analysis and engine export adapters.",
+      "claimType": "PRODUCT_FEATURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "packages/factory-core/src/game-dna.ts",
+        "packages/factory-core/src/narrative.ts",
+        "packages/factory-core/src/engine-project-generator.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts",
+        "packages/factory-core/src/unity-engine-adapter.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has a canonical Game DNA model, narrative/story world contracts and engine project generator; it does not provide the source PDF's UADL/UGDL/CNDL typed DSL compiler, loss-report round trip, QTE monotonic engine or SCC analysis.",
+      "blockers": [
+        "No UADL/UGDL/CNDL grammar/compiler and no QTE idempotency/monotonic-clock test are evidenced.",
+        "No full narrative/cinematic export round-trip into Godot/Unity/Unreal has been executed."
+      ]
+    },
+    {
+      "id": "OVG-011",
+      "pages": [
+        75,
+        76,
+        77,
+        78,
+        79,
+        80
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-004",
+        "GF-010",
+        "GF-013",
+        "GF-021"
+      ],
+      "requirement": "Define specialist agent/memory policy, creative media workers, photo/video/audio routing, image/DTP validation, audio backend selection and content provenance.",
+      "claimType": "WORKFLOW",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/audio.ts",
+        "packages/factory-core/src/audio-provider-router.ts",
+        "packages/factory-core/src/three-d-asset-factory.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts",
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF contains agent orchestration, audio/dubbing provider routing and 3D asset pipeline metadata. It does not demonstrate OMEGA's complete 180-agent registry, Photo/AVS/Studio pipelines, print/DTP image validations or actual generated media worker output.",
+      "blockers": [
+        "No 180-agent catalog parity or full media pipeline runtime is evidenced.",
+        "No end-to-end voice, render, image QA or DTP export evidence is attached."
+      ]
+    },
+    {
+      "id": "OVG-012",
+      "pages": [
+        81,
+        82
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-008",
+        "GF-022"
+      ],
+      "requirement": "Expose separate workspaces for chat/agents, image/media, IDE/PRoot/Builders, model hub, security and creative studios, with independent installable App/Game/Cinematic products.",
+      "claimType": "PRODUCT_FEATURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "packages/factory-core/src/android-control-center.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/android-control-center.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has an Android Control Center and mobile workflow contracts, but not the complete six-space OMEGA workspace or separately packaged game and cinematic builder apps.",
+      "blockers": [
+        "The Android client currently has two competing Gradle roots; canonical ownership is unresolved.",
+        "Dedicated Game Builder and Cinematic Builder Android app package IDs/build outputs are not present."
+      ]
+    },
+    {
+      "id": "OVG-013",
+      "pages": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-008",
+        "GF-022",
+        "GF-023"
+      ],
+      "requirement": "Establish isolated product Gradle modules, manifest/network security, Polish locale/plural resources, device memory reporting, Compose design tokens and adaptive navigation.",
+      "claimType": "ARCHITECTURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "android-native/settings.gradle.kts",
+        "apps/android-native/settings.gradle.kts",
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "apps/android-native/app/src/main/AndroidManifest.xml"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "AGF contains two Android Gradle roots and native Compose Activity entry points. The existing tree does not establish one canonical root, all six OMEGA workspaces, dedicated product modules or parity with OMEGA's networking/memory/accessibility claims.",
+      "blockers": [
+        "Dual Gradle roots and two distinct package identities need an audited ownership decision.",
+        "No test report validates all adaptive layouts, network security restrictions, locale/plural rules and memory metrics."
+      ]
+    },
+    {
+      "id": "OVG-014",
+      "pages": [
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-008",
+        "GF-014",
+        "GF-023"
+      ],
+      "requirement": "Validate the Android workspace screens, Compose navigation/state flows, model selection, media preview interactions and instrumented memory/performance benchmarks.",
+      "claimType": "PRODUCT_FEATURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md",
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt",
+        "packages/factory-core/src/android-control-center.ts",
+        "packages/factory-core/src/game-knowledge-hub.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/android-control-center.test.ts",
+        "packages/factory-core/src/game-knowledge-hub.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has mobile Activity code and control-center/knowledge hub domain tests. The document's full six-workspace Compose UI and Android instrumentation benchmark are not proven by these abstractions.",
+      "blockers": [
+        "No device/instrumented test artifact or memory/FPS/ANR benchmark is recorded for the current Android app."
+      ]
+    },
+    {
+      "id": "OVG-015",
+      "pages": [
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-009",
+        "GF-023"
+      ],
+      "requirement": "Build and test the Rust workspace/native crates for 16 KB ARM64, tile COW, PSD/CRDT/SPZ, durable hash-chain ledger, depth/timebase, AST security, JNI ABI and fuzz targets.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "OMEGA v27 provides Rust/Cargo/JNI source listings on pp.101-115. The AI Game Factory repository tree contains no Rust files or Cargo.toml, so those listings are not an AGF implementation.",
+      "blockers": [
+        "No native Rust workspace, source crates, Cargo.lock, native build artifacts, JNI symbol check or fuzz run exists in AGF."
+      ]
+    },
+    {
+      "id": "OVG-016",
+      "pages": [
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-009",
+        "GF-013",
+        "GF-023"
+      ],
+      "requirement": "Build and validate the native C/C++ pipeline for RAW/HDR, local inference bridges, WASM sandbox, terminal PTY, audio DSP and stable C ABI.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The PDF provides native C/C++ source listings on pp.116-126; the AI Game Factory main tree contains no native C/C++ build directory, CMake project or JNI library.",
+      "blockers": [
+        "No native C/C++ source, CMake toolchain, ABI artifact, sanitizer or device test is present in AGF."
+      ]
+    },
+    {
+      "id": "OVG-017",
+      "pages": [
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-009",
+        "GF-010",
+        "GF-013"
+      ],
+      "requirement": "Implement the optional Python data plane for OVLT/SafeTensors, 400 MP BigTIFF out-of-core processing and AVS volumetric/43-muscle pipelines with bounded resources, cancellation and recovery.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-OMEGA-V27-SUPERSEDING-ASSESSMENT.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The document provides Python source listings on pp.127-135, including Aetheris OmniFlow and AVS code. The AI Game Factory tree has no Python Data Plane source for these modules; the earlier Rust Aetheris Engine proposal is a distinct source/product concept.",
+      "blockers": [
+        "No Python package, native extension, image-processing worker or AVS benchmark/conformance tests are present in AGF."
       ]
     }
   ],
