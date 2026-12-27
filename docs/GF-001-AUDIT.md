@@ -181,3 +181,49 @@ Statyczna kontrola `.env.development` w OpenGame wykazała jedną zmienną APP_T
 Żadnego repozytorium nie zainstalowano, nie wykonano, nie zbudowano ani nie połączono z usługami zewnętrznymi. Root license nie zastępuje kontroli licencji plików vendorowanych, modeli, fontów, mediów i poszczególnych skills. Szczegóły: `docs/GF-001-EXTERNAL-ARCHIVES-ASSESSMENT.md`.
 
 Nowy walidator sprawdza spójność metadanych, SHA-256, sumy rozmiarów części, flagi CRC/safety i jawne granice audytu. Testy walidatora zostały dodane, ale nie są deklarowane jako wykonane; GitHub Actions w tym repo nadal nie przydziela runnerów (runner_id=0, brak steps/logs).
+
+
+## 11. MCP ecosystem audit — Unity, Unreal and adjacent production tools (27.12.2026)
+
+Added a curated multi-domain registry in `config/gf001-mcp-server-catalog.json` and the detailed assessment in `docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md`. The current snapshot contains **30 unique MCP entries** across game engines, DCC, material authoring, audio authoring, level design, 2D asset authoring and shared MCP hosting.
+
+### Engine/editor coverage
+
+- **Unity:** official Unity CLI MCP is the current vendor route; embedded `com.unity.ai.assistant` MCP is deprecated. Third-party routes include IvanMurzak Unity-MCP, Funplay Unity, DCC Buddy Unity. One mutating route owns one Editor session.
+- **Unreal:** Epic native UE 5.9 MCP is Experimental, loopback-only, without authentication, with Streamable HTTP/SSE; additional routes are IvanMurzak Unreal-MCP, DCC Buddy Unreal, cutehusky UE5 MCP and Loomle SAL-based Unreal integration. Do not run these as concurrent writers on one Editor.
+- **Godot:** IvanMurzak, Sods2, Coding-Solo, HybridIndie, Funplay and TomasLucasUTN provide independent server/addon/bridge models with different capabilities and test claims.
+- **Other engines/platforms:** PlayCanvas Editor MCP, Roblox Studio built-in MCP, Cocos Creator alternatives (including a community package without a discovered root LICENSE and a separate MIT-licensed Funplay package), plus GameFork remote MCP for hosted browser-game publishing/forking.
+
+### Adjacent tools
+
+The registry includes DCC-MCP Core/DCC Buddy (host discovery and per-adapter routing), official Blender Lab MCP, Substance Painter/Designer/Sampler, Wwise-MCP, TiledMCP Pro and Aseprite MCP. DCC-MCP reports 51 host adapters upstream; catalogue membership and install policy are distinct, and the number is not proof of 51 integrated systems. Blender Lab is quarantined because its official warning says LLM-generated code runs without protective guards. Wwise remains experimental. Substance and Aseprite require separately licensed desktop applications. GameFork is a hosted OAuth 2.1 service, not a local Editor bridge.
+
+### Architecture and controls
+
+The unified MCP Integration Fabric is mapped in `docs/AI-GAME-FACTORY-ARCHITECTURE.md`: source registry → capability discovery → Governance authorization → MCP Session Broker → typed Engine/DCC Adapter → Artifact/QA evidence.
+
+Required controls:
+- single mutating connector per Editor session;
+- project/tenant/session binding, lease and fencing token;
+- progressive search → describe/schema → scope authorization → call;
+- worker-side secrets and no Android/browser token exposure;
+- scoped C#/Python/Luau/JavaScript execution, install, import, delete and publish;
+- no public unauthenticated endpoints; Epic UE 5.9 native MCP remains loopback-only;
+- read-back and state reconciliation before retry after a timed-out mutation;
+- per-adapter release, artifact hash, license, privacy, dependency and host-version review.
+
+### Validation state
+
+Added `scripts/validate-gf001-mcp-catalog.mjs` and `scripts/validate-gf001-mcp-catalog.test.mjs`; wired them into `validate:gf001`, `test:gf001` and `.github/workflows/gf001-traceability.yml`.
+
+A static read-back in this session confirmed:
+- JSON manifest parses;
+- 30 entries / 30 unique IDs / matching summary count;
+- all catalog records remain `NOT_INSTALLED` and `NOT_TESTED`;
+- key safety rules for Epic loopback/no-auth, Blender quarantine, Cocos license quarantine, deprecated Unity Assistant and one-mutator-per-session are preserved;
+- the workflow includes the catalog, validator, tests and report;
+- exactly one active roadmap stage remains GF-001.
+
+**Execution limitations:** GitHub Actions run 52115328824 failed before any step: job `traceability`, `runner_id=0`, `steps=[]`, no runner name. A local Git clone also failed because the execution environment could not resolve `github.com`. Therefore the Node validator and 13 new node:test cases were not executed here. The static consistency checks above are not a substitute for running those tests. No MCP server was installed, launched or connected to an editor; no production integration or E2E is claimed.
+
+**GF-001 remains active. GF-002 remains inactive.**
