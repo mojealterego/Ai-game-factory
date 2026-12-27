@@ -55,6 +55,16 @@
       "path": "LICENSE",
       "githubBlobSha": "106983b4c6f49a91c4dd7b11dc19a4927c42ccda",
       "purpose": "Repository Apache-2.0 license text."
+    },
+    {
+      "path": "extensions/Cinemachine/README.md",
+      "githubBlobSha": "87f3cd8cf7f16433d72414c0454461bc2e476aa2",
+      "purpose": "Cinemachine capabilities, installation options and supported Unity test matrix."
+    },
+    {
+      "path": "extensions/Cinemachine/Packages/com.ivanmurzak.unity.mcp.cinemachine/package.json",
+      "githubBlobSha": "f3906af3ec9917ecb686add292bc4b40c6ddbaac",
+      "purpose": "Extension 2.1.16, MIT license, exact Unity-MCP 2.2.1 and Cinemachine 3.1.6 dependencies."
     }
   ],
   "capabilities": {
@@ -129,5 +139,40 @@
     "No full source-code review, dependency/SBOM scan, malware scan or audit of every optional extension.",
     "No Unity Editor or CLI installation, Unity project modification, editor session, compilation, tests or MCP runtime calls were performed.",
     "Version 2.2.1 is the version observed in the upstream main-branch package manifest and changelog at review time; pin an immutable release/tag and verify package hashes before installation."
+  ],
+  "extensions": [
+    {
+      "name": "Cinemachine",
+      "packageId": "com.ivanmurzak.unity.mcp.cinemachine",
+      "latestObservedVersion": "2.1.16",
+      "extensionLicense": "MIT",
+      "corePackageRequired": "com.ivanmurzak.unity.mcp@2.2.1",
+      "unityMinimum": "2022.3",
+      "requiredUnityPackages": {
+        "com.unity.cinemachine": "3.1.6"
+      },
+      "capabilities": [
+        "Virtual camera creation and listing",
+        "CinemachineBrain creation and configuration",
+        "Follow / LookAt target assignment",
+        "Camera priority and lens configuration",
+        "Body / Aim pipeline",
+        "Perlin noise camera shake",
+        "Default blend configuration",
+        "Cinemachine component inspection and mutation through RQL"
+      ],
+      "installCommand": "unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine <UNITY_PROJECT_PATH>",
+      "upstreamPackageManifest": {
+        "path": "extensions/Cinemachine/Packages/com.ivanmurzak.unity.mcp.cinemachine/package.json",
+        "blobSha": "f3906af3ec9917ecb686add292bc4b40c6ddbaac"
+      },
+      "upstreamReadme": {
+        "path": "extensions/Cinemachine/README.md",
+        "blobSha": "87f3cd8cf7f16433d72414c0454461bc2e476aa2"
+      },
+      "installation": "NOT_PERFORMED",
+      "runtimeVerification": "NOT_TESTED",
+      "note": "The CLI catalogue tracks extension packages as floating versions; production use should pin the observed version and verify package hash/signature in the target Unity project."
+    }
   ]
 }
