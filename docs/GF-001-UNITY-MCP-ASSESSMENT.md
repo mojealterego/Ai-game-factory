@@ -154,3 +154,20 @@ No test in these groups has been run by this static repository assessment.
 | Governance and tool boundaries | `AGF-CONTROL-001` | ARCHITECTURE_REQUIREMENT; enforcement not proven |
 
 **GF-001 remains W TOKU.** This source review establishes an integration candidate and its constraints. It does not establish an implemented adapter, a connected Unity Editor, an executed build, passing Unity tests or production readiness. GF-002 remains inactive.
+
+
+## 9. Cinemachine extension (27.12.2026)
+
+**Official extension package:** `com.ivanmurzak.unity.mcp.cinemachine`  
+**Latest observed extension manifest:** `2.1.16`  
+**License:** MIT (separate from the core plugin license).  
+**Required packages:** `com.ivanmurzak.unity.mcp@2.2.1` and `com.unity.cinemachine@3.1.6`; minimum Unity is 2022.3.
+
+The extension provides RQL integration for virtual cameras, CinemachineBrain, Follow/LookAt targets, priority, lens, Body/Aim, noise, default blends and component inspection/mutation. In Unity-MCP 1.0+ it is an RQL module, not a separate set of standalone MCP tools; use `rql-query` and `rql-mutate` with the Cinemachine RQL source.
+
+Verified installation command from upstream:
+```bash
+unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine <UNITY_PROJECT_PATH>
+```
+
+The sample `./MyUnityProject` is a path argument, not a project created by this command. The target must already be a valid Unity project. This environment has no such directory or project mount, and the AI Game Factory repository contains project-generation templates rather than an editable Unity project. Therefore the command was **not executed**. The extension is registered as an optional dependency and mapped to Cinematic/Camera/Timeline workflows; installation, Editor compilation and tool runtime remain NOT_TESTED.
