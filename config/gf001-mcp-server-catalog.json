@@ -1248,6 +1248,403 @@
       ],
       "installationState": "NOT_INSTALLED",
       "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "funplay-unity-mcp",
+      "name": "Funplay MCP for Unity",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "SECONDARY_CANDIDATE",
+      "engine": "Unity",
+      "repository": "https://github.com/FunplayAI/funplay-unity-mcp",
+      "documentation": "https://github.com/FunplayAI/funplay-unity-mcp",
+      "version": "0.8.2",
+      "transports": [
+        "embedded editor MCP server; client transport setup per extension"
+      ],
+      "runtime": "Unity Editor package with built-in MCP endpoint and one-click client setup.",
+      "capabilities": [
+        "scene creation",
+        "script generation",
+        "runtime validation",
+        "input simulation",
+        "performance analysis",
+        "editor automation",
+        "screenshots"
+      ],
+      "requirements": [
+        "Unity 2022.3+",
+        "UPM Git URL installation"
+      ],
+      "security": [
+        "execute_code is privileged; block by default or route through a high-risk capability scope.",
+        "Use only on a dedicated project/editor session; one mutator per Editor."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "Independent community alternative to Unity CLI MCP and IvanMurzak Unity-MCP.",
+        "Editor-only package; version and dependencies must be pinned before installation."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/FunplayAI/funplay-unity-mcp/blob/main/README.md",
+          "source": "Installation and claimed Unity Editor workflow."
+        },
+        {
+          "url": "https://github.com/FunplayAI/funplay-unity-mcp/blob/main/package.json",
+          "source": "Version 0.8.2, Unity 2022.3+, MIT."
+        },
+        {
+          "url": "https://github.com/FunplayAI/funplay-unity-mcp/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "funplay-godot-mcp",
+      "name": "Funplay MCP for Godot",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "SECONDARY_CANDIDATE",
+      "engine": "Godot",
+      "repository": "https://github.com/FunplayAI/funplay-godot-mcp",
+      "documentation": "https://github.com/FunplayAI/funplay-godot-mcp",
+      "version": "0.10.1",
+      "transports": [
+        "embedded editor MCP server; client transport configured by addon"
+      ],
+      "runtime": "Godot Editor addon with embedded MCP server and built-in client configuration UI.",
+      "capabilities": [
+        "scene creation",
+        "script generation",
+        "UI authoring",
+        "play-mode validation",
+        "input simulation",
+        "animation",
+        "camera",
+        "performance inspection",
+        "editor automation",
+        "runtime tools"
+      ],
+      "requirements": [
+        "Godot 4.2+",
+        "standard or Godot .NET project"
+      ],
+      "security": [
+        "execute_code and project file operations are privileged; require per-tool scopes and project path confinement.",
+        "Keep one mutating server attached to each editor session."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "Separate active community option from IvanMurzak Godot-MCP, Sods2 and HybridIndie.",
+        "Current plugin.cfg declares 0.10.1; the root project.godot advertises Godot 4.2 baseline."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/FunplayAI/funplay-godot-mcp/blob/main/README.md",
+          "source": "Godot 4.2+ requirements and capabilities."
+        },
+        {
+          "url": "https://github.com/FunplayAI/funplay-godot-mcp/blob/main/addons/funplay_mcp/plugin.cfg",
+          "source": "Addon version 0.10.1 and feature declaration."
+        },
+        {
+          "url": "https://github.com/FunplayAI/funplay-godot-mcp/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "funplay-cocos-mcp",
+      "name": "Funplay MCP for Cocos",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "RESEARCH_ONLY",
+      "engine": "Cocos Creator",
+      "repository": "https://github.com/FunplayAI/funplay-cocos-mcp",
+      "documentation": "https://github.com/FunplayAI/funplay-cocos-mcp",
+      "version": "0.8.2",
+      "transports": [
+        "embedded HTTP MCP server"
+      ],
+      "runtime": "Cocos Creator extension with embedded HTTP MCP server and client setup panel.",
+      "defaultEndpoint": "Editor-managed local MCP endpoint; exact current port must be discovered from plugin runtime before use.",
+      "capabilities": [
+        "execute_javascript in scene/runtime context",
+        "execute_javascript in editor/browser context",
+        "scene inspection",
+        "project resource operations",
+        "prompts",
+        "screenshots"
+      ],
+      "requirements": [
+        "Cocos Creator 3.8+",
+        "extension installed into project"
+      ],
+      "security": [
+        "execute_javascript executes code in editor/runtime contexts; classify as high-risk and deny by default.",
+        "Require editor-host loopback checks, auth/origin verification, path restrictions and project-level approvals before activation."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "Distinct from caravanglory/cocos-mcp-server, whose root license was not found.",
+        "The primary tool is high-flexibility JavaScript execution, so it remains research-only until a bounded tool surface is available."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/FunplayAI/funplay-cocos-mcp/blob/main/README.md",
+          "source": "Embedded HTTP MCP architecture and execute_javascript contexts."
+        },
+        {
+          "url": "https://github.com/FunplayAI/funplay-cocos-mcp/blob/main/package.json",
+          "source": "Version 0.8.2, Cocos Creator >=3.8, MIT."
+        },
+        {
+          "url": "https://github.com/FunplayAI/funplay-cocos-mcp/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "loomle-unreal-mcp",
+      "name": "Loomle MCP for Unreal",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "SECONDARY_CANDIDATE",
+      "engine": "Unreal Engine",
+      "repository": "https://github.com/loomle/loomle",
+      "documentation": "https://github.com/loomle/loomle",
+      "version": "0.7.16",
+      "transports": [
+        "stdio (standalone Client)"
+      ],
+      "runtime": "Standalone MCP Client bound to one Unreal project, with SAL structured text interface and editor bridge.",
+      "capabilities": [
+        "Blueprint structured inspection and mutation",
+        "Widget trees",
+        "Class reflection",
+        "Assets",
+        "Graph and StateTree editing",
+        "compiler diagnostics",
+        "object health",
+        "tool schema discovery",
+        "MCP-managed agent skills",
+        "Python fallback"
+      ],
+      "requirements": [
+        "Unreal Editor and Loomle-compatible Bridge",
+        "Node.js/npm packages in monorepo"
+      ],
+      "security": [
+        "python tool is unrestricted Unreal Editor Python fallback; deny by default and gate separately.",
+        "Use SAL patch/dry-run and validation before applying graph mutations."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "Differentiated from generic RQL: SAL is a structured text workflow for complex Unreal editor objects.",
+        "Current public interface lists eight standalone Client tools; upstream package manifest reports 0.7.16."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/loomle/loomle/blob/main/README.md",
+          "source": "Current public SAL and MCP tool surface."
+        },
+        {
+          "url": "https://github.com/loomle/loomle/blob/main/package.json",
+          "source": "Version 0.7.16."
+        },
+        {
+          "url": "https://github.com/loomle/loomle/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "godot-mcp-hybridindie",
+      "name": "Godot Editor MCP (HybridIndie)",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "SECONDARY_CANDIDATE",
+      "engine": "Godot",
+      "repository": "https://github.com/hybridindie/godot-mcp",
+      "documentation": "https://github.com/hybridindie/godot-mcp",
+      "version": "2026.12.12",
+      "transports": [
+        "stdio",
+        "HTTP",
+        "WebSocket addon bridge"
+      ],
+      "runtime": "Python FastMCP server plus Godot editor addon with live WebSocket bridge.",
+      "capabilities": [
+        "208 tools / 29 categories reported upstream",
+        "live editor scene and script work",
+        "undo-aware mutations",
+        "breakpoints and debugging",
+        "runtime control",
+        "input/replay",
+        "screenshots",
+        "profiling",
+        "static analysis",
+        "headless export",
+        "MCP Skills"
+      ],
+      "requirements": [
+        "Godot 4.4-4.8; README says validated on 4.8",
+        "Python 3.11+",
+        "FastMCP 4.1.6 and MCP 2.3.0 pinned in pyproject"
+      ],
+      "security": [
+        "Toolsets are progressively enabled; only core/inspection default in README.",
+        "Use per-project addon bridge token and strict Host/Origin checks; do not enable broad mutating toolsets implicitly."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "Stable channel and release 2026.12.12 declared in package metadata; upstream describes 208 tools in 29 categories.",
+        "Alternative to other Godot MCP servers; do not run as concurrent editor mutator."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/hybridindie/godot-mcp/blob/main/README.md",
+          "source": "Godot compatibility, 208 tools, release and safety architecture."
+        },
+        {
+          "url": "https://github.com/hybridindie/godot-mcp/blob/main/pyproject.toml",
+          "source": "Version 2026.12.12, Python requirement and pinned MCP dependencies."
+        },
+        {
+          "url": "https://github.com/hybridindie/godot-mcp/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "godot-mcp-bridge-tomaslucas",
+      "name": "Godot MCP Bridge (TomasLucasUTN)",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "SECONDARY_CANDIDATE",
+      "engine": "Godot",
+      "repository": "https://github.com/TomasLucasUTN/godot-mcp-bridge",
+      "documentation": "https://github.com/TomasLucasUTN/godot-mcp-bridge",
+      "version": null,
+      "transports": [
+        "stdio",
+        "WebSocket addon bridge"
+      ],
+      "runtime": "Godot Editor addon and MCP server with live editor/runtime synchronization.",
+      "capabilities": [
+        "231 tools claimed upstream",
+        "live scene tree edits",
+        "step debugger",
+        "GDScript refactoring",
+        "runtime playtest",
+        "input simulation",
+        "screenshots",
+        "headless export"
+      ],
+      "requirements": [
+        "Godot 4.5+ per README",
+        "Node.js runtime; exact install manifest not reviewed in this pass"
+      ],
+      "security": [
+        "Project writes and runtime control require per-project scopes.",
+        "Use only one mutator per editor session; treat claimed tool count as upstream metadata until smoke-tested."
+      ],
+      "licensing": {
+        "repository": "MIT"
+      },
+      "reviewNotes": [
+        "Started as a fork of tomyud1/godot-mcp and diverged; source and license hashes recorded.",
+        "Upstream README claims 231 tools; not independently tested by AGF."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/TomasLucasUTN/godot-mcp-bridge/blob/main/README.md",
+          "source": "Architecture, tool coverage claim and Godot 4.5+."
+        },
+        {
+          "url": "https://github.com/TomasLucasUTN/godot-mcp-bridge/blob/main/LICENSE",
+          "source": "MIT license."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
+    },
+    {
+      "id": "gamefork-remote-mcp",
+      "name": "GameFork Remote MCP",
+      "domain": "GAME_ENGINE",
+      "authority": "COMMUNITY",
+      "maturity": "ACTIVE_THIRD_PARTY",
+      "decision": "RESEARCH_ONLY",
+      "engine": "Browser games / HTML5",
+      "repository": "https://github.com/TakayukiKomada/gamefork-mcp",
+      "documentation": "https://github.com/TakayukiKomada/gamefork-mcp",
+      "version": null,
+      "transports": [
+        "remote Streamable HTTP"
+      ],
+      "defaultEndpoint": "https://gamefork.dev/api/mcp",
+      "capabilities": [
+        "publish runnable browser games",
+        "fork games with lineage",
+        "contribute/merge changes",
+        "agent collaboration and handoff"
+      ],
+      "requirements": [
+        "GameFork hosted account",
+        "OAuth 2.1 via GitHub",
+        "hosted service availability"
+      ],
+      "security": [
+        "Remote hosted service; perform data residency, privacy, ownership, retention and publish rights review before project data upload.",
+        "Repository is documentation/examples only; no local server is installed from this repo."
+      ],
+      "licensing": {
+        "repository": "No root LICENSE file found in this documentation repo; hosted service terms and content rights require separate review."
+      },
+      "reviewNotes": [
+        "This is a remote MCP service for game publishing/forking, not a local game editor bridge.",
+        "Included because the user requested similar game-production MCP services; do not treat as a replacement for local engine MCP."
+      ],
+      "evidence": [
+        {
+          "url": "https://github.com/TakayukiKomada/gamefork-mcp/blob/main/README.md",
+          "source": "Hosted Streamable HTTP endpoint, OAuth 2.1, publish/fork flows."
+        },
+        {
+          "url": "https://registry.modelcontextprotocol.io/v0/servers?search=gamefork",
+          "source": "Registry listing referenced by upstream README."
+        }
+      ],
+      "installationState": "NOT_INSTALLED",
+      "runtimeVerification": "NOT_TESTED"
     }
   ],
   "coverageNotes": [
@@ -1273,7 +1670,7 @@
     }
   ],
   "summary": {
-    "totalEntries": 23,
+    "totalEntries": 30,
     "installed": 0,
     "runtimeVerified": 0,
     "primaryCandidates": [
@@ -1289,8 +1686,17 @@
     ],
     "experimental": [
       "unreal-epic-native",
-      "wwise-mcp"
+      "wwise-mcp",
+      "blender-lab-official",
+      "funplay-cocos-mcp"
     ],
-    "rule": "No two independent mutating MCP servers may own the same editor session simultaneously."
+    "rule": "No two independent mutating MCP servers may own the same editor session simultaneously.",
+    "researchOnly": [
+      "godot-mcp-coding-solo",
+      "ue5-mcp-cutehusky",
+      "wwise-mcp",
+      "funplay-cocos-mcp",
+      "gamefork-remote-mcp"
+    ]
   }
 }
