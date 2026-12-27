@@ -138,6 +138,54 @@ Repozytorium: [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP). O
 
 Instalacja upstream (nie wykonana przez ten audyt): `openupm add com.ivanmurzak.unity.mcp` albo `unity-mcp-cli install-plugin <project>` (Node.js 22.14+). Przed instalacją do projektu użytkownika wymagane są wybrany projekt Unity, zgodna wersja edytora i przypięty release.
 
+## MCP Integration Fabric — katalog wielosilnikowy i narzędziowy
+
+AI Game Factory nie posiada osobnych, niekontrolowanych połączeń MCP dla każdego agenta. Wszystkie serwery zewnętrzne przechodzą przez jeden rejestr i bramę Governance.
+
+### Rejestr i klasy serwerów
+
+Kanoniczny katalog GF-001: `config/gf001-mcp-server-catalog.json`; raport źródeł: `docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md`. Katalog ma 23 kuratorowane wpisy z ośmiu domen: GAME_ENGINE, DCC_3D, MATERIAL_AUTHORING, AUDIO_AUTHORING, LEVEL_DESIGN, 2D_ASSET_AUTHORING, RUNTIME_QA i SHARED_MCP_HOST. To migawka odkrytych źródeł, nie deklaracja, że cały świat publicznych serwerów został wyczerpany.
+
+Rozróżniamy:
+- **Official vendor** — Unity CLI MCP, Unreal native MCP, Roblox Studio MCP, Blender Lab MCP.
+- **Official/third-party editor bridge** — Unity-MCP, Unreal-MCP i Godot-MCP od IvanMurzak.
+- **Community adapter** — Sods2 Godot, DCC Buddy, PlayCanvas, Cocos, UE5 MCP i podobne.
+- **Shared host / aggregator** — GameDev-MCP-Server oraz DCC-MCP Core. Nie są dodatkowymi adapterami silnika.
+- **Production tool MCP** — Substance, Wwise, Tiled, Aseprite.
+
+### Routing i ownership
+
+1. Fingerprint projektu: engine ID, wersja, target platform, workspace path, aktywny Editor instance, plugin/adapter set.
+2. Hard gates przed optymalizacją: supported engine version, host runtime, license/territory, privacy, capability, security class i install availability.
+3. Dla każdej sesji wybierz dokładnie jednego mutating adaptera. Inne źródła mogą być read-only tylko wtedy, gdy ich API i session model to gwarantują.
+4. MCP discovery działa progresywnie: search → describe/schema → Governance authorization → call. Nie wyświetlać wszystkich narzędzi i schematów w każdym kontekście agenta.
+5. Adapter mapuje upstream tool ID/RQL do typowanych operacji AGF; raw RQL/C#/Python/Luau nie jest ogólną capability dla agentów.
+6. Rezultat normalizować do Artefact/QA/Editor state z `project_id`, `job_id`, `session_id`, `editor_instance_id`, `revision_id`, `trace_id`, `idempotency_key` i provenance.
+7. Mutacje są serializowane per editor; każde lease ma fencing token. Po timeout wykonaj read-back i reconciliation przed retry. Nie powtarzaj w ciemno operacji destrukcyjnych ani skryptów.
+
+### Preferencje per silnik
+
+- **Unity:** nowy vendor-supported route to `unity mcp` z Unity CLI; stary MCP z `com.unity.ai.assistant` jest deprecated. IvanMurzak Unity-MCP jest niezależnym, aktywnym third-party adapterem, nie oficjalnym serwerem Unity. DCC Buddy Unity jest alternatywną ścieżką, nie drugim writerem.
+- **Unreal:** UE 5.9 native MCP jest Experimental, loopback-only, bez auth i używa Streamable HTTP/SSE; nie wystawiać poza loopback. IvanMurzak Unreal-MCP i DCC Buddy Unreal są alternatywnymi bridge'ami. Wybór native/third-party następuje per projekt/wersja/test acceptance; nie łączyć ich jako konkurencyjnych mutatorów.
+- **Godot:** IvanMurzak Godot-MCP jest kandydatem z rodziny wspólnego GameDev-MCP-Server. Sods2 Godot MCP oferuje niezależny live editor bridge i test harness; Coding-Solo jest węższym rozwiązaniem.
+- **PlayCanvas/Roblox/Cocos:** odrębne engine adapters. Roblox Studio MCP wiąże się z konkretnym `studio_id`; Cocos MCP pozostaje quarantined do ustalenia licencji i sprawdzenia HTTP security.
+- **DCC:** DCC-MCP Core służy do discovery/gateway dla wielu hostów, lecz każda pozycja katalogu wymaga oddzielnej kwalifikacji licencji, pakietu i instalacji. Blender Lab MCP pozostaje quarantined, ponieważ LLM-generated code wykonuje się bez guardów.
+- **Audio/materials/2D/level design:** Substance Painter/Designer/Sampler, Wwise, Aseprite i Tiled są osobnymi domenami. Wwise pozostaje experimental; Adobe/Aseprite wymagają osobnych licencji aplikacji.
+
+### Bezpieczeństwo i prywatność
+
+- Wszystkie poświadczenia i tokeny MCP przechowywać w worker-side secret store; nigdy w Android/browser bundle, promptach, assets ani repo.
+- MCP klient ma działać za Gateway/worker, nie bezpośrednio z dowolnego modelu.
+- Scope per call: `engine.read`, `engine.mutate`, `engine.execute_code`, `engine.tests.run`, `engine.build`, `engine.assets.import`, `dcc.read`, `dcc.mutate`, `audio.read`, `audio.mutate`.
+- C#/Python/Luau execution, install package, delete, import Asset Store i inne działania uprzywilejowane wymagają jawnego approval i odrębnego scope.
+- Nie wystawiać unauthenticated MCP do sieci; Epic native UE 5.9 ma brak auth i musi pozostać loopback-only.
+- Nie ufać repozytorium pluginu jako pełnej licencji wszystkich jego zależności/weights/assets. Każdy extension/adapter ma oddzielny supply-chain/license record.
+- Android tylko jako Control Center; serwery MCP uruchamiane przy odpowiednim edytorze/workerze.
+
+### Status audytowy
+
+Katalog i raport są dowodem SOURCE_REVIEWED/ARCHITECTURE_REQUIREMENT, nie dowodem instalacji lub integracji. Aktualny katalog: 23 wpisy, 0 zainstalowanych, 0 runtime-verified. Walidator pilnuje tych statusów, reguły one-mutator-per-session, kwarantanny Blender/Cocos oraz deprecated Unity Assistant. Integracja rzeczywistych adapterów pozostaje przypisana do kolejnych etapów GF według istniejącej roadmapy; GF-002 nie został uruchomiony.
+
 ## Wspólne warstwy
 
 Jeden lifecycle wykorzystuje wspólne usługi:
