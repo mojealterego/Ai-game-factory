@@ -179,7 +179,7 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - **Status GF-001: W TOKU.** Nie rozpoczynać GF-002.
 #### GF-001 — MCP ecosystem inventory (27.12.2026)
 
-- Dodano `config/gf001-mcp-server-catalog.json`: 23 kuratorowane wpisy z ośmiu domen. Katalog rozdziela oficjalne rozwiązania Unity/Unreal/Roblox/Blender, aktywne third-party, community adapters, shared hosts/aggregators i narzędzia DCC/audio/level-design/2D.
+- Dodano `config/gf001-mcp-server-catalog.json`: 30 kuratorowanych wpisów z ośmiu domen. Dodatkowe wpisy obejmują Funplay Unity/Godot/Cocos, Loomle Unreal, HybridIndie Godot, TomasLucasUTN Godot Bridge i GameFork remote MCP. Katalog rozdziela oficjalne rozwiązania Unity/Unreal/Roblox/Blender, aktywne third-party, community adapters, shared hosts/aggregators i narzędzia DCC/audio/level-design/2D.
 - Dodano `docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md` i rozszerzono `docs/AI-GAME-FACTORY-ARCHITECTURE.md` o MCP Integration Fabric: registry, capability routing, Governance, per-session lease/fencing i normalizację artefaktów.
 - Unity: oficjalny Unity CLI MCP zastępuje zdeprecjonowany MCP z `com.unity.ai.assistant`; IvanMurzak Unity-MCP jest odrębnym aktywnym third-party adapterem. DCC Buddy Unity pozostaje alternatywą.
 - Unreal: Epic native UE 5.9 MCP oznaczony Experimental, bez auth i loopback-only; IvanMurzak Unreal-MCP, DCC Buddy Unreal i cutehusky UE5 MCP są alternatywnymi bridge'ami. Nie mogą równocześnie mutować jednej sesji edytora.
