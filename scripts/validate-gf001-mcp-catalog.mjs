@@ -208,6 +208,7 @@ function validateMcpCatalog(data) {
   if (!isRecord(data.summary)) fail("summary is required.");
   else {
     if (data.summary.totalEntries !== ids.size) fail("summary.totalEntries must equal the unique server count.");
+    if (data.summary.discoverySources !== (data.discoverySources ?? []).length) fail("summary.discoverySources must equal the discovery source count.");
     if (data.summary.installed !== 0) fail("This audit must disclose zero installed servers.");
     if (data.summary.runtimeVerified !== 0) fail("This audit must disclose zero runtime-verified servers.");
     if (!Array.isArray(data.summary.primaryCandidates)) fail("summary.primaryCandidates must be an array.");
