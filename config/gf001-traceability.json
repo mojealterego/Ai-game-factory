@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "repository": "mojealterego/Ai-game-factory",
   "branch": "main",
-  "auditedCommit": "aa428e119cb92d731452d3994c2aea530f5355ed",
+  "auditedCommit": "20f6a28d4a4647d3d26099e06b5e4b2691c9cf28",
   "auditDate": "2026-12-27",
   "activeStage": "GF-001",
   "sourceCoverageRule": "Every page of every provided source PDF must be represented by at least one requirement or source-claim row.",
@@ -3002,7 +3002,8 @@
       "blockers": [
         "These are requirements/reference rules from a different OMEGA/NewGPT product; each must be deliberately mapped to AGF rather than imported wholesale.",
         "Time-sensitive SDK/API/MCP/A2A versions in the dated document require independent primary-source verification before implementation."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-002",
@@ -3041,7 +3042,8 @@
         "Two Android Gradle roots exist and no canonical root decision is recorded.",
         "No dedicated `products/game-builder` and `products/cinematic-builder` application package/build owner is present.",
         "No Rust/C++ native ABI manifest or generated signature parity proof exists in AGF."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-003",
@@ -3080,7 +3082,8 @@
       "blockers": [
         "Current checkpoint manager is process-memory based; no durable atomic file store or encrypted backup/migration proof is present.",
         "No test execution evidence for interruption at each write/recovery stage."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-004",
@@ -3111,7 +3114,8 @@
       "evidence": "The AGF security/IP module models licensing, secrets and policy constraints, but does not implement Room/SQLCipher/Keystore/StrongBox vault, BiometricPrompt or Android key rotation.",
       "blockers": [
         "No Android encrypted vault/SQLCipher persistence or Keystore-backed key lifecycle is evidenced in this repo snapshot."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-005",
@@ -3148,7 +3152,8 @@
       "blockers": [
         "No complete transaction journal and durable mutation history across every engine/editor mutation path is evidenced.",
         "Referenced tests have not been executed in this audit pass."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-006",
@@ -3192,7 +3197,8 @@
       "blockers": [
         "No GGUF parser native runtime or reproducible S24 Ultra memory/thermal/inference benchmark is attached.",
         "Test references are present but not executed during this audit pass."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-007",
@@ -3233,7 +3239,8 @@
       "blockers": [
         "No live MCP endpoint/session handshake or mobile local server is runtime-verified.",
         "No Host/Origin, CSRF/session-token, port-rebind and request-rate tests have been executed for an AGF server."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-008",
@@ -3265,7 +3272,8 @@
       "evidence": "AGF has an agent registry/runtime, approvals and task lifecycle abstractions; it does not demonstrate a complete A2A 1.0.1 endpoint, signed Agent Card, JCS/JWS interoperability or security conformance.",
       "blockers": [
         "No A2A protocol server/client conformance execution or signed Agent Card artifact is present."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-009",
@@ -3306,7 +3314,8 @@
       "blockers": [
         "No isolated Android terminal/PRoot/LSP/DAP runtime or process-level tool sandbox is evidenced.",
         "No complete Build Factory state machine with signed SBOM, device build artifact and rollback execution is recorded."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-010",
@@ -3340,7 +3349,8 @@
       "blockers": [
         "No UADL/UGDL/CNDL grammar/compiler and no QTE idempotency/monotonic-clock test are evidenced.",
         "No full narrative/cinematic export round-trip into Godot/Unity/Unreal has been executed."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-011",
@@ -3379,7 +3389,8 @@
       "blockers": [
         "No 180-agent catalog parity or full media pipeline runtime is evidenced.",
         "No end-to-end voice, render, image QA or DTP export evidence is attached."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-012",
@@ -3409,7 +3420,8 @@
       "blockers": [
         "The Android client currently has two competing Gradle roots; canonical ownership is unresolved.",
         "Dedicated Game Builder and Cinematic Builder Android app package IDs/build outputs are not present."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-013",
@@ -3448,7 +3460,8 @@
       "blockers": [
         "Dual Gradle roots and two distinct package identities need an audited ownership decision.",
         "No test report validates all adaptive layouts, network security restrictions, locale/plural rules and memory metrics."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-014",
@@ -3486,7 +3499,8 @@
       "evidence": "AGF has mobile Activity code and control-center/knowledge hub domain tests. The document's full six-workspace Compose UI and Android instrumentation benchmark are not proven by these abstractions.",
       "blockers": [
         "No device/instrumented test artifact or memory/FPS/ANR benchmark is recorded for the current Android app."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-015",
@@ -3524,7 +3538,8 @@
       "evidence": "OMEGA v27 provides Rust/Cargo/JNI source listings on pp.101-115. The AI Game Factory repository tree contains no Rust files or Cargo.toml, so those listings are not an AGF implementation.",
       "blockers": [
         "No native Rust workspace, source crates, Cargo.lock, native build artifacts, JNI symbol check or fuzz run exists in AGF."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-016",
@@ -3559,7 +3574,8 @@
       "evidence": "The PDF provides native C/C++ source listings on pp.116-126; the AI Game Factory main tree contains no native C/C++ build directory, CMake project or JNI library.",
       "blockers": [
         "No native C/C++ source, CMake toolchain, ABI artifact, sanitizer or device test is present in AGF."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     },
     {
       "id": "OVG-017",
@@ -3592,7 +3608,8 @@
       "evidence": "The document provides Python source listings on pp.127-135, including Aetheris OmniFlow and AVS code. The AI Game Factory tree has no Python Data Plane source for these modules; the earlier Rust Aetheris Engine proposal is a distinct source/product concept.",
       "blockers": [
         "No Python package, native extension, image-processing worker or AVS benchmark/conformance tests are present in AGF."
-      ]
+      ],
+      "sourceId": "OMEGAV27"
     }
   ],
   "legacySourceRegister": {
@@ -3617,13 +3634,13 @@
         "registerLine": 133,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "MOBNOCODE-001",
-          "MOBOMEGA-001",
-          "GBSP3-001"
+          "OVG-001",
+          "OVG-002",
+          "OVG-012"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "OGB-002",
@@ -3643,13 +3660,12 @@
         "registerLine": 134,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "MOBNOCODE-002",
-          "MOBOMEGA-003",
-          "GBSP3-004"
+          "OVG-010",
+          "OVG-012"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "OGB-003",
@@ -3670,12 +3686,11 @@
         "registerLine": 135,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "MOBNOCODE-002",
-          "GBSP3-006"
+          "OVG-009"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "OGB-004",
@@ -3694,12 +3709,12 @@
         "registerLine": 136,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-006",
-          "OMNI-007"
+          "OVG-006",
+          "OVG-007"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "OGB-005",
@@ -3719,12 +3734,12 @@
         "registerLine": 137,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "MOBNOCODE-005",
-          "OGEN-008"
+          "OVG-001",
+          "OVG-009"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "OCG-001",
@@ -3744,12 +3759,11 @@
         "registerLine": 138,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-004",
-          "OGEN-001"
+          "OVG-010"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "OCG-002",
@@ -3770,12 +3784,12 @@
         "registerLine": 139,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-008",
-          "OMNI-016"
+          "OVG-010",
+          "OVG-011"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "OCG-003",
@@ -3796,12 +3810,12 @@
         "registerLine": 140,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-007",
-          "OGEN-006"
+          "OVG-011",
+          "OVG-017"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "OCG-004",
@@ -3828,13 +3842,12 @@
         "registerLine": 141,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-008",
-          "GBSP3-010",
-          "OMNI-016"
+          "OVG-010",
+          "OVG-011"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "OCG-005",
@@ -3855,12 +3868,11 @@
         "registerLine": 142,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-004",
-          "OGEN-001"
+          "OVG-010"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Semantic relationship confirmed against the later consolidated OMEGA MASTER v27.0 specification, pages 2-3, 10-18 and/or 64-82 as relevant to this requirement. The exact legacy v1.1 source PDF is not recovered; this does not assert byte identity or exact equivalence with that v1.1 document. The original sourcePageLocatorStatus remains unchanged; no legacy page locator was invented."
       },
       {
         "id": "GLS-001",
