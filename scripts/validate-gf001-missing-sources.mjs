@@ -21,7 +21,7 @@ function text(value) {
   return typeof value === "string" && value.trim().length > 0;
 }
 
-export function validateMissingSources(data) {
+export function validateMissingSources(data, options = {}) {
   const errors = [];
   const fail = message => errors.push(message);
   if (!record(data)) return { errors: ["Missing source manifest must be an object."], stats: {} };
@@ -42,6 +42,32 @@ export function validateMissingSources(data) {
     fail("Inventory method must record exact-match policy and no-invented-metadata control.");
   }
   if (!Array.isArray(data.sources) || data.sources.length === 0) fail("sources must be a non-empty array.");
+
+  let matrix = options.matrix ?? null;
+  if (matrix === null && record(data.primaryMatrix) && text(data.primaryMatrix.path)) {
+    try {
+      matrix = JSON.parse(readFileSync(path.resolve(ROOT, data.primaryMatrix.path), "utf8"));
+    } catch (error) {
+      fail("Unable to load primary traceability matrix: " + String(error));
+    }
+  }
+  if (!record(matrix)) {
+    fail("A valid primary traceability matrix is required for cross-checking.");
+  } else {
+    const sourceCount = Array.isArray(matrix.sources) ? matrix.sources.length : -1;
+    const pageCount = Array.isArray(matrix.sources) ? matrix.sources.reduce((total, source) => total + (Number.isSafeInteger(source?.pageCount) ? source.pageCount : 0), 0) : -1;
+    const requirementCount = Array.isArray(matrix.requirements) ? matrix.requirements.length : -1;
+    if (sourceCount !== data.primaryMatrix.sourceCount) fail("primaryMatrix.sourceCount does not match the live traceability matrix.");
+    if (pageCount !== data.primaryMatrix.pageCount) fail("primaryMatrix.pageCount does not match the live traceability matrix.");
+    if (requirementCount !== data.primaryMatrix.requirementCount) fail("primaryMatrix.requirementCount does not match the live traceability matrix.");
+    if (matrix.branch !== "main" || matrix.activeStage !== "GF-001") fail("The primary traceability matrix must remain on main with GF-001 active.");
+    const primarySourceIds = new Set((matrix.sources ?? []).map(source => source.id));
+    for (const source of data.sources ?? []) {
+      for (const relatedId of source?.relatedSourceIds ?? []) {
+        if (!primarySourceIds.has(relatedId)) fail(source.id + ": relatedSourceId is not in the primary matrix: " + relatedId + ".");
+      }
+    }
+  }
 
   const ids = new Set();
   const byId = new Map();
