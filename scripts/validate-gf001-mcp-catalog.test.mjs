@@ -90,3 +90,38 @@ test("requires exactly one authorized mutating connector per editor session", ()
   data.integrationPolicy.oneMutatorPerSession = false;
   assert.ok(validateMcpCatalog(data).errors.some(error => error.includes("one mutating connector")));
 });
+
+test("requires official registry and DCC catalog as dynamic discovery sources", () => {
+  const data = structuredClone(fixture);
+  assert.ok(data.discoverySources.some(source => source.id === "official-mcp-registry"));
+  assert.ok(data.discoverySources.some(source => source.id === "dcc-mcp-host-catalog"));
+  assert.deepEqual(validateMcpCatalog(data).errors, []);
+});
+
+test("rejects automatic installation from dynamic discovery", () => {
+  const data = structuredClone(fixture);
+  data.discoverySources.find(source => source.id === "official-mcp-registry").autoInstall = true;
+  assert.ok(validateMcpCatalog(data).errors.some(error => error.includes("must never auto-install")));
+});
+
+test("rejects official registry records without cursor pagination and preview disclosure", () => {
+  const data = structuredClone(fixture);
+  const registry = data.discoverySources.find(source => source.id === "official-mcp-registry");
+  registry.pagination = "page number pagination";
+  registry.limitations = registry.limitations.filter(item => !/preview/i.test(item));
+  const errors = validateMcpCatalog(data).errors;
+  assert.ok(errors.some(error => error.includes("cursor pagination")));
+  assert.ok(errors.some(error => error.includes("disclose preview status")));
+});
+
+test("rejects discovery evidence links without HTTPS source provenance", () => {
+  const data = structuredClone(fixture);
+  data.discoverySources.find(source => source.id === "dcc-mcp-host-catalog").evidence[0].url = "http://example.invalid";
+  assert.ok(validateMcpCatalog(data).errors.some(error => error.includes("all source links must be HTTPS")));
+});
+
+test("rejects inconsistent discovery source summary count", () => {
+  const data = structuredClone(fixture);
+  data.summary.discoverySources += 1;
+  assert.ok(validateMcpCatalog(data).errors.some(error => error.includes("summary.discoverySources")));
+});
