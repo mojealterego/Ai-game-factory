@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "repository": "mojealterego/Ai-game-factory",
+  "branch": "main",
+  "activeStage": "GF-001",
+  "reviewedAt": "2026-12-27",
+  "primaryMatrix": {
+    "path": "config/gf001-traceability.json",
+    "sourceCount": 13,
+    "pageCount": 391,
+    "requirementCount": 104,
+    "coverageScope": "Only the 13 exact sources that were recovered and page-reviewed. This count must never be presented as coverage of every historically declared source."
+  },
+  "inventoryMethod": {
+    "locations": [
+      "Conversation attachments and files",
+      "Personal Library inventory of 131 PDF/Markdown records",
+      "Personal Library title/content searches",
+      "Current Git repository tree"
+    ],
+    "exactMatchRule": "A later consolidated document, similar title, related topic, or source-register text is not an exact match. Successor references do not replace original provenance or hash.",
+    "noInventedMetadata": true
+  },
+  "sources": [
+    {
+      "id": "MISS-GAME-PDF",
+      "title": "GAME.PDF",
+      "declaredIn": "ROADMAP.md §2.1 line 24",
+      "declaredPageCount": 18,
+      "declaredSha256": null,
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "searchResult": "No exact title or source file ID in the inspected conversation/Library inventory.",
+      "relatedSourceIds": [
+        "GBSP3",
+        "OGEN2027",
+        "OMNIFORGE",
+        "OMEGAV27"
+      ],
+      "successorRelationship": "Related requirements appear across later Game Builder specs, but none is a byte-identical source replacement.",
+      "impact": "Roadmap explicitly requires every GAME.PDF requirement. The exact requirement set/page locators cannot be proven from successor docs alone.",
+      "requiredAction": "Recover the exact GAME.PDF or formally approve an explicit superseding source and update the roadmap provenance."
+    },
+    {
+      "id": "MISS-GAME-ENGINE",
+      "title": "Game Engine .pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 25",
+      "declaredPageCount": null,
+      "declaredSha256": null,
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "searchResult": "No exact title or source file ID found in the inspected conversation/Library inventory.",
+      "relatedSourceIds": [
+        "GBSP3",
+        "OGEN2027",
+        "OMNIFORGE",
+        "MOBNOCODE",
+        "MOBOMEGA",
+        "OMEGAV27"
+      ],
+      "successorRelationship": "Related material exists in multiple later architecture documents; exact content and completeness cannot be asserted.",
+      "impact": "Asset pipeline, knowledge hub, Git, Build Center, QA, no-code and Android Control Center claims lack the exact originating PDF locator.",
+      "requiredAction": "Recover the exact file or record an approved replacement and trace all requirements."
+    },
+    {
+      "id": "MISS-AI-GAME-FACTORY-BLUEPRINT",
+      "title": "AI_GAME_FACTORY_Dokumentacja_Inzynieryjno_Wdrozeniowa_v1.0.pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 26",
+      "declaredPageCount": 24,
+      "declaredSha256": null,
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "aliases": [
+        "AI_GAME_FACTORY_Dokumentacja_Inzynieryjno_Wdrozeniowa_v1.0-1.pdf",
+        "AI_GAME_FACTORY_Dokumentacja_Inzynieryjno_Wdrozeniowa_v1.0-2.pdf"
+      ],
+      "aliasNote": "ROADMAP states the two copies have identical SHA-256 to the base source. Exact bytes were not available to independently rehash in this audit session.",
+      "searchResult": "No exact source file surfaced in the inspected conversation/Library inventory.",
+      "relatedSourceIds": [
+        "GBSP3",
+        "MOBNOCODE",
+        "MOBOMEGA",
+        "OMEGAV27"
+      ],
+      "successorRelationship": "Later architecture documents are not proven byte-identical replacements.",
+      "impact": "The source is explicitly the implementation blueprint and should not be considered covered solely by later conceptual specs.",
+      "requiredAction": "Recover one exact canonical copy; verify SHA-256 and alias duplicate identity or explicitly supersede it."
+    },
+    {
+      "id": "MISS-FILM-GAME-ANALYSIS",
+      "title": "Kompleksowa analiza branży film game.pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 28",
+      "declaredPageCount": null,
+      "declaredSha256": null,
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "searchResult": "No exact title or source file ID found.",
+      "relatedSourceIds": [
+        "FILMANIM",
+        "QDENGINE",
+        "OMEGAV27"
+      ],
+      "successorRelationship": "FILMANIM and QDENGINE are related, smaller source documents; neither is proven to contain the same full analysis.",
+      "impact": "Film/animation taxonomy, virtual production, game cutscene and AAA-world requirements may be incomplete relative to the missing source.",
+      "requiredAction": "Recover exact source and page-map it, or approve a replacement bundle."
+    },
+    {
+      "id": "MISS-OMEGA-ARGON-DIRECTIVE",
+      "title": "OMEGA_ARCHITECT_ARGON_OMEGA_STUDIO_GAME.md",
+      "declaredIn": "ROADMAP.md §2.1 line 29",
+      "declaredPageCount": null,
+      "declaredSha256": null,
+      "format": "Markdown",
+      "status": "NOT_RECOVERED",
+      "searchResult": "Not present in the current repository tree and not found in the inspected Library inventory.",
+      "relatedSourceIds": [
+        "OMEGAV27",
+        "AETHERIS2027"
+      ],
+      "successorRelationship": "OMEGA v26/v27 contains related architecture; not the exact directive.",
+      "impact": "Directive-specific requirements and precedence rules are not yet re-extracted.",
+      "requiredAction": "Recover the exact Markdown file or formally deprecate it with a documented successor mapping."
+    },
+    {
+      "id": "MISS-PICSART-CONTEST",
+      "title": "PICSART WAN 3.0 GAME WORLDS CHALLENGE_ OFFICIAL CONTEST RULES - Picsart.mht",
+      "declaredIn": "ROADMAP.md §2.1 line 31",
+      "declaredPageCount": null,
+      "declaredSha256": null,
+      "format": "MHT",
+      "status": "NOT_RECOVERED",
+      "searchResult": "No exact MHT source file was found in the inspected conversation/Library inventory.",
+      "relatedSourceIds": [],
+      "successorRelationship": "None asserted.",
+      "impact": "Contest-specific IP, submissions, rights and rules cannot be treated as known.",
+      "requiredAction": "Recover the exact MHT/official rules or remove it from the roadmap's source set with explicit decision."
+    },
+    {
+      "id": "MISS-OGB-V11",
+      "title": "01_OMEGA_Game_Builder_Android_v1.1.pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 34; docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": 28,
+      "declaredSha256": "c451065afa877c7f6a3eb973ebd72fa8cb16fc327ef9b0ca3b9d6e58a813e4a9",
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "searchResult": "No exact title/file ID found in the 131-record Library inventory or conversation search.",
+      "relatedSourceIds": [
+        "OMEGAV27"
+      ],
+      "successorRelationship": "OMEGA MASTER v26.0 II/III and v27 + NewGPT Pro v26.1 contain later consolidated Game Builder content. They are distinct files, not byte-identical v1.1 replacements.",
+      "impact": "Original v1.1 page-level provenance and exact requirement text cannot be re-established from successor documents.",
+      "requiredAction": "Recover exact v1.1 or explicitly approve a successor-based replacement traceability decision."
+    },
+    {
+      "id": "MISS-OCG-V11",
+      "title": "02_OMEGA_Cinematic_Game_Builder_Android_v1.1.pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 35; docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": 35,
+      "declaredSha256": "7847a801182cc1f4f0f26af40a0bc5dcbef5fdcdacd520bdc619e7ba711abf7f",
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "searchResult": "No exact title/file ID found in the 131-record Library inventory or conversation search.",
+      "relatedSourceIds": [
+        "OMEGAV27",
+        "FILMANIM",
+        "QDENGINE"
+      ],
+      "successorRelationship": "OMEGA MASTER v26.0 II/III and v27 + NewGPT Pro v26.1 contain later consolidated Cinematic Builder/cinematic material, not exact v1.1 replacements.",
+      "impact": "Original CNDL/CineMatrix/cinematic requirement locators remain successor-confirmed only.",
+      "requiredAction": "Recover exact v1.1 or approve a successor-based mapping with explicit version boundaries."
+    },
+    {
+      "id": "MISS-GLS-GQP",
+      "title": "OMEGA_02_GAME_STUDIO_GLS_GQP.pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 36; docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": 594,
+      "declaredSha256": "04584be8385fc28da9d0e9291fdeeec8b00545d58d6843f5a7f2cf7cb27125a8",
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "searchResult": "No exact title/file ID found.",
+      "relatedSourceIds": [
+        "OMEGAV27"
+      ],
+      "successorRelationship": "OMEGA v26 and v27 contain shared architecture claims, but they are not the 594-page archive and do not prove all 16 source documents were reviewed.",
+      "impact": "GLS/GQP, OCAF, geospatial/terrain and archive-specific claims remain insufficiently reviewed.",
+      "requiredAction": "Recover the 594-page source or a verifiable split/archive with index and hashes."
+    },
+    {
+      "id": "MISS-MONSTRUM",
+      "title": "MONSTRUM_GAME_V22_RECONSTRUCTED.md",
+      "declaredIn": "ROADMAP.md §2.1 lines 30 and 37; SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": null,
+      "declaredSha256": "c50afc24e389be9b92dac69eb4fed125b02854bf",
+      "format": "Markdown",
+      "status": "NOT_RECOVERED",
+      "searchResult": "Not present in current tree or inspected Library results.",
+      "relatedSourceIds": [],
+      "successorRelationship": "The source register contains a limited reconstructed-method summary; that summary is not the full source file.",
+      "impact": "Cannot independently inspect exact implementation, restrictions, unit tests or cited solver assumptions.",
+      "requiredAction": "Recover original reconstructed Markdown and test evidence."
+    },
+    {
+      "id": "MISS-IMANDRAX",
+      "title": "IMANDRAX_FINITE_GAMES_20261126.md",
+      "declaredIn": "ROADMAP.md §2.1 line 38; SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": null,
+      "declaredSha256": null,
+      "format": "Markdown",
+      "status": "NOT_RECOVERED",
+      "searchResult": "Not present in current tree or inspected Library results.",
+      "relatedSourceIds": [],
+      "successorRelationship": "The source register summary states exact-computation scope but is not formal verification evidence.",
+      "impact": "The finite-game Nash/enumerator/2x2 solver summary cannot be independently checked from its original file.",
+      "requiredAction": "Recover source code, tests, solver assumptions and exact-computation fixtures."
+    },
+    {
+      "id": "MISS-MAKINGGAMES",
+      "title": "MakingGames.pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 39; SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": 365,
+      "declaredSha256": "da538577ef5be12f10fdaf4e2cc8f6fed1eb2826ff8181a8d094911fc9d9ef18",
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "license": "CC BY-NC-SA 3.0 US",
+      "searchResult": "No exact title/file ID found in the inspected Library inventory.",
+      "relatedSourceIds": [],
+      "successorRelationship": "No successor claimed.",
+      "impact": "The educational reference and its license boundary remain unverified in this session.",
+      "requiredAction": "Recover the source only for educational/reference handling; no commercial derivative use without separate permission."
+    },
+    {
+      "id": "MISS-BUILDER-REPORT-0",
+      "title": "Poszukiwanie Najlepszego Game Buildera AI.pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 40; SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": 18,
+      "declaredSha256": "5deb0025abbaa5c6b70209581d715ca421e91e9794c5802132dfa95486ecb371",
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "searchResult": "Exact base report not found; variants (6) and (7) are present as separate sources.",
+      "relatedSourceIds": [
+        "BUILDER6",
+        "BUILDER7"
+      ],
+      "successorRelationship": "Variants (6) and (7) are not assumed to be complete successors or byte-identical replacements.",
+      "impact": "Research lineage and differences relative to variants 6/7 are not established.",
+      "requiredAction": "Recover the exact base report and compare semantically/revision-wise."
+    },
+    {
+      "id": "MISS-BUILDER-REPORT-1",
+      "title": "Poszukiwanie Najlepszego Game Buildera AI (1).pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 40; SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": 17,
+      "declaredSha256": "4485445047f221784c22f4da919f2149e2a95726303cde375781eb7f353a12de",
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "relatedSourceIds": [
+        "BUILDER6",
+        "BUILDER7"
+      ],
+      "successorRelationship": "No exact equivalence asserted.",
+      "searchResult": "Exact title not found in inspected Library inventory.",
+      "impact": "Version-1 comparison additions and changes are unknown.",
+      "requiredAction": "Recover exact report and deduplicate semantics against 6/7."
+    },
+    {
+      "id": "MISS-BUILDER-REPORT-2",
+      "title": "Poszukiwanie Najlepszego Game Buildera AI (2).pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 40; SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": 11,
+      "declaredSha256": "5dceb9fe4bf161b3bcd08921106c0ea5f8513d54bf83c746a3da46b2d2cbea94",
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "relatedSourceIds": [
+        "BUILDER6",
+        "BUILDER7"
+      ],
+      "searchResult": "Exact title not found in inspected Library inventory.",
+      "impact": "Version-2 source deltas and requirement changes remain unknown.",
+      "requiredAction": "Recover exact report and compare semantics."
+    },
+    {
+      "id": "MISS-BUILDER-REPORT-3",
+      "title": "Poszukiwanie Najlepszego Game Buildera AI (3).pdf",
+      "declaredIn": "ROADMAP.md §2.1 line 40; SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+      "declaredPageCount": 18,
+      "declaredSha256": "14961259a5f56ba91025991d48d7b83057fa982e73c461a9efa0b77d515c14",
+      "format": "PDF",
+      "status": "NOT_RECOVERED",
+      "relatedSourceIds": [
+        "BUILDER6",
+        "BUILDER7"
+      ],
+      "searchResult": "Exact title not found in inspected Library inventory.",
+      "impact": "Version-3 deltas and claims cannot be reconstructed from 6/7 without original evidence.",
+      "requiredAction": "Recover exact report and compare semantics."
+    }
+  ],
+  "summary": {
+    "missingExactSources": 16,
+    "criticalMissing": [
+      "MISS-GAME-PDF",
+      "MISS-AI-GAME-FACTORY-BLUEPRINT",
+      "MISS-OGB-V11",
+      "MISS-OCG-V11",
+      "MISS-GLS-GQP"
+    ],
+    "successorReferences": [
+      "OMEGAV27",
+      "docs/GF-001-OMEGA-V26-RELATED-SOURCES.md"
+    ],
+    "recoveredPrimarySources": 13,
+    "recoveredPrimaryPages": 391,
+    "status": "OPEN_INPUT_GAPS"
+  }
+}
