@@ -3,10 +3,68 @@
 **Stan:** AUDYT W TOKU — GF-001 pozostaje aktywny  
 **Repozytorium:** `mojealterego/Ai-game-factory`  
 **Gałąź:** `main`  
+**Data bieżącej konsolidacji:** 2026-12-27
+
+## Bieżący stan skonsolidowany GF-001 (27.12.2026)
+
+| Obszar | Aktualny wynik | Interpretacja |
+|---|---:|---|
+| Główna macierz PDF | **13 źródeł / 391 stron** | Wszystkie strony tych odzyskanych źródeł mają co najmniej jedno powiązanie do wymagań |
+| Grupy wymagań | **104** | Unikalne semantyczne grupy z plikami/testami lub jawnie opisanymi lukami |
+| Statusy | **24 BLOCKED / 66 IMPLEMENTED-PARTIAL / 14 SPECIFIED** | Żadna grupa nie ma statusu TESTED ani INTEGRATED |
+| Historyczny register | **126/126** | Wszystkie ID, teksty, linie, etapy i oryginalne locator fields zgodne z `SOURCE_REGISTER_OMEGA_GAME_STUDIO.md` |
+| Decyzje mapowania legacy | **120 CROSS_CUTTING_RELATED / 5 DISTINCT_REQUIREMENT / 1 SOURCE_CLAIM_ONLY** | Brak mapowań opisanych jako provisional; nie oznacza to odzyskania pierwotnych PDF-ów |
+| Locator strony w starym rejestrze | **45 zachowanych / 81 niezachowanych** | Dla 81 pozycji nie odtwarzano numerów stron z pamięci ani z następczych dokumentów |
+| Brakujące dokładne źródła | **16**, w tym 5 krytycznych | Rejestr i walidator: `config/gf001-missing-sources.json` |
+| MCP ecosystem | **30 wpisów / 4 źródła discovery** | Katalog i architektura; zero serwerów zainstalowanych/runtime-verified |
+| Testy w macierzy | **0 EXECUTED** | Referencje plików testowych nie są dowodem uruchomienia |
+| Android projekty | **2 Gradle roots** | Canonical root i odpowiedzialność pakietów nie zostały ustalone |
+
+### Pokrycie 13 odzyskanych PDF-ów
+
+| Źródło | Strony | Pokrycie |
+|---|---:|---:|
+| GBSP3 | 28 | 28/28 |
+| OGEN2027 | 21 | 21/21 |
+| OMNIFORGE | 28 | 28/28 |
+| MOBNOCODE | 16 | 16/16 |
+| MOBOMEGA | 19 | 19/19 |
+| GBSP1 | 13 | 13/13 |
+| GBSP2 | 19 | 19/19 |
+| AETHERIS2027 | 65 | 65/65 |
+| QDENGINE | 11 | 11/11 |
+| FILMANIM | 8 | 8/8 |
+| BUILDER6 | 17 | 17/17 |
+| BUILDER7 | 11 | 11/11 |
+| OMEGAV27 | 135 | 135/135 |
+| **Razem** | **391** | **391/391** |
+
+Pełne pokrycie 391 stron dotyczy wyłącznie powyższych 13 odzyskanych źródeł. Nie jest deklaracją, że wszystkie historycznie wskazane materiały zostały odnalezione lub przeczytane. Szczegóły brakujących wejść: `docs/GF-001-MISSING-SOURCES-REGISTER.md`.
+
+### Najważniejsze luki blokujące pełne zamknięcie
+
+1. **Brak dokładnego GAME.PDF** oraz blueprintu `AI_GAME_FACTORY_Dokumentacja_Inzynieryjno_Wdrozeniowa_v1.0.pdf`. Oba są wprost wymienione w §2.1 roadmapy; successor PDFs nie odtwarzają dokładnej oryginalnej treści i page locators.
+2. **Brak dokładnych źródeł OGB/OCG v1.1 i 594-stronicowego GLS/GQP.** OMEGA MASTER v26.0/v27 i NewGPT Pro v26.1 potwierdzają częściowe relacje semantyczne, ale nie są bajtowo identycznymi ani formalnie zatwierdzonymi zamiennikami.
+3. **Pozostałe historyczne materiały** obejmują Game Engine, Kompleksowa analiza film-game, OMEGA ARGON directive, Picsart MHT, MONSTRUM, ImandraX, MakingGames i raporty rynku (0)–(3).
+4. **Dwa Gradle roots:** `android-native/` i `apps/android-native/` mają odrębne konfiguracje/identyfikatory. Repo nie zawiera uzgodnionego, maszynowo walidowanego canonical product root.
+5. **Brak rzeczywistych natywnych artefaktów Aetheris/OMEGA:** brak Rust `.rs`/Cargo workspace i brak C/C++/CMake build w AGF tree. Nie deklarować natywnego silnika jako wdrożonego.
+6. **Testy nie zostały uruchomione.** Lokalny clone nie jest dostępny z powodu DNS do github.com; GitHub Actions w poprzednich przebiegach kończył job bez przydzielenia runnera (`runner_id=0`, `steps=[]`). Nowy workflow ma uruchamiać pełną macierz i rejestr braków, ale PASS nie będzie uznany bez rzeczywistego wykonania.
+
+### Walidacja
+
+- `config/gf001-traceability.json`: 13 źródeł, 391 stron, 104 grupy wymagań, 126 legacy entries.
+- `config/gf001-missing-sources.json`: 16 brakujących dokładnych wejść; pięć krytycznych pozostaje `NOT_RECOVERED`.
+- `scripts/validate-gf001-traceability.mjs`: kontrola page coverage, referencji plików/testów i historycznego register.
+- `scripts/validate-gf001-missing-sources.mjs`: kontrola braków i zgodności liczników z live primary matrix.
+- Testy obu walidatorów są podłączone do `test:gf001`; nie wykonano ich w tym środowisku.
+
+\n**Stan snapshotu i szczegółowy audyt historyczny:**  
+**Repozytorium:** `mojealterego/Ai-game-factory`  
+**Gałąź:** `main`  
 **Snapshot kodu objęty audytem:** `26b3f9068d51c1819a1eeb3c8f097b0590fce67f`  
 **Data audytu:** 2026-12-23
 
-## 1. Źródła i pokrycie stron
+## 2. Historyczny snapshot pierwszego audytu (23.12.2026; stan superseded)
 
 W tej sesji odczytano siedem dokumentów PDF, których oryginalne pliki były dostępne w materiałach rozmowy:
 
