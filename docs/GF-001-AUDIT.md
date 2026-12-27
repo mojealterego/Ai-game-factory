@@ -212,6 +212,10 @@ Required controls:
 - read-back and state reconciliation before retry after a timed-out mutation;
 - per-adapter release, artifact hash, license, privacy, dependency and host-version review.
 
+### Dynamic discovery
+
+The registry now also tracks four discovery sources: official MCP Registry v0.1 (cursor-paginated REST metadata), DCC-MCP host catalog, upstream GitHub maintainer/vendor organizations and community directories (MCP Skull, MCP.so, AgentSidekick and curated GitHub lists). Discovery metadata is cached and source-linked; it is not an install instruction. All sources require `autoInstall=false`, and the official registry's preview status/no uptime or durability guarantee are recorded. The registry metadata does not host packages or certify their safety.
+
 ### Validation state
 
 Added `scripts/validate-gf001-mcp-catalog.mjs` and `scripts/validate-gf001-mcp-catalog.test.mjs`; wired them into `validate:gf001`, `test:gf001` and `.github/workflows/gf001-traceability.yml`.
@@ -224,6 +228,6 @@ A static read-back in this session confirmed:
 - the workflow includes the catalog, validator, tests and report;
 - exactly one active roadmap stage remains GF-001.
 
-**Execution limitations:** GitHub Actions run 52115328824 failed before any step: job `traceability`, `runner_id=0`, `steps=[]`, no runner name. A local Git clone also failed because the execution environment could not resolve `github.com`. Therefore the Node validator and 13 new node:test cases were not executed here. The static consistency checks above are not a substitute for running those tests. No MCP server was installed, launched or connected to an editor; no production integration or E2E is claimed.
+**Execution limitations:** GitHub Actions run 52115328824 failed before any step: job `traceability`, `runner_id=0`, `steps=[]`, no runner name. A local Git clone also failed because the execution environment could not resolve `github.com`. Therefore the Node validator and 18 new node:test cases were not executed here. The static consistency checks above are not a substitute for running those tests. No MCP server was installed, launched or connected to an editor; no production integration or E2E is claimed.
 
 **GF-001 remains active. GF-002 remains inactive.**
