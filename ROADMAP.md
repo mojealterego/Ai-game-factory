@@ -51,6 +51,7 @@ Nie budujemy kopii Unity, Unreal, Godot, Ludo, Rosebud, Fable, Quantic Dream ani
 
 - `IvanMurzak/Unity-MCP` — oficjalny Unity Editor bridge (`com.ivanmurzak.unity.mcp` 2.2.1 obserwowany 2026-12-27), RQL/MCP/CLI, testy EditMode/PlayMode; wymaga Unity 2022.3+, Node.js 22.14+ dla CLI. Licencje rozdzielone: plugin Apache-2.0, RQL i Code-Exec PolyForm Shield 1.0.0. Opcjonalne Cinemachine extension `com.ivanmurzak.unity.mcp.cinemachine` 2.1.16 (MIT) wymaga core 2.2.1 i `com.unity.cinemachine` 3.1.6. Pełny audyt i ograniczenia: `docs/GF-001-UNITY-MCP-ASSESSMENT.md`; rekord źródła: `config/gf001-unity-mcp-source.json`.
 - Kuratorowany katalog ekosystemu MCP Unity/Unreal/Godot, DCC, audio, materiałów, level design i 2D assetów: `config/gf001-mcp-server-catalog.json` (30 wpisów z ośmiu domen + 4 dynamiczne źródła discovery: MCP Registry v0.1, DCC-MCP catalog, upstream GitHub i katalogi community; nie jest to wyczerpujący indeks świata). Discovery ma `autoInstall=false`, wymaga cursor pagination i osobnej kwalifikacji każdego serwera. Raport: `docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md`; walidator/testy: `scripts/validate-gf001-mcp-catalog.mjs` i `scripts/validate-gf001-mcp-catalog.test.mjs`.
+- Główna macierz GF-001: `config/gf001-traceability.json` — 13 odzyskanych źródeł PDF, 391/391 stron, 104 grupy wymagań; 126/126 historycznych ID sprawdzonych względem source register. Rejestr 16 dokładnych źródeł nieodzyskanych: `config/gf001-missing-sources.json` / `docs/GF-001-MISSING-SOURCES-REGISTER.md`; 5 z nich jest krytycznych dla pełnego odbioru.
 
 ### 2.2 Klasy dowodów
 
@@ -192,6 +193,20 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - **Źródła są przejrzane statycznie.** Nie instalowano pakietów, nie uruchamiano serwerów, nie podłączano edytorów, nie wykonywano MCP calls, builds, SBOM ani E2E. Wszystkie rekordy pozostają `NOT_INSTALLED` i `NOT_TESTED`; integracja runtime nie jest deklarowana.
 - **Status GF-001: W TOKU.** Nie rozpoczynać GF-002.
 
+### GF-001 — aktualna konsolidacja traceability i źródeł brakujących (27.12.2026)
+
+- Zaktualizowano `docs/GF-001-AUDIT.md`: bieżący stan zastępuje historyczny snapshot 7 PDF/144 stron z 23.12.2026.
+- Główna macierz ma **13 źródeł / 391 stron / 104 grupy wymagań**. Wszystkie strony 13 odzyskanych źródeł są przypisane do grup w `config/gf001-traceability.json`.
+- Dla historycznego rejestru `docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md` potwierdzono **126/126** identyfikatorów, wierszy, tekstów, etapów i locator fields. Wszystkie 126 mają jawne decyzje mapowania (120 relacji przekrojowych, 5 distinct, 1 source-claim-only); nie pozostały mapowania opisane jako preliminary. 81/126 historycznych wpisów nie miało locatora strony już w oryginalnym rejestrze — nie rekonstruować go wstecz.
+- OMEGA MASTER v27 jest osobnym źródłem 135-stronicowym. OVG-001..017 są przypięte do `sourceId=OMEGAV27`, a wszystkie 135 stron są pokryte.
+- OMEGA MASTER v26.0 II/III i NewGPT Pro v26.1 są zarejestrowane w `docs/GF-001-OMEGA-V26-RELATED-SOURCES.md` jako późniejsze, konsolidowane źródła następcze. Potwierdzają część relacji semantycznych OGB/OCG, ale nie są identycznymi ani formalnie zatwierdzonymi zamiennikami v1.1 lub GLS/GQP.
+- Utworzono `config/gf001-missing-sources.json` i `docs/GF-001-MISSING-SOURCES-REGISTER.md`: **16 dokładnych źródeł pozostaje NOT_RECOVERED**, w tym 5 krytycznych: `GAME.PDF`, `AI_GAME_FACTORY_Dokumentacja_Inzynieryjno_Wdrozeniowa_v1.0.pdf`, OGB v1.1, OCG v1.1 i 594-stronicowy `OMEGA_02_GAME_STUDIO_GLS_GQP.pdf`. Rejestr zawiera także Game Engine, film-game, OMEGA ARGON, Picsart MHT, MONSTRUM, ImandraX, MakingGames i raporty rynku (0)–(3).
+- Oryginały OGB/OCG v1.1 nie zostały odzyskane. v26/v27/NewGPT Pro v26.1 to wyłącznie referencje następcze; ich SHA/page locators nie mogą zastępować historycznych hashy/stron v1.1. Analogicznie v26/v27 nie zastępują 594-stronicowego archiwum GLS/GQP.
+- Dla rejestru braków dodano `scripts/validate-gf001-missing-sources.mjs` oraz testy `scripts/validate-gf001-missing-sources.test.mjs`. Walidator odczytuje na żywo macierz główną i sprawdza zgodność source/page/requirement counts oraz poprawność relacji successor-source.
+- Test live-matrix w `scripts/validate-gf001-traceability.test.mjs` sprawdza 13 źródeł, 391 stron, 104 grupy, 126 legacy IDs, pełne page mapping i przypięcie 17 OVG records do OMEGAV27.
+- Zintegrowano missing-source validator i testy z `npm run validate:gf001` / `npm run test:gf001`; workflow `gf001-traceability.yml` został uproszczony i ma identyczne ścieżki push/PR.
+- **Nie wykonano testów Node w lokalnym checkout.** Git clone nadal nie może rozwiązać `github.com`; wcześniejsze Actions nie przydzielały runnera (`runner_id=0`, `steps=[]`). Nowy workflow musi zakończyć testy z kodem 0; statyczna walidacja w pamięci nie jest równoważna PASS.
+- **GF-001 status: W TOKU. Nie rozpoczynać GF-002.** Braki źródłowe, nieustalone dwa Gradle roots i nieuruchomione testy pozostają otwartymi pozycjami odbioru.
 ### GF-002 — Factory Core i kontrakty
 - Typowane modele domenowe, wersjonowanie schematów i migracje.
 - Project/Game DNA/GDD, artefact references, content-addressed hashes.
