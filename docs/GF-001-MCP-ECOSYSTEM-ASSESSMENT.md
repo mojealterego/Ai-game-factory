@@ -11,7 +11,7 @@
 
 AI Game Factory will use one **MCP Integration Fabric** behind Governance Control Plane, with typed engine/DCC/audio/asset adapters. It will not install every server simultaneously and will not expose every discovered tool to every agent.
 
-The catalogue currently contains **23 curated entries** across game engines, DCC, material authoring, audio, level design, 2D asset authoring and shared MCP hosting. This is a verified discovery snapshot, not an exhaustive count of all public MCP servers. The DCC-MCP upstream catalogue reports 51 host adapters; its dynamic catalog may change independently and includes records whose installation policy is discovery-only or unavailable.
+The catalogue currently contains **30 curated entries** across game engines, DCC, material authoring, audio, level design, 2D asset authoring and shared MCP hosting. This is a verified discovery snapshot, not an exhaustive count of all public MCP servers. The DCC-MCP upstream catalogue reports 51 host adapters; its dynamic catalog may change independently and includes records whose installation policy is discovery-only or unavailable.
 
 No entry added in this audit has been installed or runtime-verified. Entries are marked `NOT_INSTALLED` and `NOT_TESTED` to prevent false production claims.
 
@@ -22,18 +22,24 @@ No entry added in this audit has been installed or runtime-verified. Entries are
 | Unity | Unity CLI MCP | Official Unity; supported CLI route | Primary candidate |
 | Unity | IvanMurzak Unity-MCP 2.2.1 | Third-party; active | Primary alternative |
 | Unity | DCC Buddy Unity | Community adapter; MIT | Secondary; do not co-own same Editor |
+| Unity | Funplay MCP for Unity 0.8.2 | Community; MIT; Unity 2022.3+ | Secondary; high-risk execution tools scoped |
 | Unity | Embedded AI Assistant MCP | Official Unity; deprecated | Reject for new projects |
 | Unreal | Epic native MCP, UE 5.9 | Official; Experimental | Primary only for isolated UE 5.9 evaluation |
 | Unreal | IvanMurzak Unreal-MCP | Third-party; active | Primary alternative |
 | Unreal | DCC Buddy Unreal | Community adapter; MIT | Secondary |
 | Unreal | cutehusky/ue5-mcp | Community; UE 5.7.1 tested upstream | Research only |
+| Unreal | Loomle 0.7.16 | Community; MIT; SAL structured editor interface | Secondary; unrestricted Python fallback privileged |
 | Godot | IvanMurzak Godot-MCP | Third-party; active | Primary candidate |
 | Godot | Sods2/godot-mcp 1.3.0 | Community; MIT | Secondary candidate |
 | Godot | Coding-Solo/godot-mcp 0.1.1 | Community; MIT | Research only |
+| Godot | HybridIndie Godot Editor MCP 2026.12.12 | Community; MIT; Godot 4.4-4.8 | Secondary; 208 tools claim and live addon bridge |
+| Godot | Funplay Godot MCP 0.10.1 | Community; MIT; Godot 4.2+ | Secondary; execute_code privileged |
+| Godot | TomasLucasUTN Godot MCP Bridge | Community; MIT; Godot 4.5+ | Secondary; 231 tools claim upstream |
 | Godot | rezaahmadn/godot-mcp-bridge | Community; reported Godot 4.6 | Research only; version and code review incomplete |
 | PlayCanvas | @playcanvas/editor-mcp-server 0.8.0 | PlayCanvas organisation; MIT | Discovery-approved |
 | Roblox Studio | Built-in Studio MCP | Official Roblox | Discovery-approved; session scope critical |
 | Cocos Creator | cocos-mcp-server 1.0.0 | Community; LICENSE file not found | Quarantine |
+| Cocos Creator | Funplay Cocos MCP 0.8.2 | Community; MIT; Creator 3.8+ | Research only; execute_javascript privileged |
 
 ### 2.1 Unity selection
 
@@ -51,7 +57,7 @@ IvanMurzak Unreal-MCP provides a separate third-party C++ plugin plus sidecar an
 
 ### 2.3 Godot selection
 
-IvanMurzak Godot-MCP is the shared-host family candidate. Sods2's `godot-mcp` provides a different local Node.js server plus editor TCP bridge and documents unit, headless GDScript and true Editor bridge E2E test commands. Coding-Solo is a simpler, narrower alternative. These options require separate conformance tests before choosing a default.
+IvanMurzak Godot-MCP is the shared-host family candidate. Sods2's `godot-mcp` provides a different local Node.js server plus editor TCP bridge and documents unit, headless GDScript and true Editor bridge E2E test commands. HybridIndie Godot Editor MCP reports a larger, toolset-gated 208-tool surface and current 2026.12 release; Funplay Godot MCP is an embedded addon option. TomasLucasUTN is another live bridge with a 231-tool upstream claim. Coding-Solo is a simpler, narrower alternative. These options require separate conformance tests before choosing a default.
 
 ## 3. Shared server and DCC catalogues
 
@@ -77,6 +83,7 @@ Blender's official Lab MCP is a separate add-on/server workflow and requires Ble
 | Audio authoring | Wwise-MCP | Apache-2.0; Wwise 2024.1+; explicitly experimental, research-only |
 | Level design | TiledMCP Pro | MIT; Node 22.15+; sandbox, preview → approval → apply, revision guard |
 | 2D art | Aseprite MCP | MIT; Python 3.10+ and licensed Aseprite 1.3+; workspace sandbox, but binary execution itself is not sandboxed |
+| Browser game platform | GameFork Remote MCP | Remote Streamable HTTP + OAuth 2.1; hosted publish/fork flows; hosted service terms and data rights require separate review |
 
 FMOD is not represented as a confirmed MCP server in this reviewed snapshot. Keep it as a discovery target and use only a separately verified official API/CLI adapter until a reliable MCP source is found.
 
@@ -143,10 +150,13 @@ Specific review gaps are intentionally explicit:
 - Wwise MCP: upstream labels experimental and not production-ready.
 - FMOD MCP: no verified source found in this review pass.
 - Community alternatives: source discovery does not prove runtime quality.
+- Funplay Unity/Godot/Cocos and Loomle: selected package/README review only; execute_code/execute_javascript and Editor-wide mutation require a higher risk profile.
+- HybridIndie and TomasLucasUTN Godot MCP: version and tool-count claims are upstream metadata; no AGF build, E2E or bridge smoke test was run.
+- GameFork: remote SaaS OAuth endpoint is not a local editor adapter; hosted data, game ownership, retention and publish rights were not audited.
 
 ## 8. Current status
 
-- Catalogue: 23 entries, 8 production domains.
+- Catalogue: 30 entries, 8 production domains.
 - Installed: 0.
 - Runtime-verified: 0.
 - Primary candidates: Unity CLI, Ivan Unity-MCP, Epic native Unreal (Experimental), Ivan Unreal-MCP, Ivan Godot-MCP.
