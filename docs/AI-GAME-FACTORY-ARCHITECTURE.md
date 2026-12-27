@@ -113,6 +113,16 @@ Obsługiwane identyfikatory:
 
 Integracja Unity MCP może zostać podłączona jako adapter/editor bridge. Nie staje się częścią Factory Core.
 
+#### Cinemachine extension
+
+Optional package `com.ivanmurzak.unity.mcp.cinemachine@2.1.16` (MIT) requires core plugin `com.ivanmurzak.unity.mcp@2.2.1`, Unity 2022.3+, and `com.unity.cinemachine@3.1.6`. It extends the existing Unity adapter with RQL access to virtual cameras, CinemachineBrain, Follow/LookAt targets, camera priority, lens, Body/Aim pipeline, noise, blends and component configuration. It is an RQL module (queried/mutated through `rql-query` / `rql-mutate`), not a new independent MCP endpoint family. Source and manifest hashes are recorded in `config/gf001-unity-mcp-source.json`.
+
+Install only into an existing Unity project after confirming its actual path:
+```bash
+unity-mcp-cli install-extension com.ivanmurzak.unity.mcp.cinemachine <UNITY_PROJECT_PATH>
+```
+The sample path `./MyUnityProject` is not a generated project. The command has not been run by this architecture update.
+
 ### Oficjalny Unity-MCP — zewnętrzny adapter edytora
 
 Repozytorium: [IvanMurzak/Unity-MCP](https://github.com/IvanMurzak/Unity-MCP). Oceniona na `main` wersja pakietu `com.ivanmurzak.unity.mcp` to **2.2.1** (2026-12-26); minimum Unity 2022.3. To wersja zaobserwowana podczas przeglądu, nie przypięta jeszcze wersja produkcyjna. Rejestr i ocena: `config/gf001-unity-mcp-source.json`, `docs/GF-001-UNITY-MCP-ASSESSMENT.md`.
