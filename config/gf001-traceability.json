@@ -3373,13 +3373,11 @@
         "registerLine": 216,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-006",
-          "OMNI-006",
-          "OMNI-018"
+          "QDENG-001"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups QDENG-001. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "QD-CI-002",
@@ -3399,14 +3397,11 @@
         "registerLine": 217,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OGEN-007",
-          "GBSP3-013",
-          "OMNI-006",
-          "OMNI-015"
+          "QDENG-001"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups QDENG-001. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "QD-CI-003",
@@ -3426,13 +3421,11 @@
         "registerLine": 218,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OGEN-007",
-          "GBSP3-013",
-          "OMNI-015"
+          "QDENG-001"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups QDENG-001. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "QD-SEC-004",
@@ -3451,12 +3444,11 @@
         "registerLine": 219,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-006",
-          "OMNI-018"
+          "QDENG-001"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups QDENG-001. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "QD-UE-005",
@@ -3475,13 +3467,11 @@
         "registerLine": 220,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-006",
-          "OMNI-008",
-          "OMNI-012"
+          "QDENG-001"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups QDENG-001. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "QD-ANIM-006",
@@ -3500,13 +3490,11 @@
         "registerLine": 221,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-008",
-          "GBSP3-007",
-          "OMNI-016"
+          "QDENG-002"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups QDENG-002. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "QD-ANIM-007",
@@ -3525,12 +3513,11 @@
         "registerLine": 222,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-008",
-          "OMNI-016"
+          "QDENG-002"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups QDENG-002. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "QD-RENDER-008",
@@ -3550,13 +3537,11 @@
         "registerLine": 223,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-010",
-          "OMNI-016",
-          "OMNI-017"
+          "QDENG-002"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups QDENG-002. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "QD-ORG-009",
@@ -3576,12 +3561,11 @@
         "registerLine": 224,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-005",
-          "OMNI-005"
+          "QDENG-003"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups QDENG-003. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "FILM-001",
@@ -3600,12 +3584,11 @@
         "registerLine": 225,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OGEN-010",
-          "GBSP3-006"
+          "FILM-001"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups FILM-001. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "FILM-002",
@@ -3624,13 +3607,11 @@
         "registerLine": 226,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-005",
-          "OGEN-006",
-          "OMNI-005"
+          "FILM-002"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups FILM-002. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "FILM-003",
@@ -3651,13 +3632,11 @@
         "registerLine": 227,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-008",
-          "GBSP3-010",
-          "OMNI-016"
+          "FILM-003"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups FILM-003. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "FILM-004",
@@ -3678,12 +3657,11 @@
         "registerLine": 228,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-010",
-          "OMNI-016"
+          "FILM-003"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups FILM-003. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "FILM-005",
@@ -3704,12 +3682,11 @@
         "registerLine": 229,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-008",
-          "OMNI-016"
+          "FILM-003"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups FILM-003. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "FILM-006",
@@ -3729,12 +3706,11 @@
         "registerLine": 230,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-007",
-          "OMNI-016"
+          "FILM-003"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups FILM-003. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "FILM-007",
@@ -3754,13 +3730,11 @@
         "registerLine": 231,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-010",
-          "OMNI-016",
-          "OMNI-015"
+          "FILM-003"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups FILM-003. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "FILM-008",
@@ -3780,12 +3754,11 @@
         "registerLine": 232,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OGEN-010",
-          "GBSP3-006"
+          "FILM-001"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups FILM-001. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "OGX-001",
@@ -5293,12 +5266,11 @@
         "registerLine": 514,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-006",
-          "GBSP3-002"
+          "AETH-001"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-001. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-002",
@@ -5318,12 +5290,11 @@
         "registerLine": 515,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OGEN-001",
-          "OMNI-009"
+          "AETH-002"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-002. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-003",
@@ -5343,12 +5314,11 @@
         "registerLine": 516,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-012",
-          "OMNI-018"
+          "AETH-003"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-003. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-004",
@@ -5368,12 +5338,11 @@
         "registerLine": 517,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-003",
-          "GBSP3-005"
+          "AETH-003"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-003. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-005",
@@ -5393,13 +5362,11 @@
         "registerLine": 518,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-006",
-          "OMNI-008",
-          "OMNI-009"
+          "AETH-003"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-003. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-006",
@@ -5419,12 +5386,11 @@
         "registerLine": 519,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-017",
-          "GBSP3-013"
+          "AETH-004"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-004. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-007",
@@ -5444,12 +5410,11 @@
         "registerLine": 520,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-013",
-          "GBSP3-010"
+          "AETH-004"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-004. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-008",
@@ -5468,13 +5433,11 @@
         "registerLine": 521,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OGEN-006",
-          "GBSP3-005",
-          "OMNI-005"
+          "AETH-005"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-005. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-009",
@@ -5494,12 +5457,11 @@
         "registerLine": 522,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-006",
-          "OMNI-018"
+          "AETH-005"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-005. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-010",
@@ -5518,12 +5480,11 @@
         "registerLine": 523,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-006",
-          "GBSP3-005"
+          "AETH-005"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-005. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-011",
@@ -5543,12 +5504,12 @@
         "registerLine": 524,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-006",
-          "OMNI-009"
+          "AETH-001",
+          "AETH-005"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-001, AETH-005. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-012",
@@ -5567,13 +5528,11 @@
         "registerLine": 525,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-014",
-          "OMNI-015",
-          "OGEN-011"
+          "AETH-005"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-005. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-013",
@@ -5593,12 +5552,11 @@
         "registerLine": 526,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-010",
-          "OMNI-015"
+          "AETH-004"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-004. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-014",
@@ -5618,12 +5576,12 @@
         "registerLine": 527,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "GBSP3-014",
-          "OGEN-007"
+          "AETH-002",
+          "AETH-004"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-002, AETH-004. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "AET-015",
@@ -5643,12 +5601,11 @@
         "registerLine": 528,
         "auditStatus": "PENDING_IMPLEMENTATION_EVIDENCE",
         "relatedRequirementIds": [
-          "OMNI-009",
-          "OGEN-001"
+          "AETH-002"
         ],
         "evidence": "Legacy source-register entry captured exactly; no code/test status is inferred from this row.",
         "mappingDisposition": "CROSS_CUTTING_RELATED",
-        "mappingEvidence": "Preliminary relation based on the short description and GF-stage mapping preserved in the legacy register; the original PDF was not available for a fresh read, so confirm this relation when the original source is restored."
+        "mappingEvidence": "Confirmed after reopening the exact source PDF and comparing the legacy requirement text with the current page-level groups AETH-002. The individual page locator was not preserved in the legacy source-register row, so no page number was reconstructed or invented; full source-page coverage is recorded separately in config/gf001-traceability.json."
       },
       {
         "id": "GBS-001",
