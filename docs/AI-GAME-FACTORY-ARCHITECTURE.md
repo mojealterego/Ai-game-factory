@@ -144,7 +144,7 @@ AI Game Factory nie posiada osobnych, niekontrolowanych połączeń MCP dla każ
 
 ### Rejestr i klasy serwerów
 
-Kanoniczny katalog GF-001: `config/gf001-mcp-server-catalog.json`; raport źródeł: `docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md`. Katalog ma 23 kuratorowane wpisy z ośmiu domen: GAME_ENGINE, DCC_3D, MATERIAL_AUTHORING, AUDIO_AUTHORING, LEVEL_DESIGN, 2D_ASSET_AUTHORING, RUNTIME_QA i SHARED_MCP_HOST. To migawka odkrytych źródeł, nie deklaracja, że cały świat publicznych serwerów został wyczerpany.
+Kanoniczny katalog GF-001: `config/gf001-mcp-server-catalog.json`; raport źródeł: `docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md`. Katalog ma 30 kuratorowanych wpisów z ośmiu domen: GAME_ENGINE, DCC_3D, MATERIAL_AUTHORING, AUDIO_AUTHORING, LEVEL_DESIGN, 2D_ASSET_AUTHORING, RUNTIME_QA i SHARED_MCP_HOST. To migawka odkrytych źródeł, nie deklaracja, że cały świat publicznych serwerów został wyczerpany.
 
 Rozróżniamy:
 - **Official vendor** — Unity CLI MCP, Unreal native MCP, Roblox Studio MCP, Blender Lab MCP.
@@ -167,10 +167,10 @@ Rozróżniamy:
 
 - **Unity:** nowy vendor-supported route to `unity mcp` z Unity CLI; stary MCP z `com.unity.ai.assistant` jest deprecated. IvanMurzak Unity-MCP jest niezależnym, aktywnym third-party adapterem, nie oficjalnym serwerem Unity. DCC Buddy Unity jest alternatywną ścieżką, nie drugim writerem.
 - **Unreal:** UE 5.9 native MCP jest Experimental, loopback-only, bez auth i używa Streamable HTTP/SSE; nie wystawiać poza loopback. IvanMurzak Unreal-MCP i DCC Buddy Unreal są alternatywnymi bridge'ami. Wybór native/third-party następuje per projekt/wersja/test acceptance; nie łączyć ich jako konkurencyjnych mutatorów.
-- **Godot:** IvanMurzak Godot-MCP jest kandydatem z rodziny wspólnego GameDev-MCP-Server. Sods2 Godot MCP oferuje niezależny live editor bridge i test harness; Coding-Solo jest węższym rozwiązaniem.
-- **PlayCanvas/Roblox/Cocos:** odrębne engine adapters. Roblox Studio MCP wiąże się z konkretnym `studio_id`; Cocos MCP pozostaje quarantined do ustalenia licencji i sprawdzenia HTTP security.
+- **Godot:** IvanMurzak Godot-MCP jest kandydatem z rodziny wspólnego GameDev-MCP-Server. Sods2 Godot MCP oferuje niezależny live editor bridge i test harness; Coding-Solo jest węższym rozwiązaniem. HybridIndie Godot Editor MCP ma osobny addon/bridge i narzędzia odkrywane toolsetami; Funplay Godot jest inną wtyczką edytora, a TomasLucasUTN oferuje kolejną ścieżkę live-tree/debugger. Są alternatywami do testów, nie równoległymi writerami.
+- **PlayCanvas/Roblox/Cocos:** odrębne engine adapters. Roblox Studio MCP wiąże się z konkretnym `studio_id`; community Cocos MCP bez LICENSE root pozostaje quarantined, natomiast Funplay Cocos (MIT) pozostaje research-only z uwagi na `execute_javascript` w Editor/browser context.
 - **DCC:** DCC-MCP Core służy do discovery/gateway dla wielu hostów, lecz każda pozycja katalogu wymaga oddzielnej kwalifikacji licencji, pakietu i instalacji. Blender Lab MCP pozostaje quarantined, ponieważ LLM-generated code wykonuje się bez guardów.
-- **Audio/materials/2D/level design:** Substance Painter/Designer/Sampler, Wwise, Aseprite i Tiled są osobnymi domenami. Wwise pozostaje experimental; Adobe/Aseprite wymagają osobnych licencji aplikacji.
+- **Audio/materials/2D/level design/browser publishing:** Substance Painter/Designer/Sampler, Wwise, Aseprite i Tiled są osobnymi domenami. Wwise pozostaje experimental; Adobe/Aseprite wymagają osobnych licencji aplikacji. GameFork to zdalny OAuth-protected hosted MCP dla publikowania/forkowania browser games, nie lokalny editor bridge.
 
 ### Bezpieczeństwo i prywatność
 
