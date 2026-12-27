@@ -154,9 +154,20 @@ Specific review gaps are intentionally explicit:
 - HybridIndie and TomasLucasUTN Godot MCP: version and tool-count claims are upstream metadata; no AGF build, E2E or bridge smoke test was run.
 - GameFork: remote SaaS OAuth endpoint is not a local editor adapter; hosted data, game ownership, retention and publish rights were not audited.
 
-## 8. Current status
+## 8. Dynamic discovery sources
 
-- Catalogue: 30 entries, 8 production domains.
+The hand-reviewed 30-server snapshot is supplemented by four sources for ongoing discovery, stored under `discoverySources` in the same JSON catalog:
+
+1. **Official MCP Registry v0.1** — read-only REST metadata at `https://registry.modelcontextprotocol.io/v0.1/servers`, cursor pagination, per-server version detail endpoints. Registry preview status, no uptime/durability guarantee, and metadata-only nature are retained as limitations.
+2. **DCC-MCP host catalog** — upstream `dcc-mcp-catalog.yml` for current host adapters, each with independent install policy and host requirements.
+3. **Upstream GitHub organisations** — vendor/maintainer repositories (Unity Technologies, Roblox, Epic documentation surfaces, IvanMurzak, FunplayAI, DCC-MCP) for source/release changes.
+4. **Community discovery directories** — MCP Skull, MCP.so, AgentSidekick and curated GitHub lists. These are leads only; their ratings and counts are not copied as verified AGF facts.
+
+Discovery is intentionally separated from activation. Each discovered result must go through canonical upstream verification, version/license/dependency review, security assessment, host compatibility and a recorded evidence reference. All discovery sources have `autoInstall=false`. The catalog is not a binary/package registry and does not download or execute artifacts.
+
+## 9. Current status
+
+- Catalogue: 30 entries, 8 production domains and 4 dynamic discovery sources.
 - Installed: 0.
 - Runtime-verified: 0.
 - Primary candidates: Unity CLI, Ivan Unity-MCP, Epic native Unreal (Experimental), Ivan Unreal-MCP, Ivan Godot-MCP.
