@@ -49,7 +49,7 @@ Nie budujemy kopii Unity, Unreal, Godot, Ludo, Rosebud, Fable, Quantic Dream ani
 - `Przełomowy Game Builder 2027.pdf` — 21 stron: OMEGA-GENESIS/NS-WGC, deterministyczny ECS/PCG, formalne QA grafów i softlocków, pipeline fotografia→świat 3D, WebGPU/WASI, wieloagentowe role i HITL, otwarty stos multimodalny, kartridż offline .oxg, provenance/C2PA, D2C, compliance i plan 2027. Twierdzenia rynkowe, koszty, KPI, statusy licencji/modeli i interpretacje prawa wymagają weryfikacji; dowody formalne muszą ujawniać zakres i wynik UNKNOWN.
 - `Uniwersalny Game Builder Wszystkich Silników.pdf` — 28 stron: OMNI-FORGE i fuzja sześciu ekosystemów/repozytoriów, one-owner-per-job, License Fusion Firewall, Omni-IR, pięciowarstwowa matryca silników, retro/legacy/NDA/BYOL, zero-shot meta-adapters, Tree-sitter/libclang, adaptive MCP 0/1/2, progressive disclosure, Git Worktrees, append-only session journal, zero-copy viewport, WebGL/WebRTC, VFX/motion i embodied playtesting. Deklaracje skuteczności, zakres obsługi, statusy repozytoriów i licencje trzeba sprawdzić w kodzie i źródłach.
 
-- `IvanMurzak/Unity-MCP` — oficjalny Unity Editor bridge (`com.ivanmurzak.unity.mcp` 2.2.1 obserwowany 2026-12-27), RQL/MCP/CLI, testy EditMode/PlayMode; wymaga Unity 2022.3+, Node.js 22.14+ dla CLI. Licencje rozdzielone: plugin Apache-2.0, RQL i Code-Exec PolyForm Shield 1.0.0. Pełny audyt i ograniczenia: `docs/GF-001-UNITY-MCP-ASSESSMENT.md`; rekord źródła: `config/gf001-unity-mcp-source.json`.
+- `IvanMurzak/Unity-MCP` — oficjalny Unity Editor bridge (`com.ivanmurzak.unity.mcp` 2.2.1 obserwowany 2026-12-27), RQL/MCP/CLI, testy EditMode/PlayMode; wymaga Unity 2022.3+, Node.js 22.14+ dla CLI. Licencje rozdzielone: plugin Apache-2.0, RQL i Code-Exec PolyForm Shield 1.0.0. Opcjonalne Cinemachine extension `com.ivanmurzak.unity.mcp.cinemachine` 2.1.16 (MIT) wymaga core 2.2.1 i `com.unity.cinemachine` 3.1.6. Pełny audyt i ograniczenia: `docs/GF-001-UNITY-MCP-ASSESSMENT.md`; rekord źródła: `config/gf001-unity-mcp-source.json`.
 
 ### 2.2 Klasy dowodów
 
@@ -102,6 +102,7 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Zweryfikować obecność lub brak: czterech warstw Aetheris (core/render/agent/editor), Game IR round-trip, transaction log, RQL, MCP stdio, mobilnego Studio, flowchart DAG, cinematic timeline, dubbing/lip-sync, audio, viewport i eksporterów.
 - Sprawdzić adaptery silników oraz rzeczywiste narzędzia headless/CLI/MCP; deklaracja adaptera nie wystarcza bez wykonania procesu i artefaktu.
 - Dla Unity-MCP zmapować bieżące RQL (`rql-query`, `rql-mutate`, `rql-schema`), C# execution, test runner, screenshoty, CLI, transporty i tryby local/cloud; rozdzielić licencję pluginu od RQL/Code-Exec oraz shared server/extensions.
+- Dla rozszerzenia Cinemachine zarejestrować oddzielny UPM package, licencję MIT, zależność na core 2.2.1 i Cinemachine 3.1.6 oraz mapowanie operacji camera/Brain/targets/lens/Body/Aim/noise/blends do istniejącego Cinematic/Camera workflow. Komendę `unity-mcp-cli install-extension ... <UNITY_PROJECT_PATH>` potwierdzono w upstream; instalacja czeka na rzeczywistą ścieżkę projektu Unity.
 - Zdefiniować w audycie `UnityMcpEngineAdapter` za Governance: typed scopes, token auth, serializacja mutacji per Editor, read-back po timeout, opt-in cloud, wyłączony domyślnie C# execution i `UNITY_MCP_RUNTIME`; nie instalować ani nie uruchamiać źródła bez wybranego projektu Unity i bramek supply-chain.
 - W macierzy dowodów oddzielić deklaracje PDF, propozycje architektury, kod, uruchomione testy, integrację i gotowość produkcyjną.
 
@@ -168,6 +169,7 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Licencje: plugin Apache-2.0; RQL i Code-Exec PolyForm Shield 1.0.0; GameDev-MCP-Server i optional extensions wymagają osobnego audytu. Cloud relay opt-in; `UNITY_MCP_RUNTIME` wyłączony domyślnie; zwykłe CI używa `UNITY_MCP_DISABLE=1`.
 - **Źródło jest statycznie przejrzane, nie zainstalowane ani wykonane.** Nie wykonano instalacji pakietu, testów Unity, połączenia MCP, buildu, SBOM ani audytu całego źródła i zależności.
 - Uzupełniono `docs/AI-GAME-FACTORY-ARCHITECTURE.md`; nie uruchomiono GF-002.
+- Cinemachine extension 2.1.16 zarejestrowany w `config/gf001-unity-mcp-source.json`; package manifest i README sprawdzone. Nie uruchomiono CLI, nie zmieniono `Packages/manifest.json` żadnego projektu, nie otwarto Unity Editor i nie wykonano kompilacji/testów. `./MyUnityProject` jest ścieżką przykładową, a nie wykrytym katalogiem.
 
 - **Status GF-001: W TOKU.** Nie rozpoczynać GF-002.
 ### GF-002 — Factory Core i kontrakty
