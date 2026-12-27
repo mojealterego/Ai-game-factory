@@ -146,6 +146,15 @@ AI Game Factory nie posiada osobnych, niekontrolowanych połączeń MCP dla każ
 
 Kanoniczny katalog GF-001: `config/gf001-mcp-server-catalog.json`; raport źródeł: `docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md`. Katalog ma 30 kuratorowanych wpisów z ośmiu domen: GAME_ENGINE, DCC_3D, MATERIAL_AUTHORING, AUDIO_AUTHORING, LEVEL_DESIGN, 2D_ASSET_AUTHORING, RUNTIME_QA i SHARED_MCP_HOST. To migawka odkrytych źródeł, nie deklaracja, że cały świat publicznych serwerów został wyczerpany.
 
+Dynamic discovery:
+
+- Oficjalny MCP Registry v0.1: `https://registry.modelcontextprotocol.io/v0.1/servers`, paginated by opaque cursor; read-only metadata and per-server version detail.
+- DCC-MCP Core catalog: dynamic host-adapter metadata with per-entry installation policy.
+- Vendor/maintainer GitHub repositories and community directories (MCP Skull, MCP.so, AgentSidekick, curated lists) are secondary discovery inputs only.
+- Each sync stores the source registry, version/tag, commit/blob hash, discovered date and normalized evidence. Registry metadata does not prove that the binary exists, the license is correct, a package is safe or a server can connect.
+- Discovery records must carry `autoInstall=false`. A separate reviewed approval changes the status to installable; no server is installed because it appeared in an index.
+- Official MCP Registry is currently a preview and does not guarantee uptime/data durability. Persist a local snapshot and tolerate outages.
+
 Rozróżniamy:
 - **Official vendor** — Unity CLI MCP, Unreal native MCP, Roblox Studio MCP, Blender Lab MCP.
 - **Official/third-party editor bridge** — Unity-MCP, Unreal-MCP i Godot-MCP od IvanMurzak.
