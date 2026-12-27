@@ -121,6 +121,56 @@ function validateMcpCatalog(data) {
     if (server.maturity === "EXPERIMENTAL_THIRD_PARTY" && server.decision !== "RESEARCH_ONLY") fail(`${id}: experimental third-party server must remain research-only.`);
   }
 
+  if (!Array.isArray(data.discoverySources) || data.discoverySources.length < 2) {
+    fail("discoverySources must include the official registry and at least one maintained adapter catalog.");
+  } else {
+    const sourceIds = new Set();
+    for (const source of data.discoverySources) {
+      if (!isRecord(source)) {
+        fail("Each discovery source must be an object.");
+        continue;
+      }
+      if (!nonEmptyString(source.id) || !ID_PATTERN.test(source.id)) fail("Each discovery source needs a stable kebab-case ID.");
+      if (sourceIds.has(source.id)) fail(`Duplicate discovery source ID: ${source.id}.`);
+      sourceIds.add(source.id);
+      if (!nonEmptyString(source.authority)) fail(`${source.id}: authority is required.`);
+      if (!nonEmptyString(source.type)) fail(`${source.id}: source type is required.`);
+      if (!nonEmptyString(source.url) || !URL_PATTERN.test(source.url)) fail(`${source.id}: canonical source URL must be HTTPS.`);
+      if (!nonEmptyString(source.refreshPolicy)) fail(`${source.id}: refresh policy is required.`);
+      if (!nonEmptyString(source.coverage)) fail(`${source.id}: discovery coverage must be described.`);
+      if (!Array.isArray(source.limitations) || source.limitations.length === 0 || source.limitations.some(item => !nonEmptyString(item))) {
+        fail(`${source.id}: discovery limitations must be documented.`);
+      }
+      if (source.autoInstall !== false) fail(`${source.id}: discovery sources must never auto-install discovered servers.`);
+      const sourceUrls = [
+        source.url,
+        source.listingEndpoint,
+        source.detailPattern,
+        source.rawUrl,
+        ...(Array.isArray(source.urls) ? source.urls : []),
+        ...(Array.isArray(source.evidence) ? source.evidence.map(item => item?.url) : [])
+      ].filter(Boolean);
+      if (sourceUrls.some(url => !nonEmptyString(url) || !URL_PATTERN.test(url))) {
+        fail(`${source.id}: all source links must be HTTPS.`);
+      }
+      if (!Array.isArray(source.evidence) || source.evidence.length === 0 ||
+          source.evidence.some(item => !isRecord(item) || !nonEmptyString(item.url) || !URL_PATTERN.test(item.url) || !nonEmptyString(item.source))) {
+        fail(`${source.id}: discovery source must include verifiable evidence links.`);
+      }
+      if (source.id === "official-mcp-registry") {
+        if (source.version !== "v0.1" || !nonEmptyString(source.pagination) || !/cursor/i.test(source.pagination)) {
+          fail("Official MCP Registry source must document the stable v0.1 cursor pagination contract.");
+        }
+        if (!Array.isArray(source.limitations) || !source.limitations.some(item => /preview/i.test(item))) {
+          fail("Official MCP Registry source must disclose preview status.");
+        }
+      }
+    }
+    for (const requiredSource of ["official-mcp-registry", "dcc-mcp-host-catalog"]) {
+      if (!sourceIds.has(requiredSource)) fail(`Required dynamic discovery source is missing: ${requiredSource}.`);
+    }
+  }
+
   const epic = byId.get("unreal-epic-native");
   if (epic) {
     if (epic.maturity !== "OFFICIAL_EXPERIMENTAL") fail("Epic native Unreal MCP must remain marked Experimental.");
