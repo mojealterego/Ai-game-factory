@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "recordType": "external-engine-mcp-source",
+  "id": "SRC-UNITY-MCP-IVANMURZAK",
+  "repository": "IvanMurzak/Unity-MCP",
+  "registryUrl": "https://github.com/mcp/IvanMurzak/Unity-MCP",
+  "canonicalUrl": "https://github.com/IvanMurzak/Unity-MCP",
+  "reviewedRef": "main",
+  "reviewedAt": "2026-12-27",
+  "observedRelease": {
+    "packageVersion": "2.2.1",
+    "releaseDate": "2026-12-26",
+    "packageName": "com.ivanmurzak.unity.mcp",
+    "unityMinimum": "2022.3",
+    "supportedHostPlatforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
+    "cliNodeMinimum": "22.14",
+    "projectPathConstraint": "Unity project path must not contain spaces according to the upstream installation guide."
+  },
+  "evidence": [
+    {
+      "path": "Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/package.json",
+      "githubBlobSha": "c3fb5ac4539a1acabff88db8b3e02375c1092e32",
+      "purpose": "Package version, Unity minimum, dependencies and declared license."
+    },
+    {
+      "path": "Unity-MCP-Plugin/Packages/com.ivanmurzak.unity.mcp/CHANGELOG.md",
+      "githubBlobSha": "d459f93a07e27f88487ed7c6e0791b620c67d16d",
+      "purpose": "Release chronology; 2.2.1 dated 2026-12-26."
+    },
+    {
+      "path": "docs/default-mcp-tools.md",
+      "githubBlobSha": "c1422800e18373db1db4fc7ba0bf0d34b0937899",
+      "purpose": "Current MCP tool surface and migration from legacy tool IDs to RQL."
+    },
+    {
+      "path": "docs/installation.md",
+      "githubBlobSha": "7fa024dcde9631415d4d76b847b6c48609791767",
+      "purpose": "Installation requirements, CLI setup, MCP client configuration and uninstall."
+    },
+    {
+      "path": "docs/mcp-server.md",
+      "githubBlobSha": "23caf63fea575da2fa76d82703f63d89e0d14aa5",
+      "purpose": "Transport, server topology, local/cloud modes, authentication and runtime configuration."
+    },
+    {
+      "path": "docs/ci-disable.md",
+      "githubBlobSha": "736ab9b29fb68c7c4ee9bb17a7a73f9bef0d1898",
+      "purpose": "CI opt-out and Player build behavior."
+    },
+    {
+      "path": "LICENSE",
+      "githubBlobSha": "106983b4c6f49a91c4dd7b11dc19a4927c42ccda",
+      "purpose": "Repository Apache-2.0 license text."
+    }
+  ],
+  "capabilities": {
+    "editorAccess": [
+      "scenes",
+      "GameObjects",
+      "components",
+      "prefabs",
+      "assets",
+      "settings",
+      "console",
+      "profiler",
+      "lighting"
+    ],
+    "tools": [
+      "rql-query",
+      "rql-mutate",
+      "rql-schema",
+      "csharp-exec",
+      "tests-run",
+      "screenshot-isolated",
+      "package-*",
+      "assetstore-*",
+      "unity-tool-list"
+    ],
+    "additionalModes": [
+      "generated Skills",
+      "optional first-party extension packages",
+      "opt-in Unity player runtime via UNITY_MCP_RUNTIME"
+    ],
+    "transports": {
+      "agentToServer": [
+        "stdio",
+        "streamableHttp"
+      ],
+      "pluginToServer": "SignalR"
+    }
+  },
+  "licensing": {
+    "unityPlugin": "Apache-2.0",
+    "rqlAndCodeExec": "PolyForm Shield 1.0.0",
+    "optionalExtensions": "Not individually reviewed in this audit; review package license and dependency chain before redistribution.",
+    "sharedServer": "GameDev-MCP-Server is a separate repository/component; its license and dependency chain require separate review."
+  },
+  "security": {
+    "localDefault": "Custom local mode binds to 127.0.0.1 by default; local authentication defaults to none.",
+    "localRisk": "In none mode any process on the same machine that can reach the port can invoke Editor-level tools.",
+    "recommendation": "Use local Custom mode with token authentication for shared or untrusted machines; keep the token in a server-side secret store and never expose it to Android/browser clients.",
+    "cloudRisk": "Cloud relay forwards tool calls; upstream documentation says technical metadata is logged and error details may contain fragments of project content.",
+    "runtime": "Do not define UNITY_MCP_RUNTIME for production player builds unless separately approved and threat-modelled.",
+    "ci": "Set UNITY_MCP_DISABLE=1 for ordinary CI test steps that must not initialize the MCP plugin; explicitly enable only dedicated MCP integration jobs."
+  },
+  "agfDisposition": {
+    "decision": "OPTIONAL_EXTERNAL_EDITOR_ADAPTER",
+    "vendorWholeRepository": false,
+    "installIntoFactoryCore": false,
+    "installIntoUnityProject": "NOT_PERFORMED",
+    "execution": "NOT_PERFORMED",
+    "runtimeIntegration": "NOT_TESTED",
+    "mappedRequirements": [
+      "AGF-ENGINE-001",
+      "AGF-ENGINE-002",
+      "AGFS-003",
+      "AGFS-005",
+      "AGFS-006",
+      "AGF-CONTROL-001"
+    ],
+    "nextIntegrationBoundary": "UnityMcpEngineAdapter behind EngineAdapter + Governance Control Plane; normalize approved operations and keep upstream MCP server/editor process out of Android."
+  },
+  "reviewLimits": [
+    "Static review of selected upstream README, package manifest, changelog, installation, tool, server and CI documents only.",
+    "No full source-code review, dependency/SBOM scan, malware scan or audit of every optional extension.",
+    "No Unity Editor or CLI installation, Unity project modification, editor session, compilation, tests or MCP runtime calls were performed.",
+    "Version 2.2.1 is the version observed in the upstream main-branch package manifest and changelog at review time; pin an immutable release/tag and verify package hashes before installation."
+  ]
+}
