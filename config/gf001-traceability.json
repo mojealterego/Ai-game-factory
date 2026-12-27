@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "mojealterego/Ai-game-factory",
   "branch": "main",
-  "auditedCommit": "26b3f9068d51c1819a1eeb3c8f097b0590fce67f",
-  "auditDate": "2026-12-23",
+  "auditedCommit": "3d67132c8c3043a8fa7873382561091ac7fece17",
+  "auditDate": "2026-12-27",
   "activeStage": "GF-001",
   "sourceCoverageRule": "Every page of every provided source PDF must be represented by at least one requirement or source-claim row.",
   "statusLegend": {
@@ -98,6 +98,66 @@
         ]
       ],
       "claimClass": "HYBRID_ANDROID_AND_MULTI_AGENT_RUNTIME_ARCHITECTURE"
+    },
+    {
+      "id": "AETHERIS2027",
+      "title": "Architektura Nowego Silnika AI 2027.pdf",
+      "pageCount": 65,
+      "reviewedPageRanges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "claimClass": "RUST_ENGINE_ARCHITECTURE_CODE_AND_2027_TECH_CLAIMS"
+    },
+    {
+      "id": "QDENGINE",
+      "title": "Analiza autorskich technologii Quantic Dream i uni...PDF",
+      "pageCount": 11,
+      "reviewedPageRanges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "claimClass": "ENGINE_MCP_CICD_AND_QUANTIC_DREAM_HISTORY_CLAIMS"
+    },
+    {
+      "id": "FILMANIM",
+      "title": "01_BADANIE_FILM_ANIMACJA_QUANTIC_DREAM_ODZYSKANY-2.pdf",
+      "pageCount": 8,
+      "reviewedPageRanges": [
+        [
+          1,
+          8
+        ]
+      ],
+      "claimClass": "FILM_ANIMATION_CINEMATIC_AND_CONTENT_WORKFLOWS"
+    },
+    {
+      "id": "BUILDER6",
+      "title": "Poszukiwanie Najlepszego Game Buildera AI (6).pdf",
+      "pageCount": 17,
+      "reviewedPageRanges": [
+        [
+          1,
+          17
+        ]
+      ],
+      "claimClass": "GAME_BUILDER_PRODUCT_MARKET_ARCHITECTURE_AND_BENCHMARK_CLAIMS"
+    },
+    {
+      "id": "BUILDER7",
+      "title": "Poszukiwanie Najlepszego Game Buildera AI (7).pdf",
+      "pageCount": 11,
+      "reviewedPageRanges": [
+        [
+          1,
+          11
+        ]
+      ],
+      "claimClass": "GAME_BUILDER_ARCHITECTURE_SAVE_CINEMATIC_AND_TELEMETRY_CLAIMS"
     }
   ],
   "requirements": [
@@ -2173,6 +2233,721 @@
       "blockers": [
         "No Perforce or Git LFS large-asset integration proof.",
         "No durable workflow recovery, thermal metrics or measured p50/p95/p99 telemetry."
+      ]
+    },
+    {
+      "id": "AETH-001",
+      "sourceId": "AETHERIS2027",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-009"
+      ],
+      "requirement": "Qualify the report's 2027 engine/vendor roadmap assertions and record Aetheris as a proposed four-layer Rust workspace (core/render/agent/editor), not as an existing AGF engine or verified industry roadmap.",
+      "claimType": "SOURCE_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-AETHERIS-REFERENCE-ASSESSMENT.md",
+        "docs/AI-GAME-FACTORY-ARCHITECTURE.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "All 65 PDF pages were reviewed. The report proposes Aetheris and includes time-sensitive claims about Unreal, Unity, Godot, Bevy, DirectX, wgpu, Rust and MCP versions. These are source claims requiring independent primary-source verification; AGF must not create a second engine or copy the PDF as proof.",
+      "blockers": [
+        "The source lists vendor roadmap/version claims without enough primary evidence to establish each claim as fact.",
+        "No Aetheris workspace or Rust implementation exists in the AGF tree."
+      ]
+    },
+    {
+      "id": "AETH-002",
+      "sourceId": "AETHERIS2027",
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-009"
+      ],
+      "requirement": "Audit the proposed Aetheris core crate: Rust workspace, deterministic ECS/world, math, asset hashing and scene state. Preserve one AGF domain/Game IR instead of creating parallel state models.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-AETHERIS-REFERENCE-ASSESSMENT.md",
+        "packages/factory-core/src/contracts.ts",
+        "packages/factory-core/src/game-dna.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The repository has typed TypeScript project/Game DNA contracts but zero .rs files and no Cargo.toml. These are not an Aetheris Rust ECS, nor proof of a compiled native engine.",
+      "blockers": [
+        "No aetheris-engine workspace, Rust crates, Cargo manifest, compiler output or Rust tests are present."
+      ]
+    },
+    {
+      "id": "AETH-003",
+      "sourceId": "AETHERIS2027",
+      "pages": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-003"
+      ],
+      "requirement": "Assess Aetheris transaction history, undo/redo snapshots, deterministic hashing and RQL query semantics; any adopted operation must have atomic rollback, durable journal, schema validation and crash recovery.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-AETHERIS-REFERENCE-ASSESSMENT.md",
+        "packages/factory-core/src/checkpoints.ts",
+        "packages/factory-core/src/task-queue.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/factory-execution-runtime.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has in-memory checkpoints and task abstractions, not the Aetheris TransactionLog/RQL implementation or a durable scene journal. PDF code uses FNV-1a 64-bit, which is not a cryptographic integrity hash; undo history is process-local.",
+      "blockers": [
+        "No Rust transaction log/RQL files or persistent append-only scene history.",
+        "No restart/crash-recovery, conflict or durable-undo execution evidence.",
+        "Aetheris FNV-1a must not be used for security, signatures or artifact integrity."
+      ]
+    },
+    {
+      "id": "AETH-004",
+      "sourceId": "AETHERIS2027",
+      "pages": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "mappedStages": [
+        "GF-009",
+        "GF-010",
+        "GF-020"
+      ],
+      "requirement": "Qualify the proposed GPU renderer, WGSL shader, 3D Gaussian splats and NTC compression as real executable rendering/codec capabilities rather than preview approximations or fixed estimators.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-AETHERIS-REFERENCE-ASSESSMENT.md",
+        "packages/factory-core/src/three-d-asset-factory.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "The PDF's renderer builds CPU-side projected primitives and paints through egui; its NTC module calculates fixed heuristic memory estimates and hard-codes a shader-ready flag. No wgpu renderer, shader pipeline binding, NTC encoder/decoder or GPU validation exists in this repository.",
+      "blockers": [
+        "No Aetheris Rust renderer, wgpu dependencies, GPU shader compilation or GPU test artifacts.",
+        "NTC/SPZ estimates are not codec implementation or measured quality/memory evidence."
+      ]
+    },
+    {
+      "id": "AETH-005",
+      "sourceId": "AETHERIS2027",
+      "pages": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65
+      ],
+      "mappedStages": [
+        "GF-004",
+        "GF-009",
+        "GF-022"
+      ],
+      "requirement": "Qualify the Aetheris agent/tool registry, four-role planner, JSON-RPC/MCP stdio server, egui viewport/inspector/chat and one-binary build. Maintain the AGF MCP Integration Fabric and Android Control Center as the canonical platform.",
+      "claimType": "RUNTIME",
+      "status": "BLOCKED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-AETHERIS-REFERENCE-ASSESSMENT.md",
+        "packages/factory-core/src/agent-runtime.ts",
+        "config/gf001-mcp-server-catalog.json",
+        "apps/android-native/app/src/main/java/ai/gamefactory/mobile/MainActivity.kt"
+      ],
+      "tests": [
+        "packages/factory-core/src/factory-execution-runtime.test.ts",
+        "scripts/validate-gf001-mcp-catalog.test.mjs"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has TypeScript agent orchestration primitives, an MCP source catalogue and an Android Compose Control Center. It has no Rust MCP stdio server or egui desktop editor. The PDF server is only a minimal method subset and sends responses to messages without IDs; the planner is keyword-rule routing, not an LLM orchestration engine. PDF inspector mutations also bypass the claimed transaction log.",
+      "blockers": [
+        "No Rust Aetheris agent/editor source, binary, MCP handshake conformance test or runtime session exists.",
+        "No desktop egui viewport or integrated Aetheris chat/editor runtime exists.",
+        "No durable MCP authorization, tenant/project scopes or notification lifecycle is evidenced."
+      ]
+    },
+    {
+      "id": "QDENG-001",
+      "sourceId": "QDENGINE",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-005",
+        "GF-009",
+        "GF-023"
+      ],
+      "requirement": "Map MCP/CLI/headless engine workflows and pipeline-as-code CI/CD recommendations to AGF's Engine Adapter and worker architecture; verify actual server versions, toolchains and transport rather than reusing historical pins.",
+      "claimType": "WORKFLOW",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md",
+        "config/gf001-mcp-server-catalog.json",
+        "docs/ENGINE-WORKERS.md",
+        ".github/workflows/gf001-traceability.yml"
+      ],
+      "tests": [
+        "scripts/validate-gf001-mcp-catalog.test.mjs"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has a version/source-aware MCP catalogue, an engine-worker boundary, GitHub workflow automation and source review. It does not contain the report's TeamCity Kotlin DSL or the cited Godot Docker image deployment. Cataloguing MCP servers is not proof of editor connection.",
+      "blockers": [
+        "No real Godot/Unity/Unreal headless build was executed in this audit.",
+        "The source's historical Node/.NET/engine version pins must not override currently verified upstream release manifests."
+      ]
+    },
+    {
+      "id": "QDENG-002",
+      "sourceId": "QDENGINE",
+      "pages": [
+        5,
+        6,
+        7
+      ],
+      "mappedStages": [
+        "GF-006",
+        "GF-010",
+        "GF-013"
+      ],
+      "requirement": "Model the public performance-capture/cinematic practices in the narrative/media pipeline: actor capture, ROM reference, cleanup/retargeting, face/body performance, camera blocking and synchronized voice/audio.",
+      "claimType": "WORKFLOW",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "docs/CINEMATIC-NARRATIVE-ENGINE.md",
+        "packages/factory-core/src/narrative.ts",
+        "packages/factory-core/src/audio.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF already defines branching cinematic scenes, camera cues, dialogue, audio/dubbing and lip-sync job stages. These are data/workflow contracts, not actual motion-capture hardware, ROM capture, cleanup, retargeting, face animation or rendered performance capture.",
+      "blockers": [
+        "No mocap capture/cleanup/retargeting worker or face/body performance pipeline is evidenced.",
+        "No live cinematic render/voice recording/AV sync end-to-end output is attached."
+      ]
+    },
+    {
+      "id": "QDENG-003",
+      "sourceId": "QDENGINE",
+      "pages": [
+        8,
+        9,
+        10
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-005",
+        "GF-023"
+      ],
+      "requirement": "Separate public company/project history and distributed studio workflow claims from speculation about Quantic Dream's private engine, internal toolchain, Montreal/Paris ownership and Star Wars Eclipse architecture.",
+      "claimType": "SOURCE_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The PDF itself acknowledges that internal QD tools and some details are not public. External opinions and conjecture about the proprietary engine or future networking architecture remain unverified and must not be encoded as fact.",
+      "blockers": [
+        "Primary public evidence for each internal engine/tool and project architecture claim is not provided by the source PDF."
+      ]
+    },
+    {
+      "id": "QDENG-004",
+      "sourceId": "QDENGINE",
+      "pages": [
+        11
+      ],
+      "mappedStages": [
+        "GF-001"
+      ],
+      "requirement": "Maintain bibliographic traceability and claim status for every cited MCP, CI, Quantic Dream history, performance-capture and engine-porting source.",
+      "claimType": "SOURCE_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md",
+        "docs/GF-001-AUDIT.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The bibliography is preserved as a source lead list. It contains mixed primary, secondary, forum and social-media sources; citations do not constitute verification of the report's conclusions.",
+      "blockers": [
+        "The report's individual source claims require a primary-source/claim-level evidence record before adoption."
+      ]
+    },
+    {
+      "id": "FILM-001",
+      "sourceId": "FILMANIM",
+      "pages": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-006",
+        "GF-021"
+      ],
+      "requirement": "Capture audience, genre, age target, content themes and educational suitability in the Game DNA/intake model; separate age/content profile from formal PEGI/ESRB rating.",
+      "claimType": "PRODUCT_FEATURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "packages/factory-core/src/game-dna.ts",
+        "packages/factory-core/src/contracts.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "Game DNA includes genre, platforms, narrative, accessibility and ageRating fields with basic validation. It does not implement a fully evidenced age-suitability classifier, moderation workflow or formal rating submission.",
+      "blockers": [
+        "No independently validated age/content classification rules or formal PEGI/ESRB submission flow."
+      ]
+    },
+    {
+      "id": "FILM-002",
+      "sourceId": "FILMANIM",
+      "pages": [
+        5
+      ],
+      "mappedStages": [
+        "GF-004",
+        "GF-006",
+        "GF-013"
+      ],
+      "requirement": "Define production ownership and typed deliverables for cinematic producer, creative/cinematic director, narrative writer, storyboard/layout, animator/technical animator, mocap, VFX, sound, composer, editor and technical director.",
+      "claimType": "WORKFLOW",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "packages/factory-core/src/agent-runtime.ts",
+        "packages/factory-core/src/audio.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The report provides a useful role/responsibility matrix. AGF has generic specialist agent and audio roles but no complete cinematic production ownership/deliverable contract mapping all listed roles.",
+      "blockers": [
+        "No complete cinematic department role registry, RACI, deliverable contracts or handoff gates for the full team."
+      ]
+    },
+    {
+      "id": "FILM-003",
+      "sourceId": "FILMANIM",
+      "pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "mappedStages": [
+        "GF-006",
+        "GF-010",
+        "GF-013",
+        "GF-020"
+      ],
+      "requirement": "Represent the complete preproduction → production → postproduction cutscene/animation pipeline including script, storyboard/animatic, mocap, rigging/retargeting, camera/layout, engine integration, audio, VFX, QA and final build.",
+      "claimType": "WORKFLOW",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "docs/CINEMATIC-NARRATIVE-ENGINE.md",
+        "packages/factory-core/src/narrative.ts",
+        "packages/factory-core/src/audio.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF includes a branching narrative/cinematic scene model, camera cues, dialogue and an audio/dubbing stage sequence. It lacks storyboard/animatic editor, live mocap, retargeting, render/comp pipeline, mix/mastering and cutscene build/playback E2E.",
+      "blockers": [
+        "No actual performance-capture, cinematic render, audio post-production or engine playback artifact is attached."
+      ]
+    },
+    {
+      "id": "B6-001",
+      "sourceId": "BUILDER6",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-002",
+        "GF-005"
+      ],
+      "requirement": "Make AI Game Builder selection/intake criteria explicit: target platform and engine, camera/perspective, visual style, controls/game feel, team size, source access and version-control needs.",
+      "claimType": "PRODUCT_FEATURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "packages/factory-core/src/game-dna.ts",
+        "packages/factory-core/src/contracts.ts"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "Game DNA captures engine/platform, camera, gameplay loop and target hardware/profile data. It does not evidence a complete user-facing decision wizard with team/collaboration, source-access and game-feel qualification.",
+      "blockers": [
+        "No complete product-selection wizard or measured capability-fit questionnaire is evidenced."
+      ]
+    },
+    {
+      "id": "B6-002",
+      "sourceId": "BUILDER6",
+      "pages": [
+        2,
+        3,
+        4
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-005"
+      ],
+      "requirement": "Keep the report's comparison and performance claims for Rosebud, Revolt, World Labs, Makko and Reblin source-attributed; require product/API/export/licensing proof before converting an entry into an active provider or engine adapter.",
+      "claimType": "SOURCE_CLAIMS",
+      "status": "SPECIFIED",
+      "implementationCoverage": "NONE",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "docs/SOURCE_REGISTER_OMEGA_GAME_STUDIO.md"
+      ],
+      "tests": [],
+      "testExecutionStatus": "NOT_AVAILABLE",
+      "evidence": "The PDF makes product rankings and capability claims but does not provide complete reproducible source-level evidence for every claimed API, export format, feature or commercial right.",
+      "blockers": [
+        "No complete, current, version-pinned official source dossier for all compared providers is present."
+      ]
+    },
+    {
+      "id": "B6-003",
+      "sourceId": "BUILDER6",
+      "pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "mappedStages": [
+        "GF-014",
+        "GF-021",
+        "GF-023"
+      ],
+      "requirement": "Qualify local/cloud provider costs, model benchmark scores, hardware/energy assumptions, IP ownership, training-data use and commercial rights by current primary source or reproducible measurement.",
+      "claimType": "SECURITY_AND_COST",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "packages/factory-core/src/model-factory.ts",
+        "packages/factory-core/src/provider-router.ts",
+        "packages/factory-core/src/security-ip.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/model-factory.test.ts",
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF models provider selection, local/cloud runtime metadata, license status, secret references and approval gates. It does not prove current prices, actual power/cost, model benchmark rankings, provider training policy, data residency or commercial rights for a specific model revision.",
+      "blockers": [
+        "Provider pricing, terms, privacy, weight revision and rights evidence is not complete or executed against current vendor contracts.",
+        "Benchmark values from the PDF are not reproducible by the repository tests."
+      ]
+    },
+    {
+      "id": "B6-004",
+      "sourceId": "BUILDER6",
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "mappedStages": [
+        "GF-002",
+        "GF-006",
+        "GF-008",
+        "GF-009"
+      ],
+      "requirement": "Use maintainable code-generation patterns (SOLID, Object Pool, Observer/event signals, State Machine and Factory) and validate every generated Unreal/Godot integration against the actual engine API and runtime.",
+      "claimType": "ARCHITECTURE",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "packages/factory-core/src/contracts.ts",
+        "packages/factory-core/src/engine-registry.ts",
+        "packages/factory-core/src/no-code-agent-builder.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/unity-engine-adapter.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has typed capability/engine contracts, engine registry and agent graph abstractions. It does not provide a general pattern-enforcement/lint layer or proof that the PDF's Autonomix/T3D Injection, Blueprint generation or example code runs in the target engines.",
+      "blockers": [
+        "Autonomix, RevoltGPT and other third-party plugin claims remain unqualified by upstream commit/release, license and live editor conformance.",
+        "No cross-engine generated-code pattern conformance or headless build execution is recorded."
+      ]
+    },
+    {
+      "id": "B6-005",
+      "sourceId": "BUILDER6",
+      "pages": [
+        14,
+        15,
+        16,
+        17
+      ],
+      "mappedStages": [
+        "GF-006",
+        "GF-010",
+        "GF-013",
+        "GF-020"
+      ],
+      "requirement": "Map AI QA/playtesting, narrative/world generation, PCG, cinematic sequencing, voice/dubbing and dynamic-difficulty telemetry into one evidence-backed production lifecycle.",
+      "claimType": "WORKFLOW",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "packages/factory-core/src/qa.ts",
+        "packages/factory-core/src/narrative.ts",
+        "packages/factory-core/src/three-d-asset-factory.ts",
+        "packages/factory-core/src/audio.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/qa.test.ts",
+        "packages/factory-core/src/narrative.test.ts",
+        "packages/factory-core/src/three-d-asset-factory.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF provides QA check definitions, narrative branching, 3D asset pipeline metadata and audio/dubbing stage contracts. No live Modl.ai/ML Agents playtest, Unreal PCG/Sequencer, lip-sync render or adaptive difficulty telemetry pipeline has been executed.",
+      "blockers": [
+        "No evidence of a complete external playtest-to-analysis-to-iteration loop or real cinematic/audio worker output."
+      ]
+    },
+    {
+      "id": "B7-001",
+      "sourceId": "BUILDER7",
+      "pages": [
+        1,
+        2,
+        3
+      ],
+      "mappedStages": [
+        "GF-001",
+        "GF-005",
+        "GF-009"
+      ],
+      "requirement": "Keep AI Game Builder market/platform comparison grounded in the workload: web prototype, native engine, mobile, 2D pixel art, 3D, source-code access and export requirements.",
+      "claimType": "SOURCE_CLAIMS",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "packages/factory-core/src/contracts.ts",
+        "packages/factory-core/src/game-dna.ts",
+        "packages/factory-core/src/engine-registry.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/unity-engine-adapter.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "The engine registry and Game DNA represent multiple target engine/platform profiles. The PDF's market winner rankings, feature claims and export compatibility are external claims and are not proven by this code.",
+      "blockers": [
+        "No uniform benchmark corpus or current version/license/export acceptance matrix for every listed AI Game Builder."
+      ]
+    },
+    {
+      "id": "B7-002",
+      "sourceId": "BUILDER7",
+      "pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "mappedStages": [
+        "GF-014",
+        "GF-021",
+        "GF-020"
+      ],
+      "requirement": "Maintain exact-revision model/provider benchmarks, usage costs, privacy/IP terms and code-quality patterns as dated evidence; do not promote model rankings or local GPU ROI from the report to product defaults.",
+      "claimType": "SECURITY_AND_COST",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "packages/factory-core/src/model-factory.ts",
+        "packages/factory-core/src/security-ip.ts",
+        "packages/factory-core/src/provider-router.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/model-factory.test.ts",
+        "packages/factory-core/src/security-ip.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "Model factory, provider routing and license/security checks exist. The PDF's model hallucination rates, HumanEval/GPQA figures, price comparisons, 5090 throughput/power, four-month ROI and provider IP/training statements are not independently validated.",
+      "blockers": [
+        "No dated primary-source and reproducible benchmark/invoice record exists for the numerical comparisons.",
+        "No commercial license or data-use review exists for every generated asset/model/provider combination."
+      ]
+    },
+    {
+      "id": "B7-003",
+      "sourceId": "BUILDER7",
+      "pages": [
+        8,
+        9
+      ],
+      "mappedStages": [
+        "GF-003",
+        "GF-006",
+        "GF-020"
+      ],
+      "requirement": "Implement SaveGame/Memento state snapshots with deterministic serialization, atomic persistence, schema migration, load validation and crash-safe rollback for narrative/quest/world state.",
+      "claimType": "RUNTIME",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "packages/factory-core/src/checkpoints.ts",
+        "packages/factory-core/src/state.ts",
+        "packages/factory-core/src/narrative.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/factory-execution-runtime.test.ts",
+        "packages/factory-core/src/narrative.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF includes in-memory checkpoint snapshots and narrative/world state models. Checkpoints use a process-local Map and do not prove durable SaveGame storage, atomic disk writes, schema migration or restart recovery.",
+      "blockers": [
+        "No durable persistent checkpoint store, save format version/migration or crash/restart recovery test is evidenced."
+      ]
+    },
+    {
+      "id": "B7-004",
+      "sourceId": "BUILDER7",
+      "pages": [
+        10,
+        11
+      ],
+      "mappedStages": [
+        "GF-006",
+        "GF-009",
+        "GF-013",
+        "GF-020"
+      ],
+      "requirement": "Qualify Unreal automation/Blueprint injection, level/cinematic motion design, voice/lip-sync and gameplay difficulty telemetry as separate versioned adapters with license, scope and runtime QA.",
+      "claimType": "WORKFLOW",
+      "status": "IMPLEMENTED",
+      "implementationCoverage": "PARTIAL",
+      "files": [
+        "docs/GF-001-ADDITIONAL-SOURCES-ASSESSMENT.md",
+        "config/gf001-mcp-server-catalog.json",
+        "packages/factory-core/src/narrative.ts",
+        "packages/factory-core/src/audio.ts",
+        "packages/factory-core/src/qa.ts"
+      ],
+      "tests": [
+        "packages/factory-core/src/narrative.test.ts",
+        "packages/factory-core/src/qa.test.ts"
+      ],
+      "testExecutionStatus": "NOT_EXECUTED",
+      "evidence": "AGF has a categorized MCP catalogue, cinematic/narrative contracts, audio pipeline stages and QA check definitions. No Autonomix/T3D execution, Unreal Motion Design automation, MetaHuman/ElevenLabs lip-sync output or telemetry-backed DDA loop is proven.",
+      "blockers": [
+        "No live upstream plugin execution or cross-engine cinematic/audio/QA conformance evidence is recorded."
       ]
     }
   ],
