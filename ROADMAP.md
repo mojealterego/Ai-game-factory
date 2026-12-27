@@ -50,6 +50,7 @@ Nie budujemy kopii Unity, Unreal, Godot, Ludo, Rosebud, Fable, Quantic Dream ani
 - `Uniwersalny Game Builder Wszystkich Silników.pdf` — 28 stron: OMNI-FORGE i fuzja sześciu ekosystemów/repozytoriów, one-owner-per-job, License Fusion Firewall, Omni-IR, pięciowarstwowa matryca silników, retro/legacy/NDA/BYOL, zero-shot meta-adapters, Tree-sitter/libclang, adaptive MCP 0/1/2, progressive disclosure, Git Worktrees, append-only session journal, zero-copy viewport, WebGL/WebRTC, VFX/motion i embodied playtesting. Deklaracje skuteczności, zakres obsługi, statusy repozytoriów i licencje trzeba sprawdzić w kodzie i źródłach.
 
 - `IvanMurzak/Unity-MCP` — oficjalny Unity Editor bridge (`com.ivanmurzak.unity.mcp` 2.2.1 obserwowany 2026-12-27), RQL/MCP/CLI, testy EditMode/PlayMode; wymaga Unity 2022.3+, Node.js 22.14+ dla CLI. Licencje rozdzielone: plugin Apache-2.0, RQL i Code-Exec PolyForm Shield 1.0.0. Opcjonalne Cinemachine extension `com.ivanmurzak.unity.mcp.cinemachine` 2.1.16 (MIT) wymaga core 2.2.1 i `com.unity.cinemachine` 3.1.6. Pełny audyt i ograniczenia: `docs/GF-001-UNITY-MCP-ASSESSMENT.md`; rekord źródła: `config/gf001-unity-mcp-source.json`.
+- Kuratorowany katalog ekosystemu MCP Unity/Unreal/Godot, DCC, audio, materiałów, level design i 2D assetów: `config/gf001-mcp-server-catalog.json` (23 wpisy z ośmiu domen; migawka odkryć, nie wyczerpujący indeks świata). Raport: `docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md`; walidator/testy: `scripts/validate-gf001-mcp-catalog.mjs` i `scripts/validate-gf001-mcp-catalog.test.mjs`.
 
 ### 2.2 Klasy dowodów
 
@@ -101,6 +102,10 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Rozszerzyć traceability o źródła: „Architektura Nowego Silnika AI 2027.pdf”, „Struktura Game Builder Studio PRO (1).pdf” i „Analiza autorskich technologii Quantic Dream i uni...PDF”. Każdy wymóg przypisać do istniejącego GF, modułu, kontraktu, pliku, testu i dowodu; wymagania Aetheris/Studio nie tworzą osobnego etapu.
 - Zweryfikować obecność lub brak: czterech warstw Aetheris (core/render/agent/editor), Game IR round-trip, transaction log, RQL, MCP stdio, mobilnego Studio, flowchart DAG, cinematic timeline, dubbing/lip-sync, audio, viewport i eksporterów.
 - Sprawdzić adaptery silników oraz rzeczywiste narzędzia headless/CLI/MCP; deklaracja adaptera nie wystarcza bez wykonania procesu i artefaktu.
+- Zmapować źródła MCP per engine i domena produkcyjna; rozróżnić vendor-native, aktywne third-party, community, deprecated i eksperymentalne. Wymagać exact release/version, transport, host requirements, per-package licensing, tool surface, security, source links i evidence.
+- Wdrożyć centralny MCP Integration Registry/Capability Router za Governance: discovery search → describe/schema → scope authorization → call; dynamiczny katalog nie jest uprawnieniem. Zapewnić tenant/project/editor session binding, one-mutator-per-session, lease/fencing, typed tools, idempotency, timeout reconciliation i redacted audit.
+- Katalogować shared hosts/aggregators (np. GameDev-MCP-Server, DCC-MCP Core) odrębnie od engine adapters; nie dublować ich jako niezależnych serwerów dla każdego silnika.
+- Dla Unity uwzględnić oficjalny Unity CLI MCP jako nowy route i oznaczyć embedded AI Assistant MCP jako deprecated; dla Unreal native UE 5.9 MCP zachować Experimental, loopback-only i brak auth; community alternatives pozostają alternatywami, nie współbieżnymi mutatorami.
 - Dla Unity-MCP zmapować bieżące RQL (`rql-query`, `rql-mutate`, `rql-schema`), C# execution, test runner, screenshoty, CLI, transporty i tryby local/cloud; rozdzielić licencję pluginu od RQL/Code-Exec oraz shared server/extensions.
 - Dla rozszerzenia Cinemachine zarejestrować oddzielny UPM package, licencję MIT, zależność na core 2.2.1 i Cinemachine 3.1.6 oraz mapowanie operacji camera/Brain/targets/lens/Body/Aim/noise/blends do istniejącego Cinematic/Camera workflow. Komendę `unity-mcp-cli install-extension ... <UNITY_PROJECT_PATH>` potwierdzono w upstream; instalacja czeka na rzeczywistą ścieżkę projektu Unity.
 - Zdefiniować w audycie `UnityMcpEngineAdapter` za Governance: typed scopes, token auth, serializacja mutacji per Editor, read-back po timeout, opt-in cloud, wyłączony domyślnie C# execution i `UNITY_MCP_RUNTIME`; nie instalować ani nie uruchamiać źródła bez wybranego projektu Unity i bramek supply-chain.
@@ -172,6 +177,19 @@ Workflow: durable queue, transactional outbox, lease + fencing token, idempotenc
 - Cinemachine extension 2.1.16 zarejestrowany w `config/gf001-unity-mcp-source.json`; package manifest i README sprawdzone. Nie uruchomiono CLI, nie zmieniono `Packages/manifest.json` żadnego projektu, nie otwarto Unity Editor i nie wykonano kompilacji/testów. `./MyUnityProject` jest ścieżką przykładową, a nie wykrytym katalogiem.
 
 - **Status GF-001: W TOKU.** Nie rozpoczynać GF-002.
+#### GF-001 — MCP ecosystem inventory (27.12.2026)
+
+- Dodano `config/gf001-mcp-server-catalog.json`: 23 kuratorowane wpisy z ośmiu domen. Katalog rozdziela oficjalne rozwiązania Unity/Unreal/Roblox/Blender, aktywne third-party, community adapters, shared hosts/aggregators i narzędzia DCC/audio/level-design/2D.
+- Dodano `docs/GF-001-MCP-ECOSYSTEM-ASSESSMENT.md` i rozszerzono `docs/AI-GAME-FACTORY-ARCHITECTURE.md` o MCP Integration Fabric: registry, capability routing, Governance, per-session lease/fencing i normalizację artefaktów.
+- Unity: oficjalny Unity CLI MCP zastępuje zdeprecjonowany MCP z `com.unity.ai.assistant`; IvanMurzak Unity-MCP jest odrębnym aktywnym third-party adapterem. DCC Buddy Unity pozostaje alternatywą.
+- Unreal: Epic native UE 5.9 MCP oznaczony Experimental, bez auth i loopback-only; IvanMurzak Unreal-MCP, DCC Buddy Unreal i cutehusky UE5 MCP są alternatywnymi bridge'ami. Nie mogą równocześnie mutować jednej sesji edytora.
+- Godot: IvanMurzak, Sods2 i Coding-Solo to niezależne adaptery o różnej dojrzałości. PlayCanvas i Roblox Studio mają własne ścieżki; Cocos pozostaje w kwarantannie, ponieważ w repozytorium nie odnaleziono root LICENSE.
+- Narzędzia produkcyjne: DCC-MCP Core/Buddy, Blender Lab MCP, Substance MCP, Wwise-MCP, TiledMCP Pro i Aseprite MCP. DCC-MCP raportuje 51 host adapters w upstream README; dynamiczny katalog ma własne per-adapter policies i nie jest dowodem 51 wdrożeń produkcyjnych.
+- Katalog waliduje unikalność ID, evidence, statusy instalacji/runtime, licencje i kluczowe ograniczenia bezpieczeństwa: Epic UE auth/loopback, Blender Lab quarantine, Cocos license quarantine, deprecated Unity Assistant oraz one-mutator-per-session.
+- Zaktualizowano `package.json` o `validate:gf001:mcp` / `test:gf001:mcp` oraz zintegrowano walidator i testy z `validate:gf001` / `test:gf001`.
+- **Źródła są przejrzane statycznie.** Nie instalowano pakietów, nie uruchamiano serwerów, nie podłączano edytorów, nie wykonywano MCP calls, builds, SBOM ani E2E. Wszystkie rekordy pozostają `NOT_INSTALLED` i `NOT_TESTED`; integracja runtime nie jest deklarowana.
+- **Status GF-001: W TOKU.** Nie rozpoczynać GF-002.
+
 ### GF-002 — Factory Core i kontrakty
 - Typowane modele domenowe, wersjonowanie schematów i migracje.
 - Project/Game DNA/GDD, artefact references, content-addressed hashes.
